@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EC502 Digital Communication – Lecture 19 remaining questions solved</title>
+<link rel="stylesheet" href="assets/dc-kit.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'$',right:'$',display:false}]})"></script>
+</head><body><main>
+<h1>EC502 Digital Communication: Lecture 19 remaining questions, solved unit-wise</h1>
+<p class="sub">This file covers everything in the Lecture 19 question bank that the <b>Assignment 15 file does not solve</b>:</p>
+<ul class="sub"><li>All <b>30 Section A</b> three-mark questions</li>
+<li>The <b>10 Section B</b> five-mark questions not in the assignment: B5, B10, B14, B15, B20, B30, B38, B48, B49 and B50</li>
+<li>All <b>6 Section C</b> case studies</li></ul>
+<p class="sub">The other 40 Section B questions are solved in <a href="DC%20EC502%20-%201%20Assignment%2015%20Solved.html">File 1, Assignment 15</a>. Page numbers are PDF viewer pages. <b>B1</b> is Proakis &amp; Salehi and <b>B2</b> is Kulkarni &amp; Shivaprakasha.</p>
+<div class="tip"><span class="tag star">★ in A15</span> means the topic is also asked in Assignment 15, so it is high priority. The full 5-mark version is in File 1 under the question shown. <span class="tag">L19 only</span> means only Lecture 19 asks it. <span class="tag m">3 marks</span> means: write the definition, a formula or 3–4 points, and a small sketch. That takes about 5–6 lines, or 4 minutes.</div>
+<nav class="toc"><b>Jump to:</b> <a href="#u1">Unit I</a><a href="#u2">Unit II</a><a href="#u3">Unit III</a><a href="#u4">Unit IV</a><a href="#u5">Unit V</a></nav>
+
+<!-- ===================== UNIT I ===================== -->
+<h2 id="u1">Unit I: Sampling and pulse modulation</h2>
+<h3>Section A (3 marks)</h3>
+
+<section class="q star"><h3><span class="tag m">3 marks</span><span class="tag star">★ in A15 U1-Q1</span>A1. State the sampling theorem for a low-pass signal and write the condition for distortionless reconstruction.</h3>
+<p>A band-limited signal with no frequency components above $f_m$ Hz can be completely recovered from its samples if it is sampled uniformly at a rate $f_s$ of at least twice its highest frequency.</p>
+\[\boxed{f_s\ge2f_m}\quad\text{or}\quad T_s\le\frac{1}{2f_m}\]
+<p><b>Distortionless reconstruction</b> needs (i) $f_s\ge2f_m$, so the spectral copies do not overlap, and (ii) an ideal LPF with cut-off between $f_m$ and $f_s-f_m$. The minimum rate $2f_m$ is the <b>Nyquist rate</b>.</p>
+<p class="ref">B2 pp. 30–31 (Eqs. 1.1–1.2).</p></section>
+
+<section class="q"><h3><span class="tag m">3 marks</span><span class="tag">L19 only</span>A2. Differentiate between low-pass sampling and band-pass sampling.</h3>
+<table><tr><th>Low-pass sampling</th><th>Band-pass sampling</th></tr>
+<tr><td>The signal occupies $0$ to $f_m$.</td><td>The signal occupies $f_L$ to $f_H$, with bandwidth $B=f_H-f_L$.</td></tr>
+<tr><td>Minimum rate $f_s=2f_m$.</td><td>Minimum rate $f_s=\dfrac{2f_H}{k}$, where $k=\lfloor f_H/B\rfloor$. This approaches $2B$, which is far below $2f_H$.</td></tr>
+<tr><td>Any $f_s\ge2f_m$ works.</td><td>Only certain ranges of $f_s$ avoid aliasing.</td></tr>
+<tr><td>Recovered with an LPF.</td><td>Recovered with a BPF.</td></tr></table>
+<p><b>Example</b> (B2 Ex. 1.5): a band of 94–106 Hz has $B=12$ and $k=\lfloor106/12\rfloor=8$, so $f_s=2(106)/8=26.5$ Hz instead of 212 Hz.</p>
+<p class="ref">B2 pp. 40–42 (band-pass sampling, Example 1.5).</p></section>
+
+<section class="q star"><h3><span class="tag m">3 marks</span><span class="tag star">★ in A15 U1-Q3</span>A3. Define aliasing. State two ways to prevent aliasing during sampling.</h3>
+<p><b>Aliasing</b> is the overlap of the shifted spectral copies when $f_s&lt;2f_m$. High-frequency components fold back and appear as false low frequencies (aliases) at $|f-kf_s|$. The original signal cannot then be recovered.</p>
+<figure data-spec="5,8" data-cap="Overlapping copies (fs < 2fm)"></figure>
+<p><b>Prevention:</b> (1) put an <b>anti-aliasing LPF</b> before the sampler to limit the signal to $f_s/2$, and (2) sample <b>above the Nyquist rate</b> ($f_s&gt;2f_m$) to leave a guard band.</p>
+<p class="ref">B2 pp. 33–34 (Fig. 1.6).</p></section>
+
+<section class="q star"><h3><span class="tag m">3 marks</span><span class="tag star">★ in A15 U1-Q2</span>A4. Compare ideal sampling and natural sampling on the basis of pulse shape.</h3>
+<table><tr><th>Ideal sampling</th><th>Natural sampling</th></tr>
+<tr><td>Sampling pulses are impulses $\delta(t-nT_s)$ with zero width.</td><td>Sampling pulses are rectangular, with finite width $\tau$.</td></tr>
+<tr><td>Each sample has zero width, and its area equals $x(nT_s)$.</td><td>The top of each pulse <b>follows the shape</b> of $x(t)$ during $\tau$.</td></tr>
+<tr><td>Not physically realisable.</td><td>Realised with a chopper or switch.</td></tr>
+<tr><td>The spectrum copies have equal height.</td><td>The copies are weighted by $\mathrm{sinc}(kf_s\tau)$ but undistorted.</td></tr></table>
+<figure data-pm="ideal,natural" data-cap="Ideal vs natural samples"></figure>
+<p class="ref">B2 pp. 31–35 (Figs. 1.5, 1.7).</p></section>
+
+<section class="q star"><h3><span class="tag m">3 marks</span><span class="tag star">★ in A15 U1-Q4</span>A5. What is flat-top sampling? Mention the cause of aperture effect.</h3>
+<p><b>Flat-top sampling</b> is sample-and-hold. The instantaneous value $x(nT_s)$ is held constant for a duration $\tau$, so every pulse has a flat top. In mathematical form, $s(t)=x_\delta(t)*h(t)$, where $h(t)$ is a rectangle of width $\tau$.</p>
+<p><b>Cause of aperture effect.</b> Holding the sample for a finite time $\tau$ multiplies the spectrum by $H(f)=\tau\,\mathrm{sinc}(f\tau)e^{-j\pi f\tau}$. This attenuates the higher message frequencies and adds a delay of $\tau/2$. The effect grows with the hold time, or aperture, $\tau$. An equalizer $1/H(f)$ corrects it.</p>
+<p class="ref">B2 pp. 36–38 (Eq. 1.13).</p></section>
+
+<section class="q"><h3><span class="tag m">3 marks</span><span class="tag">L19 only</span>A6. Define crosstalk in a time-division multiplexed communication system.</h3>
+<p><b>Crosstalk</b> in TDM is unwanted interference of one channel's signal into another channel's time slot. A pulse in one slot spreads in time because the channel has finite bandwidth, so its tail falls into the next slot. The receiver then picks up part of channel A while sampling channel B.</p>
+<ul><li>Main causes: insufficient channel bandwidth (pulse spreading, or ISI), poor low-frequency response (long pulse tails), and coupling between adjacent wires.</li>
+<li>Remedies: a guard time between slots, enough bandwidth, and pulse shaping or equalization.</li></ul>
+<p class="ref">B2 p. 64 (TDM).</p></section>
+
+<h3>Section B (5 marks), remaining</h3>
+
+<section class="q"><h3><span class="tag">L19 only</span><span class="tag star">related A15 U1-Q5</span>B5. Explain time-division multiplexing with a block diagram. Describe frame formation and synchronization.</h3>
+<figure data-bd="m1@0,0>m1(t); m2@0,1>m2(t); mn@0,2>mN(t); f1@1,0=LPF; f2@1,1=LPF; fn@1,2=LPF; c@2.2,1=Commutator//+ sampler; e@3.3,1=Encoder / PAM//+ framing bits; ch@4.4,1=Channel; d@5.5,1=Decommutator; k@2.2,2.2=Tx clock; s@5.5,2.2=Sync//recovery; m1-f1; m2-f2; mn-fn; f1-c; f2-c; fn-c; c-e; e-ch; ch-d; k|c; s|d" data-rh="64" data-cap="TDM system (B2 Figs. 1.36–1.38). Each decommutator output goes to its own LPF."></figure>
+<p><b>Principle.</b> Each message is sampled only briefly, so the channel is idle between samples. TDM fills those gaps with samples of other messages. Each user gets the <b>whole bandwidth</b> for a short <b>time slot</b>, in turn (round robin).</p>
+<h4>Frame formation</h4>
+<p>One full rotation of the commutator gives a <b>frame</b> of duration $T_s=1/f_s$. The frame holds $N$ slots, one per channel, plus <b>framing/sync bits</b> that mark where the frame starts.</p>
+<table><tr><th>Sync bit</th><th>Ch 1</th><th>Ch 2</th><th>…</th><th>Ch N</th><th>Sync bit</th><th>Ch 1</th><th>…</th></tr>
+<tr><td colspan="5" style="text-align:center">← one frame, Tₛ = 125 µs for voice →</td><td colspan="3" style="text-align:center">next frame</td></tr></table>
+<p><b>Example: T1 (DS1).</b> 24 channels × 8 bits + 1 framing bit = 193 bits per 125 µs frame, so the rate is $193\times8000=1.544$ Mbps.</p>
+<ul><li><b>Synchronous TDM:</b> each slot is fixed to one user, even when that user is idle. Simple, but slots can be wasted.</li>
+<li><b>Asynchronous (statistical) TDM:</b> slots are assigned on demand. Efficient, but each slot needs an address.</li></ul>
+<h4>Synchronization</h4>
+<ol class="steps"><li><b>Bit (clock) synchronization.</b> The receiver clock is recovered from the transitions in the received signal, using a PLL, so that every bit is sampled at its centre.</li>
+<li><b>Frame synchronization.</b> The receiver searches for the known framing pattern, for example an alternating 1010… framing bit in T1 or a unique sync word. Once locked, it knows which slot belongs to which channel. If the pattern is lost, it re-enters search mode.</li>
+<li><b>Requirement.</b> The transmitter commutator and receiver decommutator must rotate at the same rate and in phase. Otherwise the channels are delivered to the wrong outputs.</li></ol>
+<p class="ref">B2 pp. 62–64 (§1.11, TDM types, frame structure and synchronisation).</p></section>
+
+<section class="q"><h3><span class="tag">L19 only</span>B10. Explain crosstalk in multiplexed systems. Discuss its causes and methods of reduction.</h3>
+<p><b>Crosstalk</b> is the unwanted coupling of a signal from one channel into another. In TDM it appears as energy from one time slot leaking into the next. In FDM it appears as energy from one frequency band leaking into another.</p>
+<figure data-pm="ttl" data-cap="A TDM pulse train. Through a band-limited channel, each pulse's tail would extend into the next slot. That tail is crosstalk."></figure>
+<h4>Causes</h4>
+<ol class="steps"><li><b>High-frequency limitation.</b> The channel bandwidth $B$ is too small compared with $1/\tau$, so the pulses spread out. This is like an RC low-pass response, where each pulse decays as $e^{-t/RC}$ into the following slot.</li>
+<li><b>Low-frequency limitation.</b> Poor low-frequency response, such as AC coupling or transformers, causes pulse tilt and long, slowly decaying undershoot that affects many later slots.</li>
+<li><b>Electromagnetic coupling.</b> Capacitive or inductive coupling between adjacent wire pairs causes <i>near-end</i> crosstalk (NEXT) and <i>far-end</i> crosstalk (FEXT).</li>
+<li><b>Timing errors.</b> Jitter or loss of sync causes samples to be taken in the wrong slot.</li>
+<li>In FDM: non-linearity (intermodulation) and imperfect band-pass filters.</li></ol>
+<h4>Methods of reduction</h4>
+<ul><li>Leave a <b>guard time</b> between TDM slots, or guard bands in FDM.</li>
+<li>Provide enough <b>channel bandwidth</b>: $B\ge1/\tau$ keeps the pulse spread small.</li>
+<li>Use <b>pulse shaping</b> (raised-cosine or Nyquist pulses) so that every pulse is zero at the sampling instants of the other slots.</li>
+<li>Use <b>equalizers</b> to correct the channel response.</li>
+<li>Use <b>shielded or twisted-pair cable</b>, spacing and balanced lines to reduce coupling.</li>
+<li>Keep <b>synchronization</b> accurate.</li></ul>
+<p class="ref">B2 p. 26 and p. 64 (crosstalk in TDM). B2 pp. 106–112 (Nyquist pulse shaping, raised cosine).</p></section>
+
+<h3>Section C: case studies</h3>
+
+<section class="q star"><h3><span class="tag star">★ in A15 U1-Q1/Q3</span>Case Study 1. EEG signal, highest significant frequency 1.5 kHz, to be reconstructed at a monitoring station.</h3>
+<p><b>(a) Minimum and practical sampling frequency.</b> The minimum theoretical rate is $f_N=2f_m=2\times1.5=\boxed{3\ \text{kHz}}$. In practice, a guard band of 20–30% is added for a realisable anti-aliasing filter, so $f_s\approx\boxed{4\ \text{kHz}}$ is a sensible choice. That leaves a guard band of $4-1.5-1.5=1$ kHz between the copies. Medical systems often use 5 kHz or more.</p>
+<p><b>(b) Sampling at 2 kHz.</b> Here $f_s=2\ \text{kHz}&lt;3\ \text{kHz}$, which is under-sampling. The folding frequency is $f_s/2=1$ kHz, so every EEG component from 1 to 1.5 kHz folds back. For example, 1.5 kHz appears at $|2-1.5|=0.5$ kHz and 1.2 kHz appears at 0.8 kHz. These false components corrupt the true low-frequency EEG band. The distortion is <b>aliasing</b>, and it cannot be removed after sampling.</p>
+<figure data-spec="1.5,2" data-cap="fs = 2 kHz: the copies overlap from 0.5 to 1.5 kHz (aliasing)"></figure>
+<p><b>(c) Reconstruction approach and the anti-aliasing filter.</b></p>
+<figure data-bd="e@0,0>EEG; a@1,0=Anti-aliasing//LPF (1.5 kHz); s@2.1,0=Sampler / ADC//fs = 4 kHz; l@3.2,0=Link; d@4.3,0=DAC//(hold); r@5.4,0=Reconstruction//LPF + equalizer; e-a; a-s; s-l; l-d; d-r" data-cap="Recommended chain"></figure>
+<ul><li><b>Anti-aliasing filter.</b> A sharp analog LPF before the ADC passes up to 1.5 kHz and strongly attenuates everything above $f_s/2=2$ kHz, such as muscle noise and mains harmonics. This ensures no out-of-band energy can alias into the EEG band.</li>
+<li><b>Reconstruction.</b> In theory, use ideal sinc interpolation, $x(t)=\sum x(nT_s)\mathrm{sinc}[f_s(t-nT_s)]$. In practice, use a DAC with sample-and-hold, followed by a smoothing LPF with cut-off about 1.5–2 kHz and an aperture ($\mathrm{sinc}$) equalizer.</li></ul>
+<p class="ref">B2 pp. 30–38 and B1 pp. 93–94.</p></section>
+
+<section class="q star"><h3><span class="tag star">★ in A15 U1-Q9/Q5</span>Case Study 2. A factory telemetry link multiplexes sensor readings, choosing between PAM, PWM and PPM.</h3>
+<p><b>(a) Parameter varied.</b> <b>PAM</b> varies pulse <b>amplitude</b>. <b>PWM</b> varies pulse <b>width</b> (duration). <b>PPM</b> varies pulse <b>position</b> (timing). The other two parameters stay constant in each case.</p>
+<figure data-pm="msg,pam,pwm,ppm" data-cap="Same sensor signal in PAM, PWM and PPM"></figure>
+<p><b>(b) Recommendation where amplitude noise immunity matters: PPM.</b> Factory noise, such as motors and switching transients, adds mainly to <i>amplitude</i>. In PPM, all pulses have the same amplitude and width, so the receiver can slice or clip the pulses and remove amplitude noise completely. The information lies only in the timing. PPM also has constant transmitted power. The cost is that it needs a synchronised reference clock and more bandwidth. PWM is a simpler second choice: it is also immune to amplitude noise, but its power varies with width.</p>
+<p><b>(c) TDM for many sensors.</b> Each sensor output is band-limited and sampled in turn by a commutator. In each frame, sensor 1 uses slot 1, sensor 2 uses slot 2, and so on, followed by a sync pulse. All the pulses share one cable. At the receiver, a synchronised decommutator routes each slot to its own LPF. With $N$ sensors of bandwidth $W$, the pulse rate is $Nf_s$ and the bandwidth needed is $B_T\ge NW$.</p>
+<figure data-bd="s1@0,0>Sensor 1; s2@0,1>Sensor 2; sn@0,2>Sensor N; c@1.3,1=Commutator//(PPM / PAM); ch@2.5,1=Shared//channel; d@3.7,1=Decommutator//(synced); o@4.8,1>to N outputs; s1-c; s2-c; sn-c; c-ch; ch-d; d-o" data-rh="56" data-cap="TDM of sensor readings"></figure>
+<p class="ref">B2 pp. 42–44 (Fig. 1.13, Table 1.2) and pp. 62–63.</p></section>
+
+<!-- ===================== UNIT II ===================== -->
+<h2 id="u2">Unit II: PCM, quantization and line coding</h2>
+<h3>Section A (3 marks)</h3>
+
+<section class="q star"><h3><span class="tag m">3 marks</span><span class="tag star">★ in A15 U2-Q2</span>A7. Define quantization and quantization step size. Distinguish between uniform and non-uniform quantization.</h3>
+<p><b>Quantization</b> approximates each continuous-amplitude sample by the nearest of a finite set of $L$ levels. <b>Step size</b> $\Delta$ is the spacing between adjacent levels. For a uniform quantizer, $\Delta=\dfrac{2x_{max}}{L}$.</p>
+<table><tr><th>Uniform</th><th>Non-uniform</th></tr>
+<tr><td>Equal step $\Delta$ over the whole range</td><td>Small steps for small amplitudes, large steps for large ones</td></tr>
+<tr><td>Noise $\Delta^2/12$ is the same for all amplitudes, so SQNR is poor for weak signals</td><td>SQNR is nearly constant over a wide range of amplitudes</td></tr>
+<tr><td>Simple</td><td>Implemented by companding (μ-law or A-law)</td></tr></table>
+<p class="ref">B2 pp. 45–51 (§1.8.1, §1.9).</p></section>
+
+<section class="q star"><h3><span class="tag m">3 marks</span><span class="tag star">★ in A15 U2-Q2</span>A8. What is quantization noise? Write its expression for a uniform quantizer.</h3>
+<p><b>Quantization noise</b> is the error $q=x-x_q$ between a sample and its quantized value. It is a round-off error in the range $\pm\Delta/2$. It is assumed uniformly distributed and behaves like additive noise.</p>
+\[\boxed{N_q=\sigma_q^2=\int_{-\Delta/2}^{\Delta/2}\frac{q^2}{\Delta}\,dq=\frac{\Delta^2}{12}=\frac{x_{max}^2}{3\cdot2^{2n}}}\]
+<p>For a sinusoid, $(SNR)_q=1.76+6.02n$ dB.</p>
+<p class="ref">B2 pp. 51–53 (Eqs. 1.21–1.25).</p></section>
+
+<section class="q"><h3><span class="tag m">3 marks</span><span class="tag">L19 only</span>A9. State the purpose of companding in a PCM system.</h3>
+<p><b>Companding</b> means compressing at the transmitter and expanding at the receiver.</p>
+<ul><li>Speech is mostly low-level. With uniform steps, weak signals get a poor SQNR.</li>
+<li>A compressor before the uniform quantizer boosts small amplitudes and compresses large ones. This is equivalent to non-uniform quantization, with fine steps for weak signals and coarse steps for loud ones.</li>
+<li>An expander at the receiver applies the inverse curve to restore the original dynamic range.</li>
+<li>The result is a nearly constant SQNR over about 40 dB of input level, with 8 bits instead of about 12. Standards are μ = 255 (USA) and A = 87.6 (Europe and India).</li></ul>
+<p class="ref">B2 pp. 55–57.</p></section>
+
+<section class="q"><h3><span class="tag m">3 marks</span><span class="tag">L19 only</span>A10. Differentiate between PCM and DPCM.</h3>
+<table><tr><th>PCM</th><th>DPCM</th></tr>
+<tr><td>Each sample is quantized and encoded independently.</td><td>Only the <b>difference</b> $e(n)=x(n)-\hat x(n)$ between the sample and its prediction is quantized.</td></tr>
+<tr><td>No predictor.</td><td>A linear predictor is used in a feedback loop at both ends.</td></tr>
+<tr><td>Needs more bits per sample (about 8 for speech, 64 kbps).</td><td>The difference has a smaller range, so fewer bits are needed (4–6, about 32–48 kbps).</td></tr>
+<tr><td>Ignores the correlation between samples.</td><td>Exploits that correlation and removes redundancy.</td></tr>
+<tr><td>Simple. Errors do not propagate.</td><td>More complex. Slope overload is possible.</td></tr></table>
+<p class="ref">B2 pp. 94–97 (DPCM).</p></section>
+
+<section class="q star"><h3><span class="tag m">3 marks</span><span class="tag star">★ in A15 U2-Q6</span>A11. Define slope-overload distortion and granular noise in delta modulation.</h3>
+<figure data-dm="dm" data-cap="Granular noise (left) and slope overload (steep part)"></figure>
+<p><b>Slope-overload distortion</b> occurs when the message slope exceeds the largest slope the staircase can follow, $\Delta/T_s$. The staircase then lags behind the signal. To avoid it, $\dfrac{\Delta}{T_s}\ge\max\left|\dfrac{dm}{dt}\right|$.</p>
+<p><b>Granular noise</b> occurs when the signal is flat or slowly varying. The staircase oscillates by $\pm\Delta$ around it. A step that is too large causes it.</p>
+<p class="ref">B2 pp. 87–89 (Figs. 2.7–2.8).</p></section>
+
+<section class="q"><h3><span class="tag m">3 marks</span><span class="tag">L19 only</span>A12. What is an eye pattern? State any two parameters that can be observed from it.</h3>
+<p>An <b>eye pattern</b> is the display seen on an oscilloscope when the received baseband signal is applied to the vertical input and the scope is triggered by the symbol clock with a sweep of one or two symbols. All the symbol waveforms overlap and form an "eye" shape. It shows the combined effect of ISI and noise.</p>
+<figure data-plot="eye" data-cap="Eye diagram"></figure>
+<p><b>Parameters:</b> (1) the <b>eye opening</b> (height), which is the noise margin, (2) the <b>eye width</b>, which is the time interval in which the signal can be sampled without error, and the best sampling instant, (3) the <b>slope</b> of the eye sides, which is the sensitivity to timing error, and (4) the <b>zero-crossing spread</b>, which is timing jitter.</p>
+<p class="ref">B1 pp. 622–623 (eye pattern). B2 p. 104 (ISI).</p></section>
+
+<h3>Section B (5 marks), remaining</h3>
+
+<section class="q"><h3><span class="tag">L19 only</span>B14. Explain the principle of companding. Compare μ-law and A-law companding and state why companding improves small-signal performance.</h3>
+<figure data-bd="x@0,0>x(t); c@1.1,0=Compressor; q@2.2,0=Uniform//quantizer + encoder; ch@3.3,0=Channel; d@4.4,0=Decoder; e@5.4,0=Expander; o@6.2,0>x(t); x-c; c-q; q-ch; ch-d; d-e; e-o" data-cw="116" data-cap="Companding in PCM (compressor + expander = compander)"></figure>
+<p><b>Principle.</b> A uniform quantizer gives a constant noise $\Delta^2/12$, so a weak signal has a very poor SQNR. A <b>compressor</b> with a logarithmic characteristic amplifies small amplitudes more than large ones before uniform quantization. This is equivalent to non-uniform steps, small near zero and large near the peaks. The <b>expander</b> at the receiver applies the exact inverse curve.</p>
+<figure data-plot="compand" data-cap="μ-law compressor characteristic"></figure>
+<p><b>μ-law</b> (North America and Japan, μ = 255):</p>
+\[|y|=y_{max}\,\frac{\ln\!\left(1+\mu\frac{|x|}{x_{max}}\right)}{\ln(1+\mu)}\,\mathrm{sgn}(x)\]
+<p><b>A-law</b> (Europe and India, A = 87.6):</p>
+\[|y|=\begin{cases}y_{max}\dfrac{A|x|/x_{max}}{1+\ln A}, & 0\le\dfrac{|x|}{x_{max}}\le\dfrac1A\\[8pt] y_{max}\dfrac{1+\ln(A|x|/x_{max})}{1+\ln A}, & \dfrac1A\le\dfrac{|x|}{x_{max}}\le1\end{cases}\]
+<table><tr><th>Feature</th><th>μ-law</th><th>A-law</th></tr>
+<tr><td>Standard value</td><td>μ = 255</td><td>A = 87.6</td></tr>
+<tr><td>Curve</td><td>Logarithmic throughout, smooth</td><td>Linear for small inputs, logarithmic for large</td></tr>
+<tr><td>Region near zero</td><td>Slightly finer small-signal steps</td><td>Linear segment, so there is no mid-tread idle noise</td></tr>
+<tr><td>Segments (digital)</td><td>15 segments</td><td>13 segments</td></tr>
+<tr><td>Used in</td><td>T1 (1.544 Mbps)</td><td>E1 (2.048 Mbps), ITU G.711</td></tr>
+<tr><td>Dynamic range</td><td>Slightly larger</td><td>Slightly smaller, but better for small signals</td></tr></table>
+<p><b>Why small signals improve.</b> After companding, the effective step size is proportional to the signal level ($\Delta_{eff}\propto|x|$). The quantization noise therefore scales with the signal, and SQNR stays roughly constant at about 38 dB for 8 bits, whether the input is loud or soft. (For μ-law, $(SNR)_q\approx4.77+6.02n-20\log_{10}\ln(1+\mu)=38$ dB with $n=8$.) Without companding, a signal 30 dB below peak would lose a full 30 dB of SQNR.</p>
+<p class="ref">B2 pp. 55–57 (μ-law and A-law on p. 57).</p></section>
+
+<section class="q"><h3><span class="tag">L19 only</span><span class="tag star">related A15 U2-Q1</span>B15. Draw and explain the DPCM transmitter and receiver. Compare DPCM with conventional PCM.</h3>
+<figure data-bd="x@0,0>x(n); a@1,0+; q@2.1,0=Quantizer; e@3.2,0=Encoder; o@4.2,0>DPCM out; s@2.1,1+; p@1,1=Predictor; x-a; a-q:e(n); q-e:eq(n); e-o; q|s; s_p:xq(n); p|a" data-cap="DPCM transmitter. Prediction x̂(n) is fed back to the subtractor."></figure>
+<figure data-bd="i@0,0>in; d@1,0=Decoder; s@2.1,0+; t@2.75,0>•; l@3.5,0=LPF; o@4.4,0>x(t); p@2.75,1=Predictor; i-d; d-s:eq(n); s-t; t-l:xq(n); l-o; t|p; p<s" data-cap="DPCM receiver"></figure>
+<p><b>Transmitter.</b> Adjacent speech samples are highly correlated, so the predictor estimates the next sample $\hat x(n)$ from past reconstructed samples, $\hat x(n)=\sum_{i}a_ix_q(n-i)$. Only the prediction error $e(n)=x(n)-\hat x(n)$ is quantized and encoded. The quantized error $e_q(n)$ is added back to $\hat x(n)$, giving $x_q(n)=\hat x(n)+e_q(n)$, which drives the predictor. The predictor therefore uses exactly the same input as the receiver's predictor, so the quantization errors do not accumulate. It can be shown that $x_q(n)=x(n)+q(n)$.</p>
+<p><b>Receiver.</b> The decoder recovers $e_q(n)$. An identical predictor in a feedback loop forms $x_q(n)=\hat x(n)+e_q(n)$, and an LPF reconstructs the signal.</p>
+<p><b>Prediction gain.</b> $G_p=\sigma_x^2/\sigma_e^2$, typically 4–11 dB for speech. That saves 1–2 bits per sample for the same SQNR.</p>
+<table><tr><th>Feature</th><th>PCM</th><th>DPCM</th></tr>
+<tr><td>Quantity coded</td><td>Sample amplitude</td><td>Prediction error</td></tr>
+<tr><td>Bits/sample (speech)</td><td>8</td><td>4–6</td></tr>
+<tr><td>Bit rate</td><td>64 kbps</td><td>32–48 kbps</td></tr>
+<tr><td>Bandwidth</td><td>Higher</td><td>Lower</td></tr>
+<tr><td>Uses correlation</td><td>No</td><td>Yes</td></tr>
+<tr><td>Hardware</td><td>Simple</td><td>Needs a predictor and feedback</td></tr>
+<tr><td>Distortion</td><td>Quantization noise only</td><td>Quantization noise plus slope overload</td></tr></table>
+<p class="ref">B2 pp. 94–97 (§2.4, DPCM transmitter and receiver).</p></section>
+
+<section class="q"><h3><span class="tag">L19 only</span>B20. Explain inter-symbol interference and the significance of the eye pattern. Discuss the role of pulse shaping in reducing ISI.</h3>
+<p><b>ISI.</b> A band-limited channel spreads each transmitted pulse in time. Its tails overlap the neighbouring symbol intervals. At sampling instant $t=kT_b$, the receiver output is</p>
+\[y(t_k)=\underbrace{a_k\,p(0)}_{\text{wanted}}+\underbrace{\sum_{n\ne k}a_n\,p\big((k-n)T_b\big)}_{\text{ISI}}+n(t_k).\]
+<p>When ISI is large, the receiver makes errors even when there is no noise.</p>
+<p><b>Significance of the eye pattern.</b> It shows the quality of the received signal at a glance. A wide-open eye means little ISI and noise. As ISI grows, the eye closes. From it we can read the noise margin (eye height), the timing margin (eye width), the best sampling instant (where the eye is widest), the sensitivity to timing error (slope) and jitter (crossing spread). It is used to adjust equalizers.</p>
+<figure data-plot="eye" data-cap="Eye diagram with raised-cosine pulses"></figure>
+<h4>Pulse shaping and the Nyquist criterion</h4>
+<p>Zero ISI requires $p(nT_b)=1$ for $n=0$ and $0$ for $n\ne0$. In the frequency domain, this is $\sum_kP\!\left(f-\tfrac{k}{T_b}\right)=T_b$.</p>
+<ul><li><b>Ideal Nyquist pulse:</b> $p(t)=\mathrm{sinc}(t/T_b)$, with minimum bandwidth $B=R_b/2$. It is unrealisable, because it needs a brick-wall filter, and its tails decay only as $1/t$, which makes it sensitive to timing.</li>
+<li><b>Raised-cosine pulse:</b> with roll-off factor $\alpha$ ($0\le\alpha\le1$),
+\[p(t)=\mathrm{sinc}\!\left(\frac{t}{T_b}\right)\frac{\cos(\pi\alpha t/T_b)}{1-4\alpha^2t^2/T_b^2},\qquad B=\frac{R_b}{2}(1+\alpha).\]
+It is zero at every other sampling instant, so there is zero ISI. Its tails decay as $1/t^3$, which tolerates timing errors. The cost is more bandwidth (up to $R_b$ when $\alpha=1$).</li>
+<li>Splitting the shaping between transmitter and receiver (root-raised cosine), together with equalization, keeps ISI low on real channels.</li></ul>
+<p class="ref">B2 p. 104 (ISI), pp. 106–112 (Nyquist criterion, raised cosine) and B1 pp. 622–623 (eye pattern).</p></section>
+
+<h3>Section C: case study</h3>
+<section class="q star"><h3><span class="tag star">★ in A15 U2-Q1/Q2</span>Case Study 3. A digital voice link balances voice quality, bit rate and quantization noise.</h3>
+<p><b>(a) Main stages.</b></p>
+<figure data-bd="m@0,0>speech; l@1,0=LPF 3.4 kHz; s@2,0=Sampler//8 kHz; c@3,0=Compressor; q@4,0=Quantizer//+ encoder; o@5,0>64 kbps; m-l; l-s; s-c; c-q; q-o" data-cw="118" data-cap="Transmitter. The receiver reverses it: regenerator, decoder, expander, LPF."></figure>
+<p>The transmitter applies an anti-aliasing LPF, samples at $f_s\ge2f_m$ (8 kHz), compresses, quantizes to $L=2^n$ levels and encodes $n$ bits per sample. Regenerative repeaters along the path remove noise. The receiver regenerates the bits, decodes them to PAM levels, expands, and passes the result through a reconstruction LPF.</p>
+<p><b>(b) Effect of more bits.</b> $(SNR)_q=1.76+6.02n$ dB, so each extra bit adds <b>about 6 dB</b> of SQNR, because $\Delta$ halves and the noise drops by 4 times. The bit rate $R_b=nf_s$ and the bandwidth $B\ge nf_m$ rise <b>linearly</b> with $n$. Going from 7 to 8 bits gives 43.9 dB → 49.9 dB of SQNR, with 56 → 64 kbps. Voice quality therefore costs bandwidth, and $n=8$ is the usual compromise.</p>
+<p><b>(c) Why companding helps low-amplitude speech.</b> Most speech samples are small, and a uniform quantizer's fixed noise $\Delta^2/12$ swamps them. A μ-law or A-law compressor magnifies small amplitudes, which is like using fine steps for them. The noise therefore becomes proportional to the signal level, and SQNR stays nearly constant over about 40 dB of loudness range. This is achieved with only 8 bits, where about 12 uniform bits would otherwise be needed, so it saves bit rate.</p>
+<p class="ref">B2 pp. 44–57.</p></section>
+
+<!-- ===================== UNIT III ===================== -->
+<h2 id="u3">Unit III: Band-pass digital modulation</h2>
+<h3>Section A (3 marks)</h3>
+
+<section class="q star"><h3><span class="tag m">3 marks</span><span class="tag star">★ in A15 U3-Q1–3</span>A13. Differentiate between ASK, FSK and PSK on the basis of the carrier parameter varied.</h3>
+<figure data-code="nrz,ask,fsk,psk" data-bits="1011" data-cap="Data 1011 in ASK, FSK and PSK"></figure>
+<table><tr><th></th><th>ASK</th><th>FSK</th><th>PSK</th></tr>
+<tr><td>Parameter varied</td><td>Amplitude: $A$ for 1, 0 for 0</td><td>Frequency: $f_1$ for 1, $f_2$ for 0</td><td>Phase: 0 for 1, π for 0</td></tr>
+<tr><td>Constant</td><td>Frequency, phase</td><td>Amplitude</td><td>Amplitude, frequency</td></tr>
+<tr><td>Noise immunity</td><td>Poor</td><td>Better</td><td>Best</td></tr>
+<tr><td>Bandwidth</td><td>$2R_b$</td><td>$2R_b+|f_1-f_2|$ (largest)</td><td>$2R_b$</td></tr></table>
+<p class="ref">B2 pp. 160–180.</p></section>
+
+<section class="q star"><h3><span class="tag m">3 marks</span><span class="tag star">★ in A15 U3-Q4</span>A14. What is coherent detection? How does it differ from non-coherent detection?</h3>
+<p><b>Coherent (synchronous) detection</b> multiplies the received signal by a local carrier that is exactly synchronised in <b>frequency and phase</b> with the transmitted carrier, then integrates (a correlator).</p>
+<table><tr><th>Coherent</th><th>Non-coherent</th></tr>
+<tr><td>Needs carrier phase recovery (PLL, Costas loop)</td><td>Does not need phase information</td></tr>
+<tr><td>Uses a correlator or matched filter</td><td>Uses an envelope detector, a BPF, or a differential (DPSK) detector</td></tr>
+<tr><td>Better $P_e$ (about 1 dB less $E_b/N_0$)</td><td>Slightly worse $P_e$</td></tr>
+<tr><td>Complex and costly</td><td>Simple and cheap</td></tr>
+<tr><td>Used for BPSK, QPSK, QAM</td><td>Used for ASK, FSK, DPSK</td></tr></table>
+<p class="ref">B2 §4.2.2, §4.3.2. B1 p. 231 (§4.5–1).</p></section>
+
+<section class="q star"><h3><span class="tag m">3 marks</span><span class="tag star">★ in A15 U3-Q2</span>A15. State the principle of BPSK and write its two possible carrier phase values.</h3>
+<p>In BPSK, the binary data switches the <b>phase</b> of a constant-amplitude, constant-frequency carrier between two values 180° apart. The two signals are antipodal.</p>
+\[s(t)=\begin{cases}\sqrt{\frac{2E_b}{T_b}}\cos(2\pi f_ct+0), & 1\\[3pt] \sqrt{\frac{2E_b}{T_b}}\cos(2\pi f_ct+\pi)=-\sqrt{\frac{2E_b}{T_b}}\cos2\pi f_ct, & 0\end{cases}\]
+<p><b>Phases: 0° (bit 1) and 180° (bit 0).</b> The signal points are $\pm\sqrt{E_b}$, so $P_e=\tfrac12\mathrm{erfc}\sqrt{E_b/N_0}$.</p>
+<figure data-code="nrz,psk" data-bits="1010" data-cap="BPSK"></figure>
+<p class="ref">B2 pp. 167–168.</p></section>
+
+<section class="q star"><h3><span class="tag m">3 marks</span><span class="tag star">★ in A15 U3-Q5</span>A16. What is DPSK? State one advantage over BPSK.</h3>
+<p><b>DPSK</b> (differential PSK) combines differential encoding with BPSK. Information is carried by the <b>phase change</b> between successive bits rather than by the absolute phase. The encoding rule is $d_k=b_k\oplus d_{k-1}$. The receiver compares each bit with the previous one, using a delay of $T_b$ and a multiplier.</p>
+<p><b>Advantage:</b> it needs <b>no coherent carrier recovery</b>, because the previous bit acts as the phase reference. The receiver is simpler and immune to the 180° phase ambiguity. Its error probability is $P_e=\tfrac12e^{-E_b/N_0}$, only about 1 dB worse than BPSK.</p>
+<p class="ref">B2 p. 187 (§4.6).</p></section>
+
+<section class="q"><h3><span class="tag m">3 marks</span><span class="tag">L19 only</span>A17. Define minimum shift keying (MSK). State its key phase-continuity property.</h3>
+<p><b>MSK</b> is continuous-phase binary FSK with modulation index $h=0.5$. The tone spacing is the <b>minimum</b> that keeps the two tones orthogonal:</p>
+\[\Delta f=f_1-f_2=\frac{1}{2T_b}.\]
+<p>It can also be viewed as offset QPSK with half-sinusoid pulse shaping.</p>
+<p><b>Phase continuity:</b> the phase changes <b>linearly by exactly ±π/2</b> over each bit interval, +π/2 for a 1 and −π/2 for a 0:</p>
+\[\theta(t)=\theta(0)\pm\frac{\pi t}{2T_b}.\]
+<p>The phase is therefore <b>continuous at every bit boundary</b>, with no abrupt jumps. This gives a constant envelope and compact sidelobes that fall as $f^{-4}$.</p>
+<p class="ref">B2 pp. 196–199 (MSK). B1 pp. 142–143.</p></section>
+
+<section class="q star"><h3><span class="tag m">3 marks</span><span class="tag star">★ in A15 U3-Q8</span>A18. What is M-ary modulation? Define the number of bits represented by each M-ary symbol.</h3>
+<p>In <b>M-ary modulation</b>, groups of $k$ bits are sent as one of $M$ distinct symbols, each with a different amplitude, phase or frequency, or a combination. Examples are M-PSK, M-FSK and M-QAM.</p>
+\[\boxed{M=2^k\quad\Leftrightarrow\quad k=\log_2M\ \text{bits/symbol}},\qquad T_s=kT_b,\quad R_s=\frac{R_b}{k}.\]
+<p>For example, QPSK has $M=4$ and 2 bits per symbol, and 16-QAM has 4 bits per symbol. A larger M reduces the symbol rate and bandwidth for PSK and QAM, but needs more power for the same error rate.</p>
+<p class="ref">B2 pp. 191–195.</p></section>
+
+<h3>Section B (5 marks), remaining</h3>
+<section class="q"><h3><span class="tag">L19 only</span>B30. Explain MSK generation and detection. Discuss continuous phase, constant envelope and its spectral characteristics.</h3>
+<p><b>MSK signal.</b> It is CPFSK with $f_{1,2}=f_c\pm\frac{1}{4T_b}$, so $\Delta f=\frac1{2T_b}$. Equivalently, it is offset QPSK with half-sine weighting:</p>
+\[s(t)=a_I(t)\cos\!\left(\frac{\pi t}{2T_b}\right)\cos2\pi f_ct+a_Q(t)\sin\!\left(\frac{\pi t}{2T_b}\right)\sin2\pi f_ct,\qquad a_I,a_Q=\pm1 .\]
+<p>Each of $a_I$ and $a_Q$ lasts $2T_b$, and $a_Q$ is offset from $a_I$ by $T_b$.</p>
+<figure data-bd="b@0,0.5>data; s@1,0.5=S/P//(offset Tb); w1@2.1,0x; w2@2.1,1x; c1@3.2,0x; c2@3.2,1x; a@4.2,0.5+; o@5,0.5>MSK; h1@2.1,-0.8>cos(πt/2Tb); h2@2.1,1.8>sin(πt/2Tb); k1@3.2,-0.8>cos 2πfct; k2@3.2,1.8>sin 2πfct; b-s; s-w1:aI(t); s-w2:aQ(t); w1-c1; w2-c2; c1-a; c2-a; a-o; h1|w1; h2|w2; k1|c1; k2|c2" data-rh="80" data-cap="MSK transmitter: offset I/Q streams, half-sine weighting, quadrature carriers"></figure>
+<p><b>Generation.</b> The bit stream is split into even (I) and odd (Q) streams, each held for $2T_b$, with the Q stream delayed by $T_b$. Each stream is multiplied by a half-sinusoid weighting, $\cos(\pi t/2T_b)$ or $\sin(\pi t/2T_b)$, and then by its carrier, $\cos$ or $\sin\ 2\pi f_ct$. The two arms are added. Alternatively, MSK can be generated directly as a VCO-based FSK with $h=0.5$.</p>
+<figure data-bd="r@0,0.5>x(t); m1@1.1,0x; m2@1.1,1x; i1@2.2,0=∫ over 2Tb; i2@2.2,1=∫ over 2Tb; d1@3.3,0=Decision//(sample at 2kTb); d2@3.3,1=Decision//(sample at (2k+1)Tb); p@4.4,0.5=Interleave//(P/S); o@5.2,0.5>bits; r-m1; r-m2; m1-i1; m2-i2; i1-d1; i2-d2; d1-p; d2-p; p-o" data-rh="80" data-cap="Coherent MSK receiver. The references are the weighted carriers cos(πt/2Tb)cos2πfct and sin(πt/2Tb)sin2πfct."></figure>
+<p><b>Detection.</b> Two correlators multiply the received signal by the same weighted quadrature carriers and integrate over $2T_b$, offset by $T_b$ from each other. Sign decisions recover $a_I$ and $a_Q$, which are interleaved back into the bit stream. The BER is the same as BPSK: $\tfrac12\mathrm{erfc}\sqrt{E_b/N_0}$.</p>
+<h4>Properties</h4>
+<ul><li><b>Continuous phase.</b> $\theta(t)$ rises or falls linearly by π/2 per bit, and the half-sine weighting makes each arm go to zero exactly when the other is at its peak. There are no phase jumps at bit boundaries. QPSK, by contrast, can jump by ±90° or 180°.</li>
+<li><b>Constant envelope.</b> $\sqrt{\cos^2(\cdot)+\sin^2(\cdot)}=1$, so $|s(t)|$ is constant. Efficient non-linear (class C) amplifiers can be used without spectral regrowth.</li>
+<li><b>Spectrum.</b> The PSD is $S(f)=\dfrac{16E_b}{\pi^2}\left[\dfrac{\cos2\pi fT_b}{1-16f^2T_b^2}\right]^2$. The main lobe is $1.5R_b$ wide (null to null), compared with $R_b$ for QPSK. The sidelobes fall off as $f^{-4}$, compared with $f^{-2}$ for QPSK. The 99% power bandwidth is about $1.2R_b$, compared with about $8R_b$ for QPSK, so adjacent-channel interference is much lower. This is why GSM uses GMSK.</li></ul>
+<p class="ref">B2 pp. 196–199 (§4.10 MSK) and B1 pp. 142–143.</p></section>
+
+<h3>Section C: case study</h3>
+<section class="q star"><h3><span class="tag star">★ in A15 U3-Q2/Q6, U4-Q6</span>Case Study 4. A satellite link over a noisy channel, choosing between BPSK, BFSK and QPSK.</h3>
+<p><b>(a) How BPSK represents 0 and 1.</b> A constant-amplitude carrier is sent with phase <b>0° for bit 1</b>, $\sqrt{2E_b/T_b}\cos2\pi f_ct$, and <b>180° for bit 0</b>, $-\sqrt{2E_b/T_b}\cos2\pi f_ct$. At every bit change the carrier phase reverses. In signal space, the two points sit at $\pm\sqrt{E_b}$ on one axis.</p>
+<figure data-code="nrz,psk" data-bits="1001" data-cap="BPSK phase reversals"></figure>
+<p><b>(b) BPSK vs QPSK.</b></p>
+<table><tr><th></th><th>BPSK</th><th>QPSK</th></tr>
+<tr><td>Bits/symbol</td><td>1</td><td>2</td></tr>
+<tr><td>Bandwidth for rate $R_b$</td><td>$2R_b$ (null to null)</td><td>$R_b$ (half)</td></tr>
+<tr><td>Bandwidth efficiency</td><td>About 0.5–1 bit/s/Hz</td><td>About 1–2 bit/s/Hz (double)</td></tr>
+<tr><td>BER at the same $E_b/N_0$</td><td>$\tfrac12\mathrm{erfc}\sqrt{E_b/N_0}$</td><td>Same</td></tr></table>
+<p><b>(c) Recommendation where noise immunity comes first: BPSK, with QPSK as the practical alternative.</b> BPSK's antipodal signals give the largest distance per bit, $2\sqrt{E_b}$, so it reaches $P_e=10^{-5}$ at only 9.6 dB. BFSK needs 3 dB more because its signals are only orthogonal. BPSK has a constant envelope, suits non-linear satellite TWT amplifiers, and is the most robust to noise. If the transponder bandwidth is also limited, QPSK gives the <i>same</i> BER per bit at half the bandwidth. That is why most satellite links (DVB-S) use QPSK.</p>
+<p class="ref">B2 pp. 167–186. B1 pp. 245–248.</p></section>
+
+<!-- ===================== UNIT IV ===================== -->
+<h2 id="u4">Unit IV: Detection and error performance</h2>
+<h3>Section A (3 marks)</h3>
+
+<section class="q star"><h3><span class="tag m">3 marks</span><span class="tag star">★ in A15 U4-Q1</span>A19. What is a matched filter? State the condition under which its output SNR is maximum.</h3>
+<p>A <b>matched filter</b> is the linear filter that maximises the output peak-signal-to-noise ratio for a known pulse $g(t)$ in white Gaussian noise. Its impulse response is the time-reversed, delayed copy of the pulse:</p>
+\[\boxed{h(t)=k\,g(T-t)}\quad\Leftrightarrow\quad H(f)=kG^*(f)e^{-j2\pi fT}\]
+<p><b>Condition:</b> the output is sampled at $t=T$, the end of the pulse. The maximum SNR there is $\eta_{max}=2E/N_0$, which depends only on the pulse energy and not its shape.</p>
+<p class="ref">B2 pp. 98–103.</p></section>
+
+<section class="q star"><h3><span class="tag m">3 marks</span><span class="tag star">★ in A15 U4-Q2</span>A20. Define a correlator receiver and mention its function in digital detection.</h3>
+<p>A <b>correlator receiver</b> multiplies the received signal $x(t)$ by a locally stored reference or basis function $\phi_j(t)$ and integrates over one symbol period:</p>
+\[x_j=\int_0^Tx(t)\phi_j(t)\,dt .\]
+<figure data-bd="x@0,0>x(t); m@1,0x; i@2,0=∫ dt (0 to T); s@3,0=Sample t = T; o@4,0>xj; f@1,1>φj(t); x-m; m-i; i-s; s-o; f|m" data-cw="112" data-cap="One correlator branch"></figure>
+<p><b>Function:</b> it measures the projection of the received signal onto each reference waveform, giving the coordinates of the signal-space vector. The decision device then chooses the closest signal point. At $t=T$, it is equivalent to the matched filter.</p>
+<p class="ref">B2 pp. 145–149.</p></section>
+
+<section class="q star"><h3><span class="tag m">3 marks</span><span class="tag star">★ in A15 U4-Q4</span>A21. What is signal-space representation? State the significance of orthogonal basis functions.</h3>
+<p><b>Signal-space representation</b> expresses each of the $M$ signals as a linear combination of $N\le M$ orthonormal basis functions:</p>
+\[s_i(t)=\sum_{j=1}^{N}s_{ij}\phi_j(t),\qquad s_{ij}=\int_0^Ts_i(t)\phi_j(t)dt .\]
+<p>Each waveform becomes a <b>point (vector)</b> $\mathbf s_i=(s_{i1},\dots,s_{iN})$.</p>
+<p><b>Significance of orthogonal basis functions:</b> (1) the coordinates are found independently by simple correlation, (2) energy equals squared length, $E_i=\lVert\mathbf s_i\rVert^2$, (3) the noise components on different axes are independent, and (4) detection reduces to minimum-distance geometry, so $P_e$ depends only on distances. They also give the minimum number of correlators, N.</p>
+<p class="ref">B2 pp. 128–134.</p></section>
+
+<section class="q star"><h3><span class="tag m">3 marks</span><span class="tag star">★ in A15 U4-Q3</span>A22. What is the Gram–Schmidt orthogonalization procedure used for in digital communication?</h3>
+<p>It is used to <b>construct a set of orthonormal basis functions</b> $\{\phi_j(t)\}$ from any given set of $M$ finite-energy signals. The first function is $\phi_1=s_1/\sqrt{E_1}$. Each later one is the normalised part of $s_i$ left after its projections onto the earlier $\phi$'s are subtracted: $g_i=s_i-\sum_js_{ij}\phi_j$.</p>
+<p><b>Uses:</b> it finds the dimension $N$ of the signal set, gives each waveform's vector coordinates, and so defines the correlator bank (N branches) of the optimum receiver. It is the basis for computing distances and error probability.</p>
+<p class="ref">B2 pp. 134–139. B1 pp. 52–53.</p></section>
+
+<section class="q"><h3><span class="tag m">3 marks</span><span class="tag">L19 only</span>A23. Define probability of error and bit error probability.</h3>
+<p><b>Probability of (symbol) error</b> $P_e$ is the probability that the detector decides a symbol different from the one transmitted. For equally likely symbols,</p>
+\[P_e=\sum_{i=1}^{M}P(m_i)\,P(\hat m\ne m_i\,|\,m_i).\]
+<p><b>Bit error probability</b> (BER) $P_b$ is the probability that a transmitted <b>bit</b> is received in error. In the long run, it is the number of bit errors divided by the total number of bits sent. For binary schemes $P_b=P_e$. For M-ary schemes with Gray coding, $P_b\approx P_e/\log_2M$.</p>
+<p class="ref">B2 §4.3.4. B1 §4.3.</p></section>
+
+<section class="q star"><h3><span class="tag m">3 marks</span><span class="tag star">★ in A15 U4-Q5</span>A24. State the relationship between signal energy, noise power spectral density and BPSK error probability.</h3>
+\[\boxed{P_e=\frac12\,\mathrm{erfc}\!\left(\sqrt{\frac{E_b}{N_0}}\right)=Q\!\left(\sqrt{\frac{2E_b}{N_0}}\right)}\]
+<p>Here $E_b$ is the energy per bit and $N_0/2$ is the two-sided noise PSD. The error depends only on the ratio $E_b/N_0$. Raising $E_b$ or lowering $N_0$ reduces $P_e$ exponentially. For example, at 9.6 dB $P_e\approx10^{-5}$, and at 6.6 dB $P_e\approx10^{-3}$.</p>
+<p class="ref">B2 pp. 175–176.</p></section>
+
+<h3>Section B (5 marks), remaining</h3>
+<section class="q"><h3><span class="tag">L19 only</span>B38. Explain the error performance of square M-QAM and discuss the effect of increasing constellation size.</h3>
+<p><b>Square M-QAM</b> ($M=4,16,64,\dots$) is two independent $\sqrt M$-level PAM signals, one on the I carrier and one on the Q carrier. The levels are $a_i,b_i\in\{\pm1,\pm3,\dots,\pm(\sqrt M-1)\}d/2$, where $d$ is the minimum distance.</p>
+<figure data-con="16qam" data-cap="16-QAM with its decision boundaries"></figure>
+<p><b>Derivation outline.</b></p>
+<ol class="steps"><li>For one $\sqrt M$-ary PAM arm, the symbol error is
+\[P_{\sqrt M}=2\left(1-\frac1{\sqrt M}\right)Q\!\left(\frac{d/2}{\sqrt{N_0/2}}\right).\]
+Inner points can err in two directions and the two edge points in only one, which gives the factor $(1-1/\sqrt M)$.</li>
+<li>The two arms are independent. A symbol is correct only if both are correct, so $P_c=(1-P_{\sqrt M})^2$ and $P_e=1-P_c\approx2P_{\sqrt M}$.</li>
+<li>Express $d$ through the average energy, $E_{av}=\dfrac{(M-1)d^2}{6}$.</li></ol>
+\[\boxed{P_e\approx4\left(1-\frac{1}{\sqrt M}\right)Q\!\left(\sqrt{\frac{3E_{av}}{(M-1)N_0}}\right)=2\left(1-\frac1{\sqrt M}\right)\mathrm{erfc}\sqrt{\frac{3\log_2M}{2(M-1)}\cdot\frac{E_b}{N_0}}}\]
+<p>using $E_{av}=E_b\log_2M$. With Gray coding, $P_b\approx P_e/\log_2M$.</p>
+<table><tr><th>M</th><th>Bits/symbol</th><th>Bandwidth efficiency</th><th>$E_b/N_0$ for BER $10^{-5}$</th></tr>
+<tr><td>4 (= QPSK)</td><td>2</td><td>2 b/s/Hz</td><td>≈ 9.6 dB</td></tr>
+<tr><td>16</td><td>4</td><td>4 b/s/Hz</td><td>≈ 13.4 dB</td></tr>
+<tr><td>64</td><td>6</td><td>6 b/s/Hz</td><td>≈ 17.8 dB</td></tr></table>
+<p><b>Effect of a larger M.</b></p>
+<ul><li>More bits per symbol, so higher bandwidth efficiency and less bandwidth for the same bit rate.</li>
+<li>At fixed average energy, the points crowd together and $d_{min}$ shrinks. The argument $\frac{3\log_2M}{2(M-1)}$ falls, so $P_e$ rises. Each 4-fold increase in M costs about 4 dB or more of $E_b/N_0$.</li>
+<li>More sensitivity to phase noise, amplifier non-linearity (larger peak-to-average power) and synchronisation errors.</li>
+<li>So a high M is used only on high-SNR channels such as cable, Wi-Fi close to the router, and microwave links. Adaptive modulation lowers M when the SNR drops.</li></ul>
+<p class="ref">B1 pp. 215–219 (§4.3–3, Eq. 4.3–30, Example 4.3–1) and B2 p. 194.</p></section>
+
+<h3>Section C: case study</h3>
+<section class="q star"><h3><span class="tag star">★ in A15 U4-Q1/Q2/Q10</span>Case Study 5. An AWGN receiver, comparing a matched-filter detector and a correlator detector.</h3>
+<p><b>(a) Matched-filter principle and condition.</b> The filter is designed to fit the known pulse: $h(t)=kg(T-t)$. Its frequency response emphasises the frequencies where the signal is strong, and its phase aligns all components so they add in phase at one instant. The output SNR is <b>maximum at the sampling instant $t=T$</b>, where it reaches $2E/N_0$. This follows from the Schwarz inequality, with equality when $H(f)=kG^*(f)e^{-j2\pi fT}$.</p>
+<figure data-bd="x@0,0>g(t)+w(t); h@1.3,0=h(t) = kg(T − t); s@2.6,0=Sample t = T; o@3.6,0>SNR max = 2E/N0; x-h; h-s; s-o" data-cw="132" data-cap="Matched-filter detector"></figure>
+<p><b>(b) How the correlator measures the signal along a reference.</b> It computes the inner product $x_j=\int_0^Tx(t)\phi_j(t)dt$, which multiplies the input point by point by the reference and integrates. Because the $\phi_j$ are orthonormal, $x_j=s_{ij}+w_j$. That is exactly the coordinate (projection) of the received signal on axis $\phi_j$, and the parts orthogonal to $\phi_j$ integrate to zero. At $t=T$, the correlator output equals the matched-filter output, so both give the same performance.</p>
+<p><b>(c) Effect of lower received energy.</b> Since $P_e=\tfrac12\mathrm{erfc}\sqrt{E_b/N_0}$, a lower $E_b$ moves the signal points closer to the decision threshold while the noise spread $\sqrt{N_0/2}$ stays the same. The Gaussian tails that cross the threshold grow, and $P_e$ rises <b>exponentially</b>. Halving the energy (−3 dB) takes $P_e$ from about $10^{-5}$ to about $1.2\times10^{-3}$, roughly 100 times worse. To compensate, increase the power, use longer bits or error-control coding, or reduce the receiver noise.</p>
+<figure data-plot="gauss" data-cap="Error is the shaded overlap. It grows as ±√Eb move inward."></figure>
+<p class="ref">B2 pp. 98–103, 145–149 and 175–176.</p></section>
+
+<!-- ===================== UNIT V ===================== -->
+<h2 id="u5">Unit V: Information theory and coding</h2>
+<h3>Section A (3 marks)</h3>
+
+<section class="q star"><h3><span class="tag m">3 marks</span><span class="tag star">★ in A15 U5-Q1</span>A25. Define self-information and entropy. State the unit of entropy when the logarithm to base 2 is used.</h3>
+<p><b>Self-information</b> of a symbol with probability $p_k$ is $I(x_k)=\log_2\dfrac1{p_k}$. Less probable symbols carry more information.</p>
+<p><b>Entropy</b> is the average information per source symbol:</p>
+\[H(X)=\sum_kp_k\log_2\frac1{p_k},\qquad 0\le H\le\log_2K .\]
+<p><b>Unit:</b> with $\log_2$, entropy is measured in <b>bits per symbol</b>. With $\ln$ it is in nats, and with $\log_{10}$ in decits (Hartleys).</p>
+<p class="ref">B2 pp. 207–209.</p></section>
+
+<section class="q"><h3><span class="tag m">3 marks</span><span class="tag star">★ in A15 U5-Q2/Q5</span>A26. Define information rate and channel capacity.</h3>
+<p><b>Information rate</b> is the average information produced per second by a source emitting $r$ symbols/s:</p>
+\[R=r\,H\ \text{bits/s}.\]
+<p><b>Channel capacity</b> is the maximum mutual information per channel use, maximised over all input distributions. It is the highest rate at which information can be sent with arbitrarily small error:</p>
+\[C=\max_{p(x)}I(X;Y)\ \text{bits/symbol}.\]
+<p>For a band-limited AWGN channel, $C=B\log_2(1+S/N)$ bits/s.</p>
+<p class="ref">B2 pp. 219–223.</p></section>
+
+<section class="q star"><h3><span class="tag m">3 marks</span><span class="tag star">★ in A15 U5-Q5</span>A27. State Shannon's channel-capacity theorem for a band-limited AWGN channel.</h3>
+<p>The capacity of a channel of bandwidth $B$ Hz, disturbed by additive white Gaussian noise of PSD $N_0/2$, with average signal power $S$, is</p>
+\[\boxed{C=B\log_2\!\left(1+\frac{S}{N_0B}\right)\ \text{bits/s}}\]
+<p>Information at any rate $R\le C$ can be transmitted with an arbitrarily small probability of error using suitable coding. Error-free transmission is impossible at $R&gt;C$. As $B\to\infty$, $C\to1.44\,S/N_0$.</p>
+<p class="ref">B2 pp. 221–223. B1 p. 379.</p></section>
+
+<section class="q star"><h3><span class="tag m">3 marks</span><span class="tag star">★ in A15 U5-Q7</span>A28. What is source coding? State the objective of source encoding.</h3>
+<p><b>Source coding</b> converts the source symbols into binary codewords. It assigns <b>short codes to frequent symbols and long codes to rare ones</b>, as in Huffman and Shannon–Fano coding, while keeping the code uniquely decodable (a prefix code).</p>
+<p><b>Objective:</b> to minimise the average codeword length $\bar L=\sum p_kl_k$ toward the entropy limit $H(X)$. This removes redundancy and gives the lowest possible bit rate and bandwidth. Efficiency is $\eta=H/\bar L\to1$, and the source coding theorem guarantees $\bar L\ge H$.</p>
+<p class="ref">B1 pp. 354–365.</p></section>
+
+<section class="q"><h3><span class="tag m">3 marks</span><span class="tag">L19 only</span>A29. Differentiate between linear block codes and cyclic codes.</h3>
+<table><tr><th>Linear block code</th><th>Cyclic code</th></tr>
+<tr><td>The sum (XOR) of any two codewords is a codeword.</td><td>A linear code that is also closed under cyclic shift: every cyclic shift of a codeword is a codeword.</td></tr>
+<tr><td>Described by a generator matrix $G=[I_k\,|\,P]$ and a parity-check matrix $H$.</td><td>Described by a generator polynomial $g(x)$ of degree $n-k$ that divides $x^n+1$.</td></tr>
+<tr><td>Encoding by matrix multiplication, $c=mG$.</td><td>Encoding by polynomial division, using a shift register (LFSR).</td></tr>
+<tr><td>Syndrome $s=rH^T$ found by table look-up.</td><td>Syndrome found as the remainder of $r(x)/g(x)$, with simple hardware.</td></tr>
+<tr><td>Example: Hamming (7,4).</td><td>Examples: CRC, BCH, RS. Cyclic codes are a subclass of linear codes.</td></tr></table>
+<p class="ref">B2 pp. 232–248. B1 pp. 419 and 466.</p></section>
+
+<section class="q"><h3><span class="tag m">3 marks</span><span class="tag">L19 only</span>A30. What is a convolutional code? Define code rate.</h3>
+<p>A <b>convolutional code</b> is an error-control code with memory. The encoder passes the input bits through a shift register of length $K$ (the constraint length), and each output bit is a modulo-2 sum of the current input and previous inputs. It works on a continuous stream rather than fixed blocks, and is usually decoded by the Viterbi algorithm.</p>
+<p><b>Code rate:</b></p>
+\[r=\frac{k}{n}=\frac{\text{number of input bits}}{\text{number of output bits per step}}.\]
+<p>For example, an encoder producing 2 output bits for every input bit has $r=1/2$.</p>
+<p class="ref">B1 p. 510 onwards (convolutional codes).</p></section>
+
+<h3>Section B (5 marks), remaining</h3>
+<section class="q"><h3><span class="tag">L19 only</span>B48. Explain the construction and properties of a linear block code. Define codeword, minimum Hamming distance and error-detection capability.</h3>
+<p><b>Construction.</b> An $(n,k)$ code adds $n-k$ parity bits to every $k$-bit message, giving $n$-bit codewords. In systematic form:</p>
+\[\mathbf c=\mathbf m\,G,\qquad G=[\,I_k\ |\ P\,]_{k\times n},\qquad H=[\,P^T\ |\ I_{n-k}\,],\qquad \mathbf cH^T=\mathbf 0 .\]
+<p>The parity bits are $\mathbf b=\mathbf mP$. The receiver computes the <b>syndrome</b> $\mathbf s=\mathbf rH^T$. If $\mathbf s=0$, it accepts the word. Otherwise $\mathbf s$ points to the error pattern.</p>
+<h4>Example: (7,4) Hamming code</h4>
+\[P=\begin{bmatrix}1&1&0\\0&1&1\\1&1&1\\1&0&1\end{bmatrix}.\]
+<p>For $\mathbf m=1011$: $\mathbf b=1\cdot110\oplus0\cdot011\oplus1\cdot111\oplus1\cdot101=100$. So $\mathbf c=\boxed{1011\,100}$.</p>
+<h4>Definitions</h4>
+<ul><li><b>Codeword:</b> any of the $2^k$ valid $n$-bit sequences produced by the encoder (rows of $G$ and their XOR combinations).</li>
+<li><b>Hamming weight</b> $w(\mathbf c)$: the number of 1s. <b>Hamming distance</b> $d(\mathbf c_1,\mathbf c_2)$: the number of positions in which two words differ, which equals $w(\mathbf c_1\oplus\mathbf c_2)$.</li>
+<li><b>Minimum Hamming distance</b> $d_{min}$: the smallest distance between any two distinct codewords. For a linear code, this equals the <b>smallest weight of a non-zero codeword</b>. For Hamming (7,4), $d_{min}=3$.</li>
+<li><b>Error-detection capability:</b> up to $s=d_{min}-1$ errors. <b>Error-correction capability:</b> $t=\lfloor(d_{min}-1)/2\rfloor$. Hamming (7,4) detects 2 errors or corrects 1.</li></ul>
+<h4>Properties</h4>
+<ol class="steps"><li>The all-zero word is a codeword, and the XOR of two codewords is a codeword (linearity).</li>
+<li>$d_{min}$ equals the minimum non-zero weight.</li>
+<li>$GH^T=0$, and the syndrome depends only on the error pattern: $\mathbf s=\mathbf eH^T$.</li>
+<li>Code rate $r=k/n$. Hamming bound: $2^{n-k}\ge\sum_{i=0}^{t}\binom ni$.</li></ol>
+<p class="ref">B2 pp. 232–248 (linear block codes, Hamming distance) and B1 p. 419 onwards.</p></section>
+
+<section class="q"><h3><span class="tag">L19 only</span>B49. Draw and explain the encoder and decoder of a cyclic code. Describe the role of the generator polynomial.</h3>
+<p><b>Generator polynomial.</b> For an $(n,k)$ cyclic code, $g(x)=1+g_1x+\dots+x^{n-k}$ is a factor of $x^n+1$. Every codeword polynomial is a multiple of $g(x)$. Its <b>role</b>: it defines the code completely, fixes the parity structure, sets the feedback taps of the shift-register encoder and syndrome circuit, and determines $d_{min}$ and the error-detecting power (for example CRC polynomials).</p>
+<p><b>Systematic encoding.</b></p>
+\[\mathbf c(x)=x^{n-k}m(x)+b(x),\qquad b(x)=\text{remainder}\left[\frac{x^{n-k}m(x)}{g(x)}\right].\]
+<figure data-bd="m@0,0>message (k bits); a@1,0+; r0@2,0=D0; b@3,0+; r1@4,0=D1; r2@5,0=D2; o@6,0>parity out; m-a; a-r0; r0-b; b-r1; r1-r2; r2-o; r2~a:feedback (gate ON for k shifts); r2~b" data-cw="104" data-cap="Encoder for g(x) = 1 + x + x³, the (7,4) code: an (n−k) = 3 stage dividing LFSR. Taps are at the non-zero coefficients of g(x)."></figure>
+<p><b>Encoder operation.</b> (1) With the gate ON, the $k$ message bits enter, and are also sent straight to the output. The register divides by $g(x)$. (2) After $k$ shifts, the register holds the remainder $b(x)$. (3) The gate is turned OFF and the switch is moved so that the $n-k$ parity bits are shifted out after the message.</p>
+<p><b>Example.</b> $m=1001$, so $m(x)=1+x^3$ and $x^3m(x)=x^3+x^6$. Dividing by $x^3+x+1$ gives remainder $x+x^2$, so $b=011$. The codeword is $c=\boxed{011\,1001}$, with $c(x)=x+x^2+x^3+x^6=(1+x^2+x^3)\,g(x)$. It is divisible by $g(x)$, as it should be.</p>
+<figure data-bd="r@0,0>received r (n bits); a@1,0+; s0@2,0=S0; b@3,0+; s1@4,0=S1; s2@5,0=S2; e@5,1=Error-pattern//detector; s2~a; s2~b; r-a; a-s0; s0-b; b-s1; s1-s2; s2|e" data-cw="104" data-cap="Syndrome calculator: the same divider applied to r(x)"></figure>
+<p><b>Decoder.</b> (1) The received $r(x)$ is shifted into the syndrome register, which computes $s(x)=\text{rem}[r(x)/g(x)]$. A buffer stores $r$. (2) If $s(x)=0$, there is no detectable error and the message is read out. (3) Otherwise, an error-pattern detector (Meggitt decoder) recognises the syndrome of an error in the bit currently at the buffer output and complements it. The syndrome register keeps shifting, so each bit is checked in turn. In CRC use, a non-zero syndrome simply triggers a retransmission request.</p>
+<p class="ref">B1 pp. 466–482 (cyclic codes, generator polynomial, shift-register encoders).</p></section>
+
+<section class="q"><h3><span class="tag">L19 only</span>B50. Explain burst-error correction and convolutional coding. Describe the basic operation of a convolutional encoder and decoder.</h3>
+<h4>Burst errors</h4>
+<p>A <b>burst of length b</b> is a group of errors confined to $b$ consecutive bits, where the first and last bits are in error. It is caused by fading, impulse noise or scratches. Random-error codes fail on bursts. Remedies:</p>
+<ul><li><b>Burst-correcting codes</b> such as Fire codes and Reed–Solomon. By the Reiger bound, correcting bursts of length $b$ needs $n-k\ge2b$.</li>
+<li><b>Interleaving.</b> Codewords are written row by row into a $D\times n$ array and sent column by column. A burst of length up to $D$ then puts at most one error in each codeword, which a single-error-correcting code can fix. The receiver de-interleaves.</li></ul>
+<table><tr><th colspan="4">Interleaver: write rows, send columns</th></tr><tr><td>a1 a2 a3 a4</td><td>b1 b2 b3 b4</td><td>c1 c2 c3 c4</td><td>sent: a1 b1 c1 a2 b2 c2 …</td></tr></table>
+<h4>Convolutional encoder (rate 1/2, K = 3, generators 111 and 101)</h4>
+<figure data-bd="u@0,1>input u; d1@1.3,1=D//(s1); d2@2.6,1=D//(s2); a1@1.9,0+; a2@1.9,2+; o1@3.6,0>v1 = u ⊕ s1 ⊕ s2; o2@3.6,2>v2 = u ⊕ s2; u-d1; d1-d2; u|a1; d1|a1; d2|a1; u|a2; d2|a2; a1-o1; a2-o2" data-rh="62" data-cw="122" data-cap="Rate-½ convolutional encoder. A commutator sends v1 v2 for every input bit."></figure>
+<p><b>Operation.</b> Each input bit shifts into the register. Two modulo-2 adders form $v_1=u\oplus s_1\oplus s_2$ and $v_2=u\oplus s_2$. For input <b>1011</b> followed by flush bits 00, starting in state 00:</p>
+<table><tr><th>u</th><th>State (s1 s2) before</th><th>v1 v2</th><th>State after</th></tr>
+<tr><td>1</td><td>00</td><td>11</td><td>10</td></tr><tr><td>0</td><td>10</td><td>10</td><td>01</td></tr><tr><td>1</td><td>01</td><td>00</td><td>10</td></tr><tr><td>1</td><td>10</td><td>01</td><td>11</td></tr><tr><td>0</td><td>11</td><td>01</td><td>01</td></tr><tr><td>0</td><td>01</td><td>11</td><td>00</td></tr></table>
+<p>Output: <b>11 10 00 01 01 11</b>. The code rate is $r=k/n=\tfrac12$, the constraint length is $K=3$, and there are $2^{K-1}=4$ states.</p>
+<h4>Decoder: the Viterbi algorithm</h4>
+<ol class="steps"><li>Draw the <b>trellis</b>: 4 states per time step, with branches labelled by their output pairs.</li>
+<li>For each received pair, compute the <b>branch metric</b>, which is the Hamming distance between the received pair and each branch label.</li>
+<li>Add it to the path metric. At each state, keep only the path with the <b>smallest</b> accumulated metric (the survivor) and discard the others. This is the add-compare-select step.</li>
+<li>After the whole sequence, or a traceback depth of about 5K, trace back the survivor with the least metric. Its input bits are the decoded data.</li></ol>
+<p>Viterbi decoding is <b>maximum likelihood</b>. Its complexity grows as $2^{K-1}$ states. The free distance $d_{free}=5$ for this code lets it correct 2 errors within a constraint span.</p>
+<p class="ref">B1 pp. 494–495 (burst errors), p. 510 onwards (convolutional codes, trellis, Viterbi).</p></section>
+
+<h3>Section C: case study</h3>
+<section class="q star"><h3><span class="tag star">★ in A15 U5-Q1/Q5/Q7</span>Case Study 6. A discrete source sends data through a noisy channel, using source coding and error-control coding.</h3>
+<p><b>(a) Source entropy and what it indicates.</b> $H(X)=\sum p_k\log_2(1/p_k)$ bits/symbol. It is the <b>average information (average uncertainty) per source symbol</b>. It is also the minimum average number of bits per symbol that any lossless source code can achieve ($\bar L\ge H$). A higher H means less predictable symbols. The maximum, $\log_2K$, occurs when all symbols are equally likely.</p>
+<p><b>(b) Source coding vs error-control coding.</b></p>
+<table><tr><th></th><th>Source coding</th><th>Error-control (channel) coding</th></tr>
+<tr><td>Objective</td><td>Remove redundancy, reach the fewest bits ($\bar L\to H$), and save bandwidth</td><td>Add controlled redundancy to <b>detect or correct</b> channel errors</td></tr>
+<tr><td>Effect on bit rate</td><td>Reduces it</td><td>Increases it (rate $k/n$)</td></tr>
+<tr><td>Location</td><td>Next to the source</td><td>Next to the channel (after the source coder)</td></tr>
+<tr><td>Examples</td><td>Huffman, Shannon–Fano, LZ</td><td>Hamming, cyclic/CRC, convolutional</td></tr>
+<tr><td>Governing limit</td><td>Source coding theorem ($\bar L\ge H$)</td><td>Channel coding theorem ($R\le C$)</td></tr></table>
+<figure data-bd="s@0,0>source; a@1,0=Source encoder//(compress); b@2.1,0=Channel encoder//(add parity); c@3.2,0=Noisy//channel; d@4.3,0=Channel//decoder; e@5.4,0=Source//decoder; s-a; a-b; b-c; c-d; d-e" data-cw="112" data-cap="Where each coder sits"></figure>
+<p><b>(c) How channel capacity limits reliable transmission.</b> By Shannon's channel coding theorem, if the information rate $R\le C$, a code exists that makes the error probability <b>arbitrarily small</b>. If $R&gt;C$, the error probability cannot be made small, whatever code is used. For an AWGN channel, $C=B\log_2(1+S/N)$. A 3 kHz channel at SNR 15 therefore supports at most 12 kbps reliably. The designer must keep the source rate after compression below C. Coding can approach C but never exceed it.</p>
+<p class="ref">B2 pp. 207–223. B1 pp. 379–381.</p></section>
+
+<footer class="wm">Made by Kuldeep Sisodiya ❤️</footer>
+</main>
+<script src="assets/dc-kit.js"></script>
+</body></html>

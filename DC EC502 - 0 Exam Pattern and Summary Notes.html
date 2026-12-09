@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EC502 Digital Communication – Exam pattern, priority list and summary notes</title>
+<link rel="stylesheet" href="assets/dc-kit.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'$',right:'$',display:false}]})"></script>
+</head><body><main>
+<h1>EC502 Digital Communication: exam pattern and summary notes</h1>
+<p class="sub">Start here. This file explains how the paper is built, which questions to learn first, and gives a one-page summary of every unit with the formulas and diagrams you must be able to draw. The full answers are in two other files:</p>
+<ul class="sub"><li><a href="DC%20EC502%20-%201%20Assignment%2015%20Solved.html"><b>File 1: Assignment 15 solved</b></a> (50 questions, ★ marks the 40 repeated in Lecture 19)</li>
+<li><a href="DC%20EC502%20-%202%20Lecture%2019%20Remaining%20Solved.html"><b>File 2: Lecture 19 remaining</b></a> (30 three-mark, 10 five-mark and 6 case studies)</li></ul>
+<nav class="toc"><b>Jump to:</b> <a href="#pattern">Exam pattern</a><a href="#analysis">Question-bank analysis</a><a href="#priority">Priority list</a><a href="#write">How to write for full marks</a><a href="#s1">Unit I</a><a href="#s2">Unit II</a><a href="#s3">Unit III</a><a href="#s4">Unit IV</a><a href="#s5">Unit V</a><a href="#formulas">Formula sheet</a></nav>
+
+<h2 id="pattern">1. Exam pattern</h2>
+<p>This is the pattern you described for the main exam. Check it against the cover page of your paper.</p>
+<table><tr><th>Section</th><th>Questions given</th><th>Attempt</th><th>Marks each</th><th>Total</th><th>Source in the question bank</th></tr>
+<tr><td><b>A</b> (short)</td><td>7</td><td>any 5</td><td>3</td><td><b>15</b></td><td>Lecture 19 Section A (30 questions, 6 per unit)</td></tr>
+<tr><td><b>B</b> (long)</td><td>4</td><td>any 3</td><td>5</td><td><b>15</b></td><td>Lecture 19 Section B (50 questions, 10 per unit) and Assignment 15</td></tr>
+<tr><td><b>C</b> (case study)</td><td>1 case study, 3 sub-questions (can mix up to 3 units)</td><td>all 3 parts</td><td>5 each</td><td><b>15</b></td><td>Lecture 19 Section C (6 case studies)</td></tr>
+<tr><th colspan="4">Total</th><th>45</th><th></th></tr></table>
+<div class="tip"><b>What this means for you.</b>
+<ul><li><b>Section A:</b> you may skip 2 of 7, so one weak unit can be dropped.</li>
+<li><b>Section B:</b> you may skip 1 of 4, so prepare at least 3 units deeply, and ideally all 5.</li>
+<li><b>Section C:</b> there is <b>no choice</b>. Every sub-part is a 5-mark answer, and each one maps onto a ★ question from Section B. Learning the ★ questions covers Section C too.</li></ul></div>
+<p><b>Time plan.</b> Spend about 2.5 minutes per mark. A 3-mark answer takes about 7 minutes, a 5-mark answer about 12 minutes, and the 15-mark case study about 35 minutes. Keep 10 minutes for revision. Answer Section C first while you are fresh, because it has no choice. Then do Section B, then Section A.</p>
+
+<h2 id="analysis">2. Question-bank analysis</h2>
+<table><tr><th>Paper</th><th>Unit I</th><th>Unit II</th><th>Unit III</th><th>Unit IV</th><th>Unit V</th><th>Total</th></tr>
+<tr><td>Lecture 19, Section A (3 marks)</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>30</td></tr>
+<tr><td>Lecture 19, Section B (5 marks)</td><td>10</td><td>10</td><td>10</td><td>10</td><td>10</td><td>50</td></tr>
+<tr><td>Lecture 19, Section C (case studies)</td><td>2</td><td>1</td><td>1</td><td>1</td><td>1</td><td>6</td></tr>
+<tr><td>Assignment 15</td><td>10</td><td>10</td><td>10</td><td>10</td><td>10</td><td>50</td></tr>
+<tr><td><b>★ Repeated in both</b> (A15 = L19-B)</td><td><b>8</b></td><td><b>7</b></td><td><b>9</b></td><td><b>9</b></td><td><b>7</b></td><td><b>40</b></td></tr></table>
+<h4>Which questions repeat</h4>
+<table><tr><th>Unit</th><th>★ In both (Assignment Q → Lecture 19 Section B Q)</th><th>Assignment only</th><th>Lecture 19 Section B only</th></tr>
+<tr><td>I</td><td>Q1→B1, Q2→B2, Q3→B3, Q4→B4, Q6→B6, Q7→B7, Q8→B8, Q9→B9</td><td>Q5 PAM/TDM bandwidth, Q10 PPM from PWM</td><td>B5 TDM frame/sync, B10 crosstalk</td></tr>
+<tr><td>II</td><td>Q1→B11, Q2→B12, Q3→B13, Q6→B16, Q7→B17, Q8→B18, Q9→B19</td><td>Q4 TV PCM numerical, Q5 (1.8 + 6v) dB proof, Q10 DM SQNR</td><td>B14 companding, B15 DPCM, B20 ISI and eye pattern</td></tr>
+<tr><td>III</td><td>Q1→B21 … Q9→B29 (all nine)</td><td>Q10 16-QASK</td><td>B30 MSK</td></tr>
+<tr><td>IV</td><td>Q1→B31 … Q7→B37, Q9→B39, Q10→B40</td><td>Q8 differential encoding</td><td>B38 M-QAM error</td></tr>
+<tr><td>V</td><td>Q1→B41, Q2→B42, Q3→B43, Q5→B44, Q6→B45, Q7→B46, Q8→B47</td><td>Q4 mutual information, Q9 Huffman, Q10 joint entropy</td><td>B48 block codes, B49 cyclic codes, B50 convolutional and burst codes</td></tr></table>
+<h4>Types of question, and how often they appear</h4>
+<table><tr><th>Type</th><th>Lecture 19 Section B examples</th><th>What the examiner wants</th></tr>
+<tr><td><b>Derivation</b> (L3, about 14 questions)</td><td>Sampling theorem, flat-top spectrum, Δ²/12 and SQNR, DM slope overload and SQNR, matched filter, BPSK/BFSK/QPSK Pe, maximum binary entropy</td><td>A starting equation, every algebra step, a boxed result and a one-line meaning</td></tr>
+<tr><td><b>Block diagram and working</b> (L2, about 20 questions)</td><td>PCM, DM, ADM, DPCM, TDM, BASK/BPSK/BFSK/DPSK/QPSK/QAM/MSK transmitter and receiver, correlator, cyclic and convolutional encoders</td><td>A neat labelled diagram, the signal written at every arrow, and the working in steps</td></tr>
+<tr><td><b>Waveforms</b> (about 8 questions)</td><td>Line codes for a given bit string, PAM/PWM/PPM, ASK/PSK/FSK, DPSK encoding table</td><td>Bits written on top, a time grid, and the convention stated</td></tr>
+<tr><td><b>Numerical</b> (about 7 questions)</td><td>Nyquist rate and aliasing, 8-bit PCM, entropy and information rate, Shannon capacity, Shannon–Fano and Huffman</td><td>"Given", formula, substitution, answer with units, and an interpretation</td></tr>
+<tr><td><b>Comparison</b> (L4, about 6 questions)</td><td>PAM/PWM/PPM, coherent vs non-coherent FSK, M-PSK vs M-FSK, BPSK/QPSK/QAM/BFSK, μ-law vs A-law, PCM vs DPCM</td><td>A table with at least 5 rows, followed by a conclusion</td></tr></table>
+<div class="tip"><b>The pattern.</b> The examiner builds each 5-mark question from <b>one block diagram, one equation and one sketch</b>. The case studies reuse the same topics in a real-world setting: EEG sampling, factory telemetry, a voice link, a satellite link, an AWGN receiver and a coded data link. Section A questions are mostly the first paragraph (definition and formula) of a Section B answer.</div>
+
+<h2 id="priority">3. Priority list: what to learn first</h2>
+<table><tr><th>Tier</th><th>What</th><th>Why</th><th>Where</th></tr>
+<tr><td><b>1</b></td><td>The 40 ★ questions. Learn them in this order: U1 Q1, U2 Q2, U4 Q1, U4 Q5, U3 Q2, U3 Q6, U5 Q1, U5 Q5, then all the others.</td><td>They are in both papers, they feed Sections B and C, and their opening lines answer about 20 of the 30 Section A questions.</td><td>File 1, ★ sections</td></tr>
+<tr><td><b>2</b></td><td>All 30 Section A answers (short)</td><td>Section A is guaranteed. These take 15 minutes per unit to revise.</td><td>File 2, Section A</td></tr>
+<tr><td><b>3</b></td><td>The 6 case studies</td><td>Section C has no choice.</td><td>File 2, Section C</td></tr>
+<tr><td><b>4</b></td><td>The 10 Lecture 19-only long questions: B5, B10, B14, B15, B20, B30, B38, B48, B49, B50</td><td>They can appear in Section B. Unit V coding (B48–B50) is not covered by the assignment at all.</td><td>File 2, Section B</td></tr>
+<tr><td><b>5</b></td><td>The 10 assignment-only questions</td><td>Same topics as the ★ questions. Several are numericals, such as TV PCM, Huffman and joint entropy.</td><td>File 1, "only A15" sections</td></tr></table>
+
+<h2 id="write">4. How to write for full marks</h2>
+<div class="grid2"><div class="tip"><b>5-mark answer (1.5–2 pages)</b><ol><li>A one-line definition or principle</li><li>A labelled <b>block diagram</b></li><li>The working in numbered steps, or the derivation with every step</li><li>A <b>boxed</b> final formula</li><li>A waveform, spectrum or constellation sketch</li><li>A conclusion line or a short comparison table</li><li>Underline the keywords</li></ol></div>
+<div class="tip"><b>3-mark answer (about half a page)</b><ol><li>The definition</li><li>A formula or 3–4 points</li><li>One small sketch or a 3-row table</li></ol><b>Case-study part (5 marks)</b><ol><li>Restate the given values</li><li>Calculate or explain</li><li>Justify the recommendation ("because …")</li><li>Add a mini diagram</li></ol></div></div>
+
+<!-- ============ SUMMARY NOTES ============ -->
+<h2 id="s1">5. Unit I summary: sampling and pulse modulation</h2>
+<ul><li><b>Sampling theorem:</b> $f_s\ge2f_m$. The Nyquist rate is $2f_m$ and the Nyquist interval is $1/2f_m$. The sampled spectrum is $X_s(f)=f_s\sum X(f-kf_s)$, and the signal is recovered by $x(t)=\sum x(nT_s)\,\mathrm{sinc}[2f_m(t-nT_s)]$.</li>
+<li><b>Aliasing</b> happens when $f_s&lt;2f_m$. A component at $f$ appears at $|f-kf_s|$. Cure it with an anti-aliasing LPF and a guard band.</li>
+<li><b>Band-pass sampling:</b> $f_s=2f_H/k$ with $k=\lfloor f_H/B\rfloor$, which is about $2B$.</li>
+<li><b>Ideal, natural and flat-top sampling.</b> Ideal uses impulses. Natural uses a top that follows $x(t)$, with copies weighted by $\mathrm{sinc}(kf_s\tau)$. Flat-top uses a held value, and its spectrum is multiplied by $H(f)=\tau\,\mathrm{sinc}(f\tau)e^{-j\pi f\tau}$. That is the <b>aperture effect</b>, corrected by an equalizer $1/H(f)$.</li>
+<li><b>PAM, PWM and PPM</b> vary amplitude, width and position respectively. Noise immunity is worst for PAM and best for PPM. PPM is made from PWM with a differentiator, a negative-edge trigger and a monostable.</li>
+<li><b>TDM:</b> the frame is $T_s$ long with $N$ slots plus sync. The pulse rate is $Nf_s$ and the bandwidth is $B_T\ge Nf_s/2=NW$. <b>Crosstalk</b> comes from pulse spreading and is reduced by a guard time.</li></ul>
+<div class="grid2"><figure data-spec="4,10" data-cap="Sampled spectrum (no aliasing)"></figure><figure data-pm="msg,pam,pwm,ppm" data-cap="PAM, PWM and PPM"></figure></div>
+
+<h2 id="s2">6. Unit II summary: PCM, quantization and line coding</h2>
+<figure data-bd="m@0,0>m(t); l@1,0=LPF; s@2,0=Sampler; q@3,0=Quantizer; e@4,0=Encoder; ch@5,0=Channel +//repeaters; d@6,0=Decoder + LPF; m-l; l-s; s-q; q-e; e-ch; ch-d" data-cw="112" data-cap="PCM chain: memorise this one diagram"></figure>
+<ul><li>$L=2^n$, $\Delta=2x_{max}/L$, $N_q=\Delta^2/12$, and $(SNR)_q=3P\,2^{2n}/x_{max}^2$, which is $1.76+6.02n$ dB for a sinusoid.</li>
+<li>$R_b=nf_s$ and $B\ge nf_m$. For 8 bits at 4 kHz: 256 levels, 8 kHz sampling, 64 kbps.</li>
+<li><b>Companding:</b> μ-law (μ = 255) and A-law (A = 87.6) keep SQNR constant for weak and strong signals.</li>
+<li><b>DM:</b> 1 bit per sample. No slope overload when $\Delta f_s\ge2\pi f_0A$. Granular noise appears when Δ is too large. $SNR=\dfrac{3f_s^3}{8\pi^2f_0^2W}$, so doubling $f_s$ gains 9 dB. <b>ADM</b> multiplies Δ by K when bits repeat and divides by K when they alternate.</li>
+<li><b>DPCM</b> quantizes the prediction error, needing 4–6 bits. <b>ISI</b> is reduced by raised-cosine pulses with $B=\tfrac{R_b}{2}(1+\alpha)$. The <b>eye pattern</b> shows the noise margin, timing margin and jitter.</li>
+<li><b>Line codes:</b> unipolar, polar, bipolar AMI, Manchester and differential Manchester. Always state your convention.</li></ul>
+<figure data-code="unrz,pnrz,prz,ami,manch" data-bits="10110010" data-cap="Line codes for 10110010"></figure>
+
+<h2 id="s3">7. Unit III summary: band-pass digital modulation</h2>
+<table><tr><th>Scheme</th><th>Signal</th><th>Bits/symbol</th><th>Detection</th><th>BER</th></tr>
+<tr><td>BASK (OOK)</td><td>$A\cos\omega_ct$ or 0</td><td>1</td><td>Coherent or envelope</td><td>$\tfrac12\mathrm{erfc}\sqrt{E_b/2N_0}$ (coherent, $E_b$ = average energy)</td></tr>
+<tr><td>BPSK</td><td>$\pm\sqrt{2E_b/T_b}\cos\omega_ct$</td><td>1</td><td>Coherent</td><td>$\tfrac12\mathrm{erfc}\sqrt{E_b/N_0}$</td></tr>
+<tr><td>BFSK</td><td>$f_1$ or $f_2$, with $\Delta f=1/2T_b$</td><td>1</td><td>Coherent or non-coherent</td><td>$\tfrac12\mathrm{erfc}\sqrt{E_b/2N_0}$, or $\tfrac12e^{-E_b/2N_0}$</td></tr>
+<tr><td>DPSK</td><td>$d_k=b_k\oplus d_{k-1}$, then BPSK</td><td>1</td><td>Delay-and-multiply</td><td>$\tfrac12e^{-E_b/N_0}$</td></tr>
+<tr><td>QPSK</td><td>I/Q BPSK, phases π/4, 3π/4, …</td><td>2</td><td>Two correlators</td><td>Same as BPSK, half the bandwidth</td></tr>
+<tr><td>M-QAM</td><td>$a_i\cos+b_i\sin$</td><td>$\log_2M$</td><td>I/Q multi-level slicers</td><td>Worse as M grows</td></tr>
+<tr><td>MSK</td><td>CPFSK with $h=0.5$, offset QPSK with half-sine weighting</td><td>1</td><td>Coherent, over $2T_b$</td><td>Same as BPSK, compact spectrum</td></tr></table>
+<figure data-bd="b@0,0.5>data; s@1,0.5=S/P; x1@2.1,0x; x2@2.1,1x; a@3.1,0.5+; o@3.9,0.5>QPSK; c1@2.1,-0.8>cos; c2@2.1,1.8>sin; b-s; s-x1:I; s-x2:Q; x1-a; x2-a; a-o; c1|x1; c2|x2" data-rh="76" data-cap="QPSK transmitter. The same I/Q skeleton is used for QAM and MSK."></figure>
+<div class="grid2"><figure data-con="qpsk" data-cap="QPSK"></figure><figure data-con="16qam" data-cap="16-QAM"></figure></div>
+
+<h2 id="s4">8. Unit IV summary: detection and error performance</h2>
+<ul><li><b>Matched filter:</b> $h(t)=kg(T-t)$ and $SNR_{max}=2E/N_0$ at $t=T$. This is proved with the Schwarz inequality.</li>
+<li><b>Correlator:</b> $x_j=\int_0^Tx\phi_j\,dt$. It equals the matched-filter output at $t=T$.</li>
+<li><b>Gram–Schmidt:</b> $\phi_1=s_1/\sqrt{E_1}$ and $g_i=s_i-\sum s_{ij}\phi_j$. This gives signal vectors, and energy equals squared length.</li>
+<li><b>Decision regions:</b> pick the minimum distance. The boundaries are perpendicular bisectors.</li>
+<li><b>Error probabilities:</b> BPSK $\tfrac12\mathrm{erfc}\sqrt{E_b/N_0}$. QPSK has the same BER. Coherent BFSK is $\tfrac12\mathrm{erfc}\sqrt{E_b/2N_0}$, 3 dB worse. M-QAM is $\approx2(1-1/\sqrt M)\,\mathrm{erfc}\sqrt{\tfrac{3E_{av}}{2(M-1)N_0}}$.</li>
+<li>Lower E or higher $N_0$ makes $P_e$ rise exponentially. Losing 3 dB gives about 100 times more errors near $10^{-5}$.</li></ul>
+<div class="grid2"><figure data-plot="gauss" data-cap="BPSK decision and error tail"></figure><figure data-plot="ber" data-cap="BER comparison"></figure></div>
+
+<h2 id="s5">9. Unit V summary: information theory and coding</h2>
+<ul><li>$I=\log_2(1/p)$ and $H=\sum p\log_2(1/p)$, with $0\le H\le\log_2K$. For a binary source, the maximum is 1 bit at $p=\tfrac12$. The information rate is $R=rH$.</li>
+<li>$H(X,Y)=H(X)+H(Y|X)$ and $I(X;Y)=H(X)-H(X|Y)\ge0$.</li>
+<li><b>Shannon–Hartley:</b> $C=B\log_2(1+S/N)$, and $C_\infty=1.44S/N_0$. For 3 kHz and SNR 15, C = 12 kbps.</li>
+<li><b>Source coding:</b> $\bar L\ge H$ and $\eta=H/\bar L$. For an n-th extension, $H(X^n)=nH$. For 0.4, 0.2, 0.2, 0.1, 0.1, Shannon–Fano and Huffman both give $\bar L=2.2$ and $\eta=96.45\%$.</li>
+<li><b>Block codes:</b> $c=mG$, $G=[I|P]$, and the syndrome is $s=rH^T$. A code detects $d_{min}-1$ errors and corrects $\lfloor(d_{min}-1)/2\rfloor$. <b>Cyclic codes</b> use $g(x)\,|\,x^n+1$ and LFSR division. <b>Convolutional codes</b> have rate $k/n$ and constraint length K, and are decoded with Viterbi. <b>Burst errors</b> are handled by interleaving and RS or Fire codes.</li></ul>
+<figure data-plot="hb" data-cap="Binary entropy H(p)"></figure>
+
+<h2 id="formulas">10. One-page formula sheet</h2>
+<table><tr><th>Topic</th><th>Formula</th></tr>
+<tr><td>Nyquist</td><td>$f_s\ge2f_m$; $\;X_s(f)=f_s\sum_kX(f-kf_s)$</td></tr>
+<tr><td>Flat-top</td><td>$S(f)=f_s\sum X(f-kf_s)\,\tau\,\mathrm{sinc}(f\tau)e^{-j\pi f\tau}$</td></tr>
+<tr><td>TDM</td><td>$r=Nf_s$; $\;B_T\ge Nf_s/2$</td></tr>
+<tr><td>Quantization</td><td>$\Delta=2x_{max}/2^n$; $\;N_q=\Delta^2/12$; $\;SQNR=1.76+6.02n$ dB</td></tr>
+<tr><td>PCM rate</td><td>$R_b=nf_s$; $\;B\ge nf_m$</td></tr>
+<tr><td>DM</td><td>$\Delta/T_s\ge2\pi f_0A$; $\;SNR=3f_s^3/(8\pi^2f_0^2W)$</td></tr>
+<tr><td>μ-law</td><td>$y=\ln(1+\mu|x|)/\ln(1+\mu)$, with μ = 255</td></tr>
+<tr><td>Raised cosine</td><td>$B=\tfrac{R_b}{2}(1+\alpha)$</td></tr>
+<tr><td>Matched filter</td><td>$h(t)=kg(T-t)$; $\;SNR_{max}=2E/N_0$</td></tr>
+<tr><td>BPSK / QPSK</td><td>$P_b=\tfrac12\mathrm{erfc}\sqrt{E_b/N_0}$</td></tr>
+<tr><td>Coherent BFSK</td><td>$P_b=\tfrac12\mathrm{erfc}\sqrt{E_b/2N_0}$</td></tr>
+<tr><td>Non-coherent BFSK / DPSK</td><td>$\tfrac12e^{-E_b/2N_0}$ / $\tfrac12e^{-E_b/N_0}$</td></tr>
+<tr><td>M-ary</td><td>$k=\log_2M$; $\;$M-PSK $d=2\sqrt E\sin(\pi/M)$</td></tr>
+<tr><td>Entropy</td><td>$H=\sum p\log_2\tfrac1p$; $\;R=rH$</td></tr>
+<tr><td>Mutual information</td><td>$I=H(X)-H(X|Y)=H(X)+H(Y)-H(X,Y)$</td></tr>
+<tr><td>Capacity</td><td>$C=B\log_2(1+S/N)$; $\;C_\infty=1.44S/N_0$</td></tr>
+<tr><td>Coding</td><td>$\eta=H/\bar L$; $\;$detect $d_{min}-1$, correct $\lfloor(d_{min}-1)/2\rfloor$</td></tr></table>
+<p class="ref">Sources: Book 1 (Proakis &amp; Salehi) and Book 2 (Kulkarni &amp; Shivaprakasha). Each answer in Files 1 and 2 lists its PDF pages. Shannon–Fano coding is not worked in either book, so it uses Shannon's standard partition method. RGPV notes were not needed, because the two books cover every other question.</p>
+<footer class="wm">Made by Kuldeep Sisodiya ❤️</footer>
+</main>
+<script src="assets/dc-kit.js"></script>
+</body></html>
