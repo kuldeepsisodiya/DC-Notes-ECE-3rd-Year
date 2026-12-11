@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>EC502 Digital Communication – Exam pattern, priority list and summary notes</title>
-<link rel="stylesheet" href="assets/dc-kit.css">
+<script src="assets/theme.js"></script><link rel="stylesheet" href="assets/dc-kit.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'$',right:'$',display:false}]})"></script>
@@ -62,6 +62,7 @@
 
 <!-- ============ SUMMARY NOTES ============ -->
 <h2 id="s1">5. Unit I summary: sampling and pulse modulation</h2>
+<div class="easy"><p><b class="k">LEVEL</b> &nbsp;<b>🟢 Easy</b></p><p><b class="k">💡 WHOLE UNIT IN ONE LINE</b> &nbsp;Dots instead of a curve. Take dots fast enough, and send each dot as a height (PAM), a width (PWM) or a place (PPM).</p><figure data-easy="alias" data-cap="Sampling too slowly"></figure><figure data-easy="tdm" data-cap="Sharing one wire: TDM"></figure><figure data-easy="ppmsteps" data-cap="PWM to PPM"></figure></div>
 <ul><li><b>Sampling theorem:</b> $f_s\ge2f_m$. The Nyquist rate is $2f_m$ and the Nyquist interval is $1/2f_m$. The sampled spectrum is $X_s(f)=f_s\sum X(f-kf_s)$, and the signal is recovered by $x(t)=\sum x(nT_s)\,\mathrm{sinc}[2f_m(t-nT_s)]$.</li>
 <li><b>Aliasing</b> happens when $f_s&lt;2f_m$. A component at $f$ appears at $|f-kf_s|$. Cure it with an anti-aliasing LPF and a guard band.</li>
 <li><b>Band-pass sampling:</b> $f_s=2f_H/k$ with $k=\lfloor f_H/B\rfloor$, which is about $2B$.</li>
@@ -71,6 +72,7 @@
 <div class="grid2"><figure data-spec="4,10" data-cap="Sampled spectrum (no aliasing)"></figure><figure data-pm="msg,pam,pwm,ppm" data-cap="PAM, PWM and PPM"></figure></div>
 
 <h2 id="s2">6. Unit II summary: PCM, quantization and line coding</h2>
+<div class="easy"><p><b class="k">LEVEL</b> &nbsp;<b>🟡 Moderate</b></p><p><b class="k">💡 WHOLE UNIT IN ONE LINE</b> &nbsp;Round each dot, write it in binary, and draw the bits as voltages. DM sends only up or down.</p><figure data-easy="pcmcode" data-cap="PCM"></figure><figure data-easy="quant2" data-cap="Mid-rise and mid-tread"></figure><figure data-easy="compand3" data-cap="Companding"></figure><figure data-easy="dmbits" data-cap="Delta modulation"></figure><figure data-easy="isi" data-cap="ISI"></figure></div>
 <figure data-bd="m@0,0>m(t); l@1,0=LPF; s@2,0=Sampler; q@3,0=Quantizer; e@4,0=Encoder; ch@5,0=Channel +//repeaters; d@6,0=Decoder + LPF; m-l; l-s; s-q; q-e; e-ch; ch-d" data-cw="112" data-cap="PCM chain: memorise this one diagram"></figure>
 <ul><li>$L=2^n$, $\Delta=2x_{max}/L$, $N_q=\Delta^2/12$, and $(SNR)_q=3P\,2^{2n}/x_{max}^2$, which is $1.76+6.02n$ dB for a sinusoid.</li>
 <li>$R_b=nf_s$ and $B\ge nf_m$. For 8 bits at 4 kHz: 256 levels, 8 kHz sampling, 64 kbps.</li>
@@ -81,6 +83,7 @@
 <figure data-code="unrz,pnrz,prz,ami,manch" data-bits="10110010" data-cap="Line codes for 10110010"></figure>
 
 <h2 id="s3">7. Unit III summary: band-pass digital modulation</h2>
+<div class="easy"><p><b class="k">LEVEL</b> &nbsp;<b>🟡 Moderate</b></p><p><b class="k">💡 WHOLE UNIT IN ONE LINE</b> &nbsp;Put the bits on a carrier by turning its amplitude, frequency or phase knob.</p><figure data-easy="modtree" data-cap="Change the amplitude, frequency or phase of the carrier. Change amplitude and phase together and you get QAM."></figure><figure data-easy="bpskph" data-cap="BPSK"></figure><figure data-easy="qpskph" data-cap="QPSK"></figure><figure data-easy="dpskstep" data-cap="DPSK"></figure><figure data-easy="fskspec" data-cap="BFSK"></figure><figure data-easy="mskphase" data-cap="MSK"></figure></div>
 <table><tr><th>Scheme</th><th>Signal</th><th>Bits/symbol</th><th>Detection</th><th>BER</th></tr>
 <tr><td>BASK (OOK)</td><td>$A\cos\omega_ct$ or 0</td><td>1</td><td>Coherent or envelope</td><td>$\tfrac12\mathrm{erfc}\sqrt{E_b/2N_0}$ (coherent, $E_b$ = average energy)</td></tr>
 <tr><td>BPSK</td><td>$\pm\sqrt{2E_b/T_b}\cos\omega_ct$</td><td>1</td><td>Coherent</td><td>$\tfrac12\mathrm{erfc}\sqrt{E_b/N_0}$</td></tr>
@@ -93,6 +96,7 @@
 <div class="grid2"><figure data-con="qpsk" data-cap="QPSK"></figure><figure data-con="16qam" data-cap="16-QAM"></figure></div>
 
 <h2 id="s4">8. Unit IV summary: detection and error performance</h2>
+<div class="easy"><p><b class="k">LEVEL</b> &nbsp;<b>🔴 Hard</b></p><p><b class="k">💡 WHOLE UNIT IN ONE LINE</b> &nbsp;Pull the bits out of noise. Multiply by what you expect, add up, then pick the nearest dot.</p><figure data-easy="iad" data-cap="Integrate and dump"></figure><figure data-easy="mfflip" data-cap="Matched filter"></figure><figure data-easy="gs" data-cap="Gram–Schmidt"></figure></div>
 <ul><li><b>Matched filter:</b> $h(t)=kg(T-t)$ and $SNR_{max}=2E/N_0$ at $t=T$. This is proved with the Schwarz inequality.</li>
 <li><b>Correlator:</b> $x_j=\int_0^Tx\phi_j\,dt$. It equals the matched-filter output at $t=T$.</li>
 <li><b>Gram–Schmidt:</b> $\phi_1=s_1/\sqrt{E_1}$ and $g_i=s_i-\sum s_{ij}\phi_j$. This gives signal vectors, and energy equals squared length.</li>
@@ -102,6 +106,7 @@
 <div class="grid2"><figure data-plot="gauss" data-cap="BPSK decision and error tail"></figure><figure data-plot="ber" data-cap="BER comparison"></figure></div>
 
 <h2 id="s5">9. Unit V summary: information theory and coding</h2>
+<div class="easy"><p><b class="k">LEVEL</b> &nbsp;<b>🟡→🔴 Moderate to hard</b></p><p><b class="k">💡 WHOLE UNIT IN ONE LINE</b> &nbsp;Information is surprise. Squeeze out waste (Huffman), then add protection (error-control codes).</p><figure data-easy="surprise" data-cap="Information = surprise"></figure><figure data-easy="huff" data-cap="Huffman"></figure><figure data-easy="sftree" data-cap="Shannon–Fano"></figure><figure data-easy="pipe" data-cap="Capacity"></figure><figure data-easy="word" data-cap="Block code"></figure><figure data-easy="synd" data-cap="Finding the wrong bit"></figure><figure data-easy="state" data-cap="Convolutional state diagram"></figure><figure data-easy="trellis" data-cap="Trellis"></figure></div>
 <ul><li>$I=\log_2(1/p)$ and $H=\sum p\log_2(1/p)$, with $0\le H\le\log_2K$. For a binary source, the maximum is 1 bit at $p=\tfrac12$. The information rate is $R=rH$.</li>
 <li>$H(X,Y)=H(X)+H(Y|X)$ and $I(X;Y)=H(X)-H(X|Y)\ge0$.</li>
 <li><b>Shannon–Hartley:</b> $C=B\log_2(1+S/N)$, and $C_\infty=1.44S/N_0$. For 3 kHz and SNR 15, C = 12 kbps.</li>
@@ -128,7 +133,7 @@
 <tr><td>Mutual information</td><td>$I=H(X)-H(X|Y)=H(X)+H(Y)-H(X,Y)$</td></tr>
 <tr><td>Capacity</td><td>$C=B\log_2(1+S/N)$; $\;C_\infty=1.44S/N_0$</td></tr>
 <tr><td>Coding</td><td>$\eta=H/\bar L$; $\;$detect $d_{min}-1$, correct $\lfloor(d_{min}-1)/2\rfloor$</td></tr></table>
-<p class="ref">Sources: Book 1 (Proakis &amp; Salehi) and Book 2 (Kulkarni &amp; Shivaprakasha). Each answer in Files 1 and 2 lists its PDF pages. Shannon–Fano coding is not worked in either book, so it uses Shannon's standard partition method. RGPV notes were not needed, because the two books cover every other question.</p>
+<p class="ref"><b>New book (B3):</b> the easy pictures follow the approach of the MRCET Digital Communications lecture notes, redrawn. It does not cover Gram–Schmidt, MSK, M-QAM, the eye pattern or PWM/PPM circuits, so those come from Books 1 and 2. Sources: Book 1 (Proakis &amp; Salehi) and Book 2 (Kulkarni &amp; Shivaprakasha). Each answer in Files 1 and 2 lists its PDF pages. Shannon–Fano coding is not worked in either book, so it uses Shannon's standard partition method. RGPV notes were not needed, because the two books cover every other question.</p>
 <footer class="wm">Made by Kuldeep Sisodiya ❤️</footer>
 </main>
 <script src="assets/dc-kit.js"></script>

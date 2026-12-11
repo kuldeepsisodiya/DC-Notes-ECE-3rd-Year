@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>EC502 Digital Communication – Lecture 19 remaining questions solved</title>
-<link rel="stylesheet" href="assets/dc-kit.css">
+<script src="assets/theme.js"></script><link rel="stylesheet" href="assets/dc-kit.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'$',right:'$',display:false}]})"></script>
@@ -13,6 +13,7 @@
 <li>All <b>6 Section C</b> case studies</li></ul>
 <p class="sub">The other 40 Section B questions are solved in <a href="DC%20EC502%20-%201%20Assignment%2015%20Solved.html">File 1, Assignment 15</a>. Page numbers are PDF viewer pages. <b>B1</b> is Proakis &amp; Salehi and <b>B2</b> is Kulkarni &amp; Shivaprakasha.</p>
 <div class="tip"><span class="tag star">★ in A15</span> means the topic is also asked in Assignment 15, so it is high priority. The full 5-mark version is in File 1 under the question shown. <span class="tag">L19 only</span> means only Lecture 19 asks it. <span class="tag m">3 marks</span> means: write the definition, a formula or 3–4 points, and a small sketch. That takes about 5–6 lines, or 4 minutes.</div>
+<div class="tip"><b>New easy edition.</b> Each answer starts with a green box: the idea in plain words, an easy picture, and one line to remember. Read only the green boxes for a quick revision, then learn the exam answer below each one. <b>B3</b> is the new lecture-notes book (Digital Communications, MRCET). Page numbers are PDF pages.</div>
 <nav class="toc"><b>Jump to:</b> <a href="#u1">Unit I</a><a href="#u2">Unit II</a><a href="#u3">Unit III</a><a href="#u4">Unit IV</a><a href="#u5">Unit V</a></nav>
 
 <!-- ===================== UNIT I ===================== -->
@@ -20,12 +21,16 @@
 <h3>Section A (3 marks)</h3>
 
 <section class="q star"><h3><span class="tag m">3 marks</span><span class="tag star">★ in A15 U1-Q1</span>A1. State the sampling theorem for a low-pass signal and write the condition for distortionless reconstruction.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;Take more than 2 dots per cycle of the fastest wave and you lose nothing.</p><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;$f_s\ge2f_m$.</p><p class="pg">📘 New book (B3): PDF p. 9–10</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <p>A band-limited signal with no frequency components above $f_m$ Hz can be completely recovered from its samples if it is sampled uniformly at a rate $f_s$ of at least twice its highest frequency.</p>
 \[\boxed{f_s\ge2f_m}\quad\text{or}\quad T_s\le\frac{1}{2f_m}\]
 <p><b>Distortionless reconstruction</b> needs (i) $f_s\ge2f_m$, so the spectral copies do not overlap, and (ii) an ideal LPF with cut-off between $f_m$ and $f_s-f_m$. The minimum rate $2f_m$ is the <b>Nyquist rate</b>.</p>
 <p class="ref">B2 pp. 30–31 (Eqs. 1.1–1.2).</p></section>
 
 <section class="q"><h3><span class="tag m">3 marks</span><span class="tag">L19 only</span>A2. Differentiate between low-pass sampling and band-pass sampling.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;Low-pass sampling looks at the highest frequency. Band-pass sampling looks only at the width of the band.</p><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;Low-pass: $2f_m$. Band-pass: about 2 × bandwidth, up to 4 × in the worst case.</p><p class="pg">📘 New book (B3): PDF p. 9</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <table><tr><th>Low-pass sampling</th><th>Band-pass sampling</th></tr>
 <tr><td>The signal occupies $0$ to $f_m$.</td><td>The signal occupies $f_L$ to $f_H$, with bandwidth $B=f_H-f_L$.</td></tr>
 <tr><td>Minimum rate $f_s=2f_m$.</td><td>Minimum rate $f_s=\dfrac{2f_H}{k}$, where $k=\lfloor f_H/B\rfloor$. This approaches $2B$, which is far below $2f_H$.</td></tr>
@@ -35,12 +40,16 @@
 <p class="ref">B2 pp. 40–42 (band-pass sampling, Example 1.5).</p></section>
 
 <section class="q star"><h3><span class="tag m">3 marks</span><span class="tag star">★ in A15 U1-Q3</span>A3. Define aliasing. State two ways to prevent aliasing during sampling.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;Sample too slowly and a fast wave pretends to be a slow one.</p><figure data-easy="alias" data-cap="Aliasing"></figure><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;Prevent it with (1) an anti-aliasing LPF and (2) a higher $f_s$.</p><p class="pg">📘 New book (B3): PDF p. 9</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <p><b>Aliasing</b> is the overlap of the shifted spectral copies when $f_s&lt;2f_m$. High-frequency components fold back and appear as false low frequencies (aliases) at $|f-kf_s|$. The original signal cannot then be recovered.</p>
 <figure data-spec="5,8" data-cap="Overlapping copies (fs < 2fm)"></figure>
 <p><b>Prevention:</b> (1) put an <b>anti-aliasing LPF</b> before the sampler to limit the signal to $f_s/2$, and (2) sample <b>above the Nyquist rate</b> ($f_s&gt;2f_m$) to leave a guard band.</p>
 <p class="ref">B2 pp. 33–34 (Fig. 1.6).</p></section>
 
 <section class="q star"><h3><span class="tag m">3 marks</span><span class="tag star">★ in A15 U1-Q2</span>A4. Compare ideal sampling and natural sampling on the basis of pulse shape.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;Ideal = a spike with no width. Natural = a thin pulse whose top follows the signal.</p><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;Ideal is only theory. Natural can be built.</p><p class="pg">📘 New book (B3): PDF p. 9–10</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <table><tr><th>Ideal sampling</th><th>Natural sampling</th></tr>
 <tr><td>Sampling pulses are impulses $\delta(t-nT_s)$ with zero width.</td><td>Sampling pulses are rectangular, with finite width $\tau$.</td></tr>
 <tr><td>Each sample has zero width, and its area equals $x(nT_s)$.</td><td>The top of each pulse <b>follows the shape</b> of $x(t)$ during $\tau$.</td></tr>
@@ -50,11 +59,15 @@
 <p class="ref">B2 pp. 31–35 (Figs. 1.5, 1.7).</p></section>
 
 <section class="q star"><h3><span class="tag m">3 marks</span><span class="tag star">★ in A15 U1-Q4</span>A5. What is flat-top sampling? Mention the cause of aperture effect.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;Measure once and hold. The held width makes the high frequencies weaker.</p><figure data-easy="aperture" data-cap="Aperture effect"></figure><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;Cause: finite pulse width τ. Cure: an equalizer.</p><p class="pg">📘 New book (B3): PDF p. 10</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <p><b>Flat-top sampling</b> is sample-and-hold. The instantaneous value $x(nT_s)$ is held constant for a duration $\tau$, so every pulse has a flat top. In mathematical form, $s(t)=x_\delta(t)*h(t)$, where $h(t)$ is a rectangle of width $\tau$.</p>
 <p><b>Cause of aperture effect.</b> Holding the sample for a finite time $\tau$ multiplies the spectrum by $H(f)=\tau\,\mathrm{sinc}(f\tau)e^{-j\pi f\tau}$. This attenuates the higher message frequencies and adds a delay of $\tau/2$. The effect grows with the hold time, or aperture, $\tau$. An equalizer $1/H(f)$ corrects it.</p>
 <p class="ref">B2 pp. 36–38 (Eq. 1.13).</p></section>
 
 <section class="q"><h3><span class="tag m">3 marks</span><span class="tag">L19 only</span>A6. Define crosstalk in a time-division multiplexed communication system.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;One user's pulse leaks into the next user's slot.</p><figure data-easy="crosstalk" data-cap="Crosstalk in TDM"></figure><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;Crosstalk = leakage. Cure = a guard time.</p><p class="pg">📘 New book (B3): PDF p. 32–33</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <p><b>Crosstalk</b> in TDM is unwanted interference of one channel's signal into another channel's time slot. A pulse in one slot spreads in time because the channel has finite bandwidth, so its tail falls into the next slot. The receiver then picks up part of channel A while sampling channel B.</p>
 <ul><li>Main causes: insufficient channel bandwidth (pulse spreading, or ISI), poor low-frequency response (long pulse tails), and coupling between adjacent wires.</li>
 <li>Remedies: a guard time between slots, enough bandwidth, and pulse shaping or equalization.</li></ul>
@@ -63,6 +76,8 @@
 <h3>Section B (5 marks), remaining</h3>
 
 <section class="q"><h3><span class="tag">L19 only</span><span class="tag star">related A15 U1-Q5</span>B5. Explain time-division multiplexing with a block diagram. Describe frame formation and synchronization.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;People take turns on one wire. Two rotating switches must turn exactly together.</p><figure data-easy="tdm" data-cap="TDM in one picture"></figure><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;Frame = one turn = $T_s$. Sync pulse = start of the turn.</p><p class="pg">📘 New book (B3): PDF p. 32–33</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <figure data-bd="m1@0,0>m1(t); m2@0,1>m2(t); mn@0,2>mN(t); f1@1,0=LPF; f2@1,1=LPF; fn@1,2=LPF; c@2.2,1=Commutator//+ sampler; e@3.3,1=Encoder / PAM//+ framing bits; ch@4.4,1=Channel; d@5.5,1=Decommutator; k@2.2,2.2=Tx clock; s@5.5,2.2=Sync//recovery; m1-f1; m2-f2; mn-fn; f1-c; f2-c; fn-c; c-e; e-ch; ch-d; k|c; s|d" data-rh="64" data-cap="TDM system (B2 Figs. 1.36–1.38). Each decommutator output goes to its own LPF."></figure>
 <p><b>Principle.</b> Each message is sampled only briefly, so the channel is idle between samples. TDM fills those gaps with samples of other messages. Each user gets the <b>whole bandwidth</b> for a short <b>time slot</b>, in turn (round robin).</p>
 <h4>Frame formation</h4>
@@ -79,6 +94,8 @@
 <p class="ref">B2 pp. 62–64 (§1.11, TDM types, frame structure and synchronisation).</p></section>
 
 <section class="q"><h3><span class="tag">L19 only</span>B10. Explain crosstalk in multiplexed systems. Discuss its causes and methods of reduction.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;The tail of one pulse runs into its neighbour because the channel is too narrow or distorting.</p><figure data-easy="crosstalk" data-cap="The tail is the crosstalk"></figure><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;Cause: limited bandwidth. Cure: guard time, wider bandwidth, equalizer.</p><p class="pg">📘 New book (B3): PDF p. 32–33</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <p><b>Crosstalk</b> is the unwanted coupling of a signal from one channel into another. In TDM it appears as energy from one time slot leaking into the next. In FDM it appears as energy from one frequency band leaking into another.</p>
 <figure data-pm="ttl" data-cap="A TDM pulse train. Through a band-limited channel, each pulse's tail would extend into the next slot. That tail is crosstalk."></figure>
 <h4>Causes</h4>
@@ -99,6 +116,8 @@
 <h3>Section C: case studies</h3>
 
 <section class="q star"><h3><span class="tag star">★ in A15 U1-Q1/Q3</span>Case Study 1. EEG signal, highest significant frequency 1.5 kHz, to be reconstructed at a monitoring station.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;The highest frequency is 1.5 kHz, so you need at least 3 kHz. Anything lower fails.</p><figure data-easy="alias" data-cap="What goes wrong if you sample too slowly"></figure><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;2 × 1.5 = 3 kHz. Use 4 kHz for a guard band.</p><p class="pg">📘 New book (B3): PDF p. 9–15</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <p><b>(a) Minimum and practical sampling frequency.</b> The minimum theoretical rate is $f_N=2f_m=2\times1.5=\boxed{3\ \text{kHz}}$. In practice, a guard band of 20–30% is added for a realisable anti-aliasing filter, so $f_s\approx\boxed{4\ \text{kHz}}$ is a sensible choice. That leaves a guard band of $4-1.5-1.5=1$ kHz between the copies. Medical systems often use 5 kHz or more.</p>
 <p><b>(b) Sampling at 2 kHz.</b> Here $f_s=2\ \text{kHz}&lt;3\ \text{kHz}$, which is under-sampling. The folding frequency is $f_s/2=1$ kHz, so every EEG component from 1 to 1.5 kHz folds back. For example, 1.5 kHz appears at $|2-1.5|=0.5$ kHz and 1.2 kHz appears at 0.8 kHz. These false components corrupt the true low-frequency EEG band. The distortion is <b>aliasing</b>, and it cannot be removed after sampling.</p>
 <figure data-spec="1.5,2" data-cap="fs = 2 kHz: the copies overlap from 0.5 to 1.5 kHz (aliasing)"></figure>
@@ -109,6 +128,8 @@
 <p class="ref">B2 pp. 30–38 and B1 pp. 93–94.</p></section>
 
 <section class="q star"><h3><span class="tag star">★ in A15 U1-Q9/Q5</span>Case Study 2. A factory telemetry link multiplexes sensor readings, choosing between PAM, PWM and PPM.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;A factory is noisy and noise hurts pulse height, so avoid PAM and use PPM. Many sensors means taking turns: TDM.</p><figure data-easy="tdm" data-cap="Sharing one link"></figure><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;Noisy place → PPM. Many sensors → TDM + sync.</p><p class="pg">📘 New book (B3): PDF p. 7, 32–33</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <p><b>(a) Parameter varied.</b> <b>PAM</b> varies pulse <b>amplitude</b>. <b>PWM</b> varies pulse <b>width</b> (duration). <b>PPM</b> varies pulse <b>position</b> (timing). The other two parameters stay constant in each case.</p>
 <figure data-pm="msg,pam,pwm,ppm" data-cap="Same sensor signal in PAM, PWM and PPM"></figure>
 <p><b>(b) Recommendation where amplitude noise immunity matters: PPM.</b> Factory noise, such as motors and switching transients, adds mainly to <i>amplitude</i>. In PPM, all pulses have the same amplitude and width, so the receiver can slice or clip the pulses and remove amplitude noise completely. The information lies only in the timing. PPM also has constant transmitted power. The cost is that it needs a synchronised reference clock and more bandwidth. PWM is a simpler second choice: it is also immune to amplitude noise, but its power varies with width.</p>
@@ -121,6 +142,8 @@
 <h3>Section A (3 marks)</h3>
 
 <section class="q star"><h3><span class="tag m">3 marks</span><span class="tag star">★ in A15 U2-Q2</span>A7. Define quantization and quantization step size. Distinguish between uniform and non-uniform quantization.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;Rounding to the nearest step. Equal steps = uniform. Small steps for weak signals = non-uniform.</p><figure data-easy="quant2" data-cap="The two kinds of uniform quantizer"></figure><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;$\Delta=2x_{max}/L$.</p><p class="pg">📘 New book (B3): PDF p. 19, 24–25</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <p><b>Quantization</b> approximates each continuous-amplitude sample by the nearest of a finite set of $L$ levels. <b>Step size</b> $\Delta$ is the spacing between adjacent levels. For a uniform quantizer, $\Delta=\dfrac{2x_{max}}{L}$.</p>
 <table><tr><th>Uniform</th><th>Non-uniform</th></tr>
 <tr><td>Equal step $\Delta$ over the whole range</td><td>Small steps for small amplitudes, large steps for large ones</td></tr>
@@ -129,12 +152,16 @@
 <p class="ref">B2 pp. 45–51 (§1.8.1, §1.9).</p></section>
 
 <section class="q star"><h3><span class="tag m">3 marks</span><span class="tag star">★ in A15 U2-Q2</span>A8. What is quantization noise? Write its expression for a uniform quantizer.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;The rounding error, which can be at most half a step.</p><figure data-easy="unipdf" data-cap="Error pdf"></figure><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;$N_q=\Delta^2/12$.</p><p class="pg">📘 New book (B3): PDF p. 20–23</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <p><b>Quantization noise</b> is the error $q=x-x_q$ between a sample and its quantized value. It is a round-off error in the range $\pm\Delta/2$. It is assumed uniformly distributed and behaves like additive noise.</p>
 \[\boxed{N_q=\sigma_q^2=\int_{-\Delta/2}^{\Delta/2}\frac{q^2}{\Delta}\,dq=\frac{\Delta^2}{12}=\frac{x_{max}^2}{3\cdot2^{2n}}}\]
 <p>For a sinusoid, $(SNR)_q=1.76+6.02n$ dB.</p>
 <p class="ref">B2 pp. 51–53 (Eqs. 1.21–1.25).</p></section>
 
 <section class="q"><h3><span class="tag m">3 marks</span><span class="tag">L19 only</span>A9. State the purpose of companding in a PCM system.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;Quiet sounds would drown in the rounding error, so boost them first and shrink them back later.</p><figure data-easy="compand3" data-cap="Companding"></figure><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;COMpress + exPAND = COMPAND.</p><p class="pg">📘 New book (B3): PDF p. 25–26</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <p><b>Companding</b> means compressing at the transmitter and expanding at the receiver.</p>
 <ul><li>Speech is mostly low-level. With uniform steps, weak signals get a poor SQNR.</li>
 <li>A compressor before the uniform quantizer boosts small amplitudes and compresses large ones. This is equivalent to non-uniform quantization, with fine steps for weak signals and coarse steps for loud ones.</li>
@@ -143,6 +170,8 @@
 <p class="ref">B2 pp. 55–57.</p></section>
 
 <section class="q"><h3><span class="tag m">3 marks</span><span class="tag">L19 only</span>A10. Differentiate between PCM and DPCM.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;PCM sends the full value every time. DPCM sends only the difference from a guess.</p><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;A difference is small → fewer bits.</p><p class="pg">📘 New book (B3): PDF p. 27–30</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <table><tr><th>PCM</th><th>DPCM</th></tr>
 <tr><td>Each sample is quantized and encoded independently.</td><td>Only the <b>difference</b> $e(n)=x(n)-\hat x(n)$ between the sample and its prediction is quantized.</td></tr>
 <tr><td>No predictor.</td><td>A linear predictor is used in a feedback loop at both ends.</td></tr>
@@ -152,12 +181,16 @@
 <p class="ref">B2 pp. 94–97 (DPCM).</p></section>
 
 <section class="q star"><h3><span class="tag m">3 marks</span><span class="tag star">★ in A15 U2-Q6</span>A11. Define slope-overload distortion and granular noise in delta modulation.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;Stairs too short for a steep hill = slope overload. Stairs too tall for flat ground = granular noise.</p><figure data-easy="dmbits" data-cap="DM staircase"></figure><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;Overload: raise Δ. Granular: lower Δ.</p><p class="pg">📘 New book (B3): PDF p. 36–37</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <figure data-dm="dm" data-cap="Granular noise (left) and slope overload (steep part)"></figure>
 <p><b>Slope-overload distortion</b> occurs when the message slope exceeds the largest slope the staircase can follow, $\Delta/T_s$. The staircase then lags behind the signal. To avoid it, $\dfrac{\Delta}{T_s}\ge\max\left|\dfrac{dm}{dt}\right|$.</p>
 <p><b>Granular noise</b> occurs when the signal is flat or slowly varying. The staircase oscillates by $\pm\Delta$ around it. A step that is too large causes it.</p>
 <p class="ref">B2 pp. 87–89 (Figs. 2.7–2.8).</p></section>
 
 <section class="q"><h3><span class="tag m">3 marks</span><span class="tag">L19 only</span>A12. What is an eye pattern? State any two parameters that can be observed from it.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;Lay many bits on top of each other and the picture looks like an eye. A wide-open eye means a healthy signal.</p><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;Height = noise margin. Width = timing margin.</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <p>An <b>eye pattern</b> is the display seen on an oscilloscope when the received baseband signal is applied to the vertical input and the scope is triggered by the symbol clock with a sweep of one or two symbols. All the symbol waveforms overlap and form an "eye" shape. It shows the combined effect of ISI and noise.</p>
 <figure data-plot="eye" data-cap="Eye diagram"></figure>
 <p><b>Parameters:</b> (1) the <b>eye opening</b> (height), which is the noise margin, (2) the <b>eye width</b>, which is the time interval in which the signal can be sampled without error, and the best sampling instant, (3) the <b>slope</b> of the eye sides, which is the sensitivity to timing error, and (4) the <b>zero-crossing spread</b>, which is timing jitter.</p>
@@ -166,6 +199,8 @@
 <h3>Section B (5 marks), remaining</h3>
 
 <section class="q"><h3><span class="tag">L19 only</span>B14. Explain the principle of companding. Compare μ-law and A-law companding and state why companding improves small-signal performance.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;Raise the soft parts before quantizing and lower them afterwards, so soft and loud speech sound equally clear.</p><figure data-easy="compand3" data-cap="Companding in three boxes"></figure><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;μ = 255 (USA/Japan), A = 87.6 (Europe/India).</p><p class="pg">📘 New book (B3): PDF p. 25–27</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <figure data-bd="x@0,0>x(t); c@1.1,0=Compressor; q@2.2,0=Uniform//quantizer + encoder; ch@3.3,0=Channel; d@4.4,0=Decoder; e@5.4,0=Expander; o@6.2,0>x(t); x-c; c-q; q-ch; ch-d; d-e; e-o" data-cw="116" data-cap="Companding in PCM (compressor + expander = compander)"></figure>
 <p><b>Principle.</b> A uniform quantizer gives a constant noise $\Delta^2/12$, so a weak signal has a very poor SQNR. A <b>compressor</b> with a logarithmic characteristic amplifies small amplitudes more than large ones before uniform quantization. This is equivalent to non-uniform steps, small near zero and large near the peaks. The <b>expander</b> at the receiver applies the exact inverse curve.</p>
 <figure data-plot="compand" data-cap="μ-law compressor characteristic"></figure>
@@ -184,6 +219,8 @@
 <p class="ref">B2 pp. 55–57 (μ-law and A-law on p. 57).</p></section>
 
 <section class="q"><h3><span class="tag">L19 only</span><span class="tag star">related A15 U2-Q1</span>B15. Draw and explain the DPCM transmitter and receiver. Compare DPCM with conventional PCM.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;Neighbouring samples are nearly equal. Guess the next one and send only the mistake in the guess.</p><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;Send $e=x-\hat x$. The receiver makes the same guess and adds e.</p><p class="pg">📘 New book (B3): PDF p. 27–30</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <figure data-bd="x@0,0>x(n); a@1,0+; q@2.1,0=Quantizer; e@3.2,0=Encoder; o@4.2,0>DPCM out; s@2.1,1+; p@1,1=Predictor; x-a; a-q:e(n); q-e:eq(n); e-o; q|s; s_p:xq(n); p|a" data-cap="DPCM transmitter. Prediction x̂(n) is fed back to the subtractor."></figure>
 <figure data-bd="i@0,0>in; d@1,0=Decoder; s@2.1,0+; t@2.75,0>•; l@3.5,0=LPF; o@4.4,0>x(t); p@2.75,1=Predictor; i-d; d-s:eq(n); s-t; t-l:xq(n); l-o; t|p; p<s" data-cap="DPCM receiver"></figure>
 <p><b>Transmitter.</b> Adjacent speech samples are highly correlated, so the predictor estimates the next sample $\hat x(n)$ from past reconstructed samples, $\hat x(n)=\sum_{i}a_ix_q(n-i)$. Only the prediction error $e(n)=x(n)-\hat x(n)$ is quantized and encoded. The quantized error $e_q(n)$ is added back to $\hat x(n)$, giving $x_q(n)=\hat x(n)+e_q(n)$, which drives the predictor. The predictor therefore uses exactly the same input as the receiver's predictor, so the quantization errors do not accumulate. It can be shown that $x_q(n)=x(n)+q(n)$.</p>
@@ -200,6 +237,8 @@
 <p class="ref">B2 pp. 94–97 (§2.4, DPCM transmitter and receiver).</p></section>
 
 <section class="q"><h3><span class="tag">L19 only</span>B20. Explain inter-symbol interference and the significance of the eye pattern. Discuss the role of pulse shaping in reducing ISI.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;Pulses spread and run into each other. Choose a pulse shape that is zero at its neighbours' sampling times.</p><figure data-easy="isi" data-cap="Without and with ISI"></figure><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;Raised cosine: $B=\tfrac{R_b}2(1+\alpha)$.</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <p><b>ISI.</b> A band-limited channel spreads each transmitted pulse in time. Its tails overlap the neighbouring symbol intervals. At sampling instant $t=kT_b$, the receiver output is</p>
 \[y(t_k)=\underbrace{a_k\,p(0)}_{\text{wanted}}+\underbrace{\sum_{n\ne k}a_n\,p\big((k-n)T_b\big)}_{\text{ISI}}+n(t_k).\]
 <p>When ISI is large, the receiver makes errors even when there is no noise.</p>
@@ -216,6 +255,8 @@ It is zero at every other sampling instant, so there is zero ISI. Its tails deca
 
 <h3>Section C: case study</h3>
 <section class="q star"><h3><span class="tag star">★ in A15 U2-Q1/Q2</span>Case Study 3. A digital voice link balances voice quality, bit rate and quantization noise.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;More bits sound better but use more bandwidth. Telephone practice settles on 8 bits at 8 kHz.</p><figure data-easy="pcmcode" data-cap="PCM: round and number"></figure><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;8 × 8 = 64 kbps. +1 bit = +6 dB.</p><p class="pg">📘 New book (B3): PDF p. 16–27</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <p><b>(a) Main stages.</b></p>
 <figure data-bd="m@0,0>speech; l@1,0=LPF 3.4 kHz; s@2,0=Sampler//8 kHz; c@3,0=Compressor; q@4,0=Quantizer//+ encoder; o@5,0>64 kbps; m-l; l-s; s-c; c-q; q-o" data-cw="118" data-cap="Transmitter. The receiver reverses it: regenerator, decoder, expander, LPF."></figure>
 <p>The transmitter applies an anti-aliasing LPF, samples at $f_s\ge2f_m$ (8 kHz), compresses, quantizes to $L=2^n$ levels and encodes $n$ bits per sample. Regenerative repeaters along the path remove noise. The receiver regenerates the bits, decodes them to PAM levels, expands, and passes the result through a reconstruction LPF.</p>
@@ -228,6 +269,8 @@ It is zero at every other sampling instant, so there is zero ISI. Its tails deca
 <h3>Section A (3 marks)</h3>
 
 <section class="q star"><h3><span class="tag m">3 marks</span><span class="tag star">★ in A15 U3-Q1–3</span>A13. Differentiate between ASK, FSK and PSK on the basis of the carrier parameter varied.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;The carrier has three knobs: size, speed and angle. Turn one of them.</p><figure data-easy="modtree" data-cap="Change the amplitude, frequency or phase of the carrier. Change amplitude and phase together and you get QAM."></figure><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;ASK = amplitude, FSK = frequency, PSK = phase.</p><p class="pg">📘 New book (B3): PDF p. 43</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <figure data-code="nrz,ask,fsk,psk" data-bits="1011" data-cap="Data 1011 in ASK, FSK and PSK"></figure>
 <table><tr><th></th><th>ASK</th><th>FSK</th><th>PSK</th></tr>
 <tr><td>Parameter varied</td><td>Amplitude: $A$ for 1, 0 for 0</td><td>Frequency: $f_1$ for 1, $f_2$ for 0</td><td>Phase: 0 for 1, π for 0</td></tr>
@@ -237,6 +280,8 @@ It is zero at every other sampling instant, so there is zero ISI. Its tails deca
 <p class="ref">B2 pp. 160–180.</p></section>
 
 <section class="q star"><h3><span class="tag m">3 marks</span><span class="tag star">★ in A15 U3-Q4</span>A14. What is coherent detection? How does it differ from non-coherent detection?</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;Coherent: the receiver has a matching carrier. Non-coherent: it does not.</p><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;Coherent = better. Non-coherent = simpler.</p><p class="pg">📘 New book (B3): PDF p. 51, 67–70</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <p><b>Coherent (synchronous) detection</b> multiplies the received signal by a local carrier that is exactly synchronised in <b>frequency and phase</b> with the transmitted carrier, then integrates (a correlator).</p>
 <table><tr><th>Coherent</th><th>Non-coherent</th></tr>
 <tr><td>Needs carrier phase recovery (PLL, Costas loop)</td><td>Does not need phase information</td></tr>
@@ -247,6 +292,8 @@ It is zero at every other sampling instant, so there is zero ISI. Its tails deca
 <p class="ref">B2 §4.2.2, §4.3.2. B1 p. 231 (§4.5–1).</p></section>
 
 <section class="q star"><h3><span class="tag m">3 marks</span><span class="tag star">★ in A15 U3-Q2</span>A15. State the principle of BPSK and write its two possible carrier phase values.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;Normal wave for 1, upside-down wave for 0.</p><figure data-easy="bpskph" data-cap="BPSK phases"></figure><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;0° and 180°.</p><p class="pg">📘 New book (B3): PDF p. 52–55</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <p>In BPSK, the binary data switches the <b>phase</b> of a constant-amplitude, constant-frequency carrier between two values 180° apart. The two signals are antipodal.</p>
 \[s(t)=\begin{cases}\sqrt{\frac{2E_b}{T_b}}\cos(2\pi f_ct+0), & 1\\[3pt] \sqrt{\frac{2E_b}{T_b}}\cos(2\pi f_ct+\pi)=-\sqrt{\frac{2E_b}{T_b}}\cos2\pi f_ct, & 0\end{cases}\]
 <p><b>Phases: 0° (bit 1) and 180° (bit 0).</b> The signal points are $\pm\sqrt{E_b}$, so $P_e=\tfrac12\mathrm{erfc}\sqrt{E_b/N_0}$.</p>
@@ -254,11 +301,15 @@ It is zero at every other sampling instant, so there is zero ISI. Its tails deca
 <p class="ref">B2 pp. 167–168.</p></section>
 
 <section class="q star"><h3><span class="tag m">3 marks</span><span class="tag star">★ in A15 U3-Q5</span>A16. What is DPSK? State one advantage over BPSK.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;Flip or keep the phase relative to the last bit.</p><figure data-easy="dpskstep" data-cap="Flip or keep"></figure><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;No carrier recovery needed.</p><p class="pg">📘 New book (B3): PDF p. 64–66</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <p><b>DPSK</b> (differential PSK) combines differential encoding with BPSK. Information is carried by the <b>phase change</b> between successive bits rather than by the absolute phase. The encoding rule is $d_k=b_k\oplus d_{k-1}$. The receiver compares each bit with the previous one, using a delay of $T_b$ and a multiplier.</p>
 <p><b>Advantage:</b> it needs <b>no coherent carrier recovery</b>, because the previous bit acts as the phase reference. The receiver is simpler and immune to the 180° phase ambiguity. Its error probability is $P_e=\tfrac12e^{-E_b/N_0}$, only about 1 dB worse than BPSK.</p>
 <p class="ref">B2 p. 187 (§4.6).</p></section>
 
 <section class="q"><h3><span class="tag m">3 marks</span><span class="tag">L19 only</span>A17. Define minimum shift keying (MSK). State its key phase-continuity property.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;FSK whose phase never jumps: it slides smoothly from one bit to the next.</p><figure data-easy="mskphase" data-cap="MSK phase path for 110100"></figure><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;$h=0.5$, $\Delta f=1/2T_b$, continuous phase.</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <p><b>MSK</b> is continuous-phase binary FSK with modulation index $h=0.5$. The tone spacing is the <b>minimum</b> that keeps the two tones orthogonal:</p>
 \[\Delta f=f_1-f_2=\frac{1}{2T_b}.\]
 <p>It can also be viewed as offset QPSK with half-sinusoid pulse shaping.</p>
@@ -268,6 +319,8 @@ It is zero at every other sampling instant, so there is zero ISI. Its tails deca
 <p class="ref">B2 pp. 196–199 (MSK). B1 pp. 142–143.</p></section>
 
 <section class="q star"><h3><span class="tag m">3 marks</span><span class="tag star">★ in A15 U3-Q8</span>A18. What is M-ary modulation? Define the number of bits represented by each M-ary symbol.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;Use M different signals so each one carries several bits.</p><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;$k=\log_2M$: 4 → 2 bits, 16 → 4 bits.</p><p class="pg">📘 New book (B3): PDF p. 65</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <p>In <b>M-ary modulation</b>, groups of $k$ bits are sent as one of $M$ distinct symbols, each with a different amplitude, phase or frequency, or a combination. Examples are M-PSK, M-FSK and M-QAM.</p>
 \[\boxed{M=2^k\quad\Leftrightarrow\quad k=\log_2M\ \text{bits/symbol}},\qquad T_s=kT_b,\quad R_s=\frac{R_b}{k}.\]
 <p>For example, QPSK has $M=4$ and 2 bits per symbol, and 16-QAM has 4 bits per symbol. A larger M reduces the symbol rate and bandwidth for PSK and QAM, but needs more power for the same error rate.</p>
@@ -275,6 +328,8 @@ It is zero at every other sampling instant, so there is zero ISI. Its tails deca
 
 <h3>Section B (5 marks), remaining</h3>
 <section class="q"><h3><span class="tag">L19 only</span>B30. Explain MSK generation and detection. Discuss continuous phase, constant envelope and its spectral characteristics.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;The phase moves as a smooth ramp, +90° for 1 and −90° for 0. With no jumps, the spectrum stays narrow and the amplitude is constant.</p><figure data-easy="mskphase" data-cap="MSK phase path for 110100: draw this first"></figure><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;Continuous phase + constant envelope + compact spectrum.</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <p><b>MSK signal.</b> It is CPFSK with $f_{1,2}=f_c\pm\frac{1}{4T_b}$, so $\Delta f=\frac1{2T_b}$. Equivalently, it is offset QPSK with half-sine weighting:</p>
 \[s(t)=a_I(t)\cos\!\left(\frac{\pi t}{2T_b}\right)\cos2\pi f_ct+a_Q(t)\sin\!\left(\frac{\pi t}{2T_b}\right)\sin2\pi f_ct,\qquad a_I,a_Q=\pm1 .\]
 <p>Each of $a_I$ and $a_Q$ lasts $2T_b$, and $a_Q$ is offset from $a_I$ by $T_b$.</p>
@@ -290,6 +345,8 @@ It is zero at every other sampling instant, so there is zero ISI. Its tails deca
 
 <h3>Section C: case study</h3>
 <section class="q star"><h3><span class="tag star">★ in A15 U3-Q2/Q6, U4-Q6</span>Case Study 4. A satellite link over a noisy channel, choosing between BPSK, BFSK and QPSK.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;Dots farther apart = fewer errors. BPSK and QPSK tie on errors, but QPSK uses half the bandwidth, so QPSK wins.</p><figure data-easy="qpskph" data-cap="The winner: QPSK"></figure><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;Noise → BPSK/QPSK. Limited bandwidth too → QPSK.</p><p class="pg">📘 New book (B3): PDF p. 59–64, 89–92</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <p><b>(a) How BPSK represents 0 and 1.</b> A constant-amplitude carrier is sent with phase <b>0° for bit 1</b>, $\sqrt{2E_b/T_b}\cos2\pi f_ct$, and <b>180° for bit 0</b>, $-\sqrt{2E_b/T_b}\cos2\pi f_ct$. At every bit change the carrier phase reverses. In signal space, the two points sit at $\pm\sqrt{E_b}$ on one axis.</p>
 <figure data-code="nrz,psk" data-bits="1001" data-cap="BPSK phase reversals"></figure>
 <p><b>(b) BPSK vs QPSK.</b></p>
@@ -306,12 +363,16 @@ It is zero at every other sampling instant, so there is zero ISI. Its tails deca
 <h3>Section A (3 marks)</h3>
 
 <section class="q star"><h3><span class="tag m">3 marks</span><span class="tag star">★ in A15 U4-Q1</span>A19. What is a matched filter? State the condition under which its output SNR is maximum.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;A filter with the same shape as the signal, but flipped in time.</p><figure data-easy="mfflip" data-cap="Flip and slide"></figure><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;$2E/N_0$ at t = T.</p><p class="pg">📘 New book (B3): PDF p. 78–79</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <p>A <b>matched filter</b> is the linear filter that maximises the output peak-signal-to-noise ratio for a known pulse $g(t)$ in white Gaussian noise. Its impulse response is the time-reversed, delayed copy of the pulse:</p>
 \[\boxed{h(t)=k\,g(T-t)}\quad\Leftrightarrow\quad H(f)=kG^*(f)e^{-j2\pi fT}\]
 <p><b>Condition:</b> the output is sampled at $t=T$, the end of the pulse. The maximum SNR there is $\eta_{max}=2E/N_0$, which depends only on the pulse energy and not its shape.</p>
 <p class="ref">B2 pp. 98–103.</p></section>
 
 <section class="q star"><h3><span class="tag m">3 marks</span><span class="tag star">★ in A15 U4-Q2</span>A20. Define a correlator receiver and mention its function in digital detection.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;Multiply by the expected signal and add up.</p><figure data-easy="iad" data-cap="Integrate, then decide"></figure><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;Large total → it matches.</p><p class="pg">📘 New book (B3): PDF p. 81–83</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <p>A <b>correlator receiver</b> multiplies the received signal $x(t)$ by a locally stored reference or basis function $\phi_j(t)$ and integrates over one symbol period:</p>
 \[x_j=\int_0^Tx(t)\phi_j(t)\,dt .\]
 <figure data-bd="x@0,0>x(t); m@1,0x; i@2,0=∫ dt (0 to T); s@3,0=Sample t = T; o@4,0>xj; f@1,1>φj(t); x-m; m-i; i-s; s-o; f|m" data-cw="112" data-cap="One correlator branch"></figure>
@@ -319,6 +380,8 @@ It is zero at every other sampling instant, so there is zero ISI. Its tails deca
 <p class="ref">B2 pp. 145–149.</p></section>
 
 <section class="q star"><h3><span class="tag m">3 marks</span><span class="tag star">★ in A15 U4-Q4</span>A21. What is signal-space representation? State the significance of orthogonal basis functions.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;Draw each signal as a dot on a map with perpendicular axes.</p><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;Perpendicular axes = no mixing between them.</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <p><b>Signal-space representation</b> expresses each of the $M$ signals as a linear combination of $N\le M$ orthonormal basis functions:</p>
 \[s_i(t)=\sum_{j=1}^{N}s_{ij}\phi_j(t),\qquad s_{ij}=\int_0^Ts_i(t)\phi_j(t)dt .\]
 <p>Each waveform becomes a <b>point (vector)</b> $\mathbf s_i=(s_{i1},\dots,s_{iN})$.</p>
@@ -326,23 +389,31 @@ It is zero at every other sampling instant, so there is zero ISI. Its tails deca
 <p class="ref">B2 pp. 128–134.</p></section>
 
 <section class="q star"><h3><span class="tag m">3 marks</span><span class="tag star">★ in A15 U4-Q3</span>A22. What is the Gram–Schmidt orthogonalization procedure used for in digital communication?</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;To find the fewest perpendicular axes for a set of signals.</p><figure data-easy="gs" data-cap="Gram–Schmidt"></figure><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;Normalize → subtract the shadow → repeat.</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <p>It is used to <b>construct a set of orthonormal basis functions</b> $\{\phi_j(t)\}$ from any given set of $M$ finite-energy signals. The first function is $\phi_1=s_1/\sqrt{E_1}$. Each later one is the normalised part of $s_i$ left after its projections onto the earlier $\phi$'s are subtracted: $g_i=s_i-\sum_js_{ij}\phi_j$.</p>
 <p><b>Uses:</b> it finds the dimension $N$ of the signal set, gives each waveform's vector coordinates, and so defines the correlator bank (N branches) of the optimum receiver. It is the basis for computing distances and error probability.</p>
 <p class="ref">B2 pp. 134–139. B1 pp. 52–53.</p></section>
 
 <section class="q"><h3><span class="tag m">3 marks</span><span class="tag">L19 only</span>A23. Define probability of error and bit error probability.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;Out of all the symbols or bits sent, what fraction came out wrong?</p><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;$P_b=$ wrong bits ÷ total bits.</p><p class="pg">📘 New book (B3): PDF p. 73–75</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <p><b>Probability of (symbol) error</b> $P_e$ is the probability that the detector decides a symbol different from the one transmitted. For equally likely symbols,</p>
 \[P_e=\sum_{i=1}^{M}P(m_i)\,P(\hat m\ne m_i\,|\,m_i).\]
 <p><b>Bit error probability</b> (BER) $P_b$ is the probability that a transmitted <b>bit</b> is received in error. In the long run, it is the number of bit errors divided by the total number of bits sent. For binary schemes $P_b=P_e$. For M-ary schemes with Gray coding, $P_b\approx P_e/\log_2M$.</p>
 <p class="ref">B2 §4.3.4. B1 §4.3.</p></section>
 
 <section class="q star"><h3><span class="tag m">3 marks</span><span class="tag star">★ in A15 U4-Q5</span>A24. State the relationship between signal energy, noise power spectral density and BPSK error probability.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;More energy pushes the dots apart. More noise makes them shake.</p><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;$\tfrac12\mathrm{erfc}\sqrt{E_b/N_0}$.</p><p class="pg">📘 New book (B3): PDF p. 92–94</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 \[\boxed{P_e=\frac12\,\mathrm{erfc}\!\left(\sqrt{\frac{E_b}{N_0}}\right)=Q\!\left(\sqrt{\frac{2E_b}{N_0}}\right)}\]
 <p>Here $E_b$ is the energy per bit and $N_0/2$ is the two-sided noise PSD. The error depends only on the ratio $E_b/N_0$. Raising $E_b$ or lowering $N_0$ reduces $P_e$ exponentially. For example, at 9.6 dB $P_e\approx10^{-5}$, and at 6.6 dB $P_e\approx10^{-3}$.</p>
 <p class="ref">B2 pp. 175–176.</p></section>
 
 <h3>Section B (5 marks), remaining</h3>
 <section class="q"><h3><span class="tag">L19 only</span>B38. Explain the error performance of square M-QAM and discuss the effect of increasing constellation size.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;With the same power, more dots must squeeze closer together, so each dot is easier to confuse.</p><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;4× more points → 2 more bits, but about 6 dB more power.</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <p><b>Square M-QAM</b> ($M=4,16,64,\dots$) is two independent $\sqrt M$-level PAM signals, one on the I carrier and one on the Q carrier. The levels are $a_i,b_i\in\{\pm1,\pm3,\dots,\pm(\sqrt M-1)\}d/2$, where $d$ is the minimum distance.</p>
 <figure data-con="16qam" data-cap="16-QAM with its decision boundaries"></figure>
 <p><b>Derivation outline.</b></p>
@@ -366,6 +437,8 @@ Inner points can err in two directions and the two edge points in only one, whic
 
 <h3>Section C: case study</h3>
 <section class="q star"><h3><span class="tag star">★ in A15 U4-Q1/Q2/Q10</span>Case Study 5. An AWGN receiver, comparing a matched-filter detector and a correlator detector.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;Both detectors are the same thing built two ways, so they give the same errors. Choose whichever is easier to build.</p><figure data-easy="iad" data-cap="What both detectors do"></figure><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;Matched filter = correlator at t = T.</p><p class="pg">📘 New book (B3): PDF p. 78–83</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <p><b>(a) Matched-filter principle and condition.</b> The filter is designed to fit the known pulse: $h(t)=kg(T-t)$. Its frequency response emphasises the frequencies where the signal is strong, and its phase aligns all components so they add in phase at one instant. The output SNR is <b>maximum at the sampling instant $t=T$</b>, where it reaches $2E/N_0$. This follows from the Schwarz inequality, with equality when $H(f)=kG^*(f)e^{-j2\pi fT}$.</p>
 <figure data-bd="x@0,0>g(t)+w(t); h@1.3,0=h(t) = kg(T − t); s@2.6,0=Sample t = T; o@3.6,0>SNR max = 2E/N0; x-h; h-s; s-o" data-cw="132" data-cap="Matched-filter detector"></figure>
 <p><b>(b) How the correlator measures the signal along a reference.</b> It computes the inner product $x_j=\int_0^Tx(t)\phi_j(t)dt$, which multiplies the input point by point by the reference and integrates. Because the $\phi_j$ are orthonormal, $x_j=s_{ij}+w_j$. That is exactly the coordinate (projection) of the received signal on axis $\phi_j$, and the parts orthogonal to $\phi_j$ integrate to zero. At $t=T$, the correlator output equals the matched-filter output, so both give the same performance.</p>
@@ -378,6 +451,8 @@ Inner points can err in two directions and the two edge points in only one, whic
 <h3>Section A (3 marks)</h3>
 
 <section class="q star"><h3><span class="tag m">3 marks</span><span class="tag star">★ in A15 U5-Q1</span>A25. Define self-information and entropy. State the unit of entropy when the logarithm to base 2 is used.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;Information = surprise. Entropy = average surprise.</p><figure data-easy="surprise" data-cap="Rare = more information"></figure><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;Unit: bits per symbol.</p><p class="pg">📘 New book (B3): PDF p. 97–100</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <p><b>Self-information</b> of a symbol with probability $p_k$ is $I(x_k)=\log_2\dfrac1{p_k}$. Less probable symbols carry more information.</p>
 <p><b>Entropy</b> is the average information per source symbol:</p>
 \[H(X)=\sum_kp_k\log_2\frac1{p_k},\qquad 0\le H\le\log_2K .\]
@@ -385,6 +460,8 @@ Inner points can err in two directions and the two edge points in only one, whic
 <p class="ref">B2 pp. 207–209.</p></section>
 
 <section class="q"><h3><span class="tag m">3 marks</span><span class="tag star">★ in A15 U5-Q2/Q5</span>A26. Define information rate and channel capacity.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;R is how fast you produce information. C is how fast the channel can carry it.</p><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;You need $R\le C$.</p><p class="pg">📘 New book (B3): PDF p. 111–113</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <p><b>Information rate</b> is the average information produced per second by a source emitting $r$ symbols/s:</p>
 \[R=r\,H\ \text{bits/s}.\]
 <p><b>Channel capacity</b> is the maximum mutual information per channel use, maximised over all input distributions. It is the highest rate at which information can be sent with arbitrarily small error:</p>
@@ -393,17 +470,23 @@ Inner points can err in two directions and the two edge points in only one, whic
 <p class="ref">B2 pp. 219–223.</p></section>
 
 <section class="q star"><h3><span class="tag m">3 marks</span><span class="tag star">★ in A15 U5-Q5</span>A27. State Shannon's channel-capacity theorem for a band-limited AWGN channel.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;Wider and cleaner pipe → more data.</p><figure data-easy="pipe" data-cap="Capacity"></figure><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;$C=B\log_2(1+S/N)$.</p><p class="pg">📘 New book (B3): PDF p. 111–113</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <p>The capacity of a channel of bandwidth $B$ Hz, disturbed by additive white Gaussian noise of PSD $N_0/2$, with average signal power $S$, is</p>
 \[\boxed{C=B\log_2\!\left(1+\frac{S}{N_0B}\right)\ \text{bits/s}}\]
 <p>Information at any rate $R\le C$ can be transmitted with an arbitrarily small probability of error using suitable coding. Error-free transmission is impossible at $R&gt;C$. As $B\to\infty$, $C\to1.44\,S/N_0$.</p>
 <p class="ref">B2 pp. 221–223. B1 p. 379.</p></section>
 
 <section class="q star"><h3><span class="tag m">3 marks</span><span class="tag star">★ in A15 U5-Q7</span>A28. What is source coding? State the objective of source encoding.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;Pack the data: short codes for common symbols.</p><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;Remove redundancy, $\bar L\to H$.</p><p class="pg">📘 New book (B3): PDF p. 104–105</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <p><b>Source coding</b> converts the source symbols into binary codewords. It assigns <b>short codes to frequent symbols and long codes to rare ones</b>, as in Huffman and Shannon–Fano coding, while keeping the code uniquely decodable (a prefix code).</p>
 <p><b>Objective:</b> to minimise the average codeword length $\bar L=\sum p_kl_k$ toward the entropy limit $H(X)$. This removes redundancy and gives the lowest possible bit rate and bandwidth. Efficiency is $\eta=H/\bar L\to1$, and the source coding theorem guarantees $\bar L\ge H$.</p>
 <p class="ref">B1 pp. 354–365.</p></section>
 
 <section class="q"><h3><span class="tag m">3 marks</span><span class="tag">L19 only</span>A29. Differentiate between linear block codes and cyclic codes.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;Cyclic is a special kind of block code: rotate a codeword and you get another codeword.</p><figure data-easy="cycle" data-cap="Rotate it and it is still valid"></figure><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;All cyclic codes are linear block codes. The reverse is not true.</p><p class="pg">📘 New book (B3): PDF p. 115, 123</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <table><tr><th>Linear block code</th><th>Cyclic code</th></tr>
 <tr><td>The sum (XOR) of any two codewords is a codeword.</td><td>A linear code that is also closed under cyclic shift: every cyclic shift of a codeword is a codeword.</td></tr>
 <tr><td>Described by a generator matrix $G=[I_k\,|\,P]$ and a parity-check matrix $H$.</td><td>Described by a generator polynomial $g(x)$ of degree $n-k$ that divides $x^n+1$.</td></tr>
@@ -413,6 +496,8 @@ Inner points can err in two directions and the two edge points in only one, whic
 <p class="ref">B2 pp. 232–248. B1 pp. 419 and 466.</p></section>
 
 <section class="q"><h3><span class="tag m">3 marks</span><span class="tag">L19 only</span>A30. What is a convolutional code? Define code rate.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;The output depends on this bit <b>and</b> the last few bits.</p><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;Rate $r=k/n$.</p><p class="pg">📘 New book (B3): PDF p. 130–131</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <p>A <b>convolutional code</b> is an error-control code with memory. The encoder passes the input bits through a shift register of length $K$ (the constraint length), and each output bit is a modulo-2 sum of the current input and previous inputs. It works on a continuous stream rather than fixed blocks, and is usually decoded by the Viterbi algorithm.</p>
 <p><b>Code rate:</b></p>
 \[r=\frac{k}{n}=\frac{\text{number of input bits}}{\text{number of output bits per step}}.\]
@@ -421,6 +506,8 @@ Inner points can err in two directions and the two edge points in only one, whic
 
 <h3>Section B (5 marks), remaining</h3>
 <section class="q"><h3><span class="tag">L19 only</span>B48. Explain the construction and properties of a linear block code. Define codeword, minimum Hamming distance and error-detection capability.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;Add a few check bits worked out from the message. If any bit changes on the way, the checks fail and show where.</p><figure data-easy="word" data-cap="A (7,4) codeword"></figure><figure data-easy="synd" data-cap="How the syndrome finds the wrong bit"></figure><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;Detect $d_{min}-1$, correct $\lfloor(d_{min}-1)/2\rfloor$. The new book puts parity first, $G=[P|I]$. Here the message comes first, $G=[I|P]$. Both are correct.</p><p class="pg">📘 New book (B3): PDF p. 114–122</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <p><b>Construction.</b> An $(n,k)$ code adds $n-k$ parity bits to every $k$-bit message, giving $n$-bit codewords. In systematic form:</p>
 \[\mathbf c=\mathbf m\,G,\qquad G=[\,I_k\ |\ P\,]_{k\times n},\qquad H=[\,P^T\ |\ I_{n-k}\,],\qquad \mathbf cH^T=\mathbf 0 .\]
 <p>The parity bits are $\mathbf b=\mathbf mP$. The receiver computes the <b>syndrome</b> $\mathbf s=\mathbf rH^T$. If $\mathbf s=0$, it accepts the word. Otherwise $\mathbf s$ points to the error pattern.</p>
@@ -440,6 +527,8 @@ Inner points can err in two directions and the two edge points in only one, whic
 <p class="ref">B2 pp. 232–248 (linear block codes, Hamming distance) and B1 p. 419 onwards.</p></section>
 
 <section class="q"><h3><span class="tag">L19 only</span>B49. Draw and explain the encoder and decoder of a cyclic code. Describe the role of the generator polynomial.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;Treat the bits as a polynomial. A good codeword divides exactly by g(x). If there is a remainder, there is an error.</p><figure data-easy="cycle" data-cap="The cyclic property"></figure><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;Remainder 0 → fine. Remainder ≠ 0 → error.</p><p class="pg">📘 New book (B3): PDF p. 123–129</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <p><b>Generator polynomial.</b> For an $(n,k)$ cyclic code, $g(x)=1+g_1x+\dots+x^{n-k}$ is a factor of $x^n+1$. Every codeword polynomial is a multiple of $g(x)$. Its <b>role</b>: it defines the code completely, fixes the parity structure, sets the feedback taps of the shift-register encoder and syndrome circuit, and determines $d_{min}$ and the error-detecting power (for example CRC polynomials).</p>
 <p><b>Systematic encoding.</b></p>
 \[\mathbf c(x)=x^{n-k}m(x)+b(x),\qquad b(x)=\text{remainder}\left[\frac{x^{n-k}m(x)}{g(x)}\right].\]
@@ -451,6 +540,8 @@ Inner points can err in two directions and the two edge points in only one, whic
 <p class="ref">B1 pp. 466–482 (cyclic codes, generator polynomial, shift-register encoders).</p></section>
 
 <section class="q"><h3><span class="tag">L19 only</span>B50. Explain burst-error correction and convolutional coding. Describe the basic operation of a convolutional encoder and decoder.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;<b>Burst:</b> shuffle the bits before sending so a long error is spread thin. <b>Convolutional:</b> mix each bit with the previous two. <b>Viterbi:</b> find the path most like what was received.</p><figure data-easy="interleave" data-cap="Interleaving breaks up a burst"></figure><figure data-easy="state" data-cap="State diagram (state = last two bits, newest first)"></figure><figure data-easy="trellis" data-cap="Trellis: the same thing stretched over time"></figure><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;Interleave → spread. Encoder → mix. Viterbi → smallest total distance.</p><p class="pg">📘 New book (B3): PDF p. 130–139</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <h4>Burst errors</h4>
 <p>A <b>burst of length b</b> is a group of errors confined to $b$ consecutive bits, where the first and last bits are in error. It is caused by fading, impulse noise or scratches. Random-error codes fail on bursts. Remedies:</p>
 <ul><li><b>Burst-correcting codes</b> such as Fire codes and Reed–Solomon. By the Reiger bound, correcting bursts of length $b$ needs $n-k\ge2b$.</li>
@@ -472,6 +563,8 @@ Inner points can err in two directions and the two edge points in only one, whic
 
 <h3>Section C: case study</h3>
 <section class="q star"><h3><span class="tag star">★ in A15 U5-Q1/Q5/Q7</span>Case Study 6. A discrete source sends data through a noisy channel, using source coding and error-control coding.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;Two jobs: first squeeze out waste (source coding), then add smart protection (channel coding).</p><figure data-easy="pipe" data-cap="Stay below capacity"></figure><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;Source coder removes, channel coder adds. Keep $R\le C$.</p><p class="pg">📘 New book (B3): PDF p. 104–113</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <p><b>(a) Source entropy and what it indicates.</b> $H(X)=\sum p_k\log_2(1/p_k)$ bits/symbol. It is the <b>average information (average uncertainty) per source symbol</b>. It is also the minimum average number of bits per symbol that any lossless source code can achieve ($\bar L\ge H$). A higher H means less predictable symbols. The maximum, $\log_2K$, occurs when all symbols are equally likely.</p>
 <p><b>(b) Source coding vs error-control coding.</b></p>
 <table><tr><th></th><th>Source coding</th><th>Error-control (channel) coding</th></tr>

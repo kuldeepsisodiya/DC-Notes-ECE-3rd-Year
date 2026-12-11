@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>EC502 Digital Communication – Assignment 15 Solved (★ = also in Lecture 19)</title>
-<link rel="stylesheet" href="assets/dc-kit.css">
+<script src="assets/theme.js"></script><link rel="stylesheet" href="assets/dc-kit.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'$',right:'$',display:false}]})"></script>
@@ -9,12 +9,15 @@
 <h1>EC502 Digital Communication: Assignment 15, fully solved</h1>
 <p class="sub">All 50 questions, unit by unit, in the assignment's order. Each answer follows the method in the textbooks. <b>B1</b> is Proakis &amp; Salehi and <b>B2</b> is Kulkarni &amp; Shivaprakasha. Page numbers are PDF viewer pages.</p>
 <div class="tip"><b>How to read the tags.</b> <span class="tag star">★ L19-B12</span> means the same question is also <b>Lecture 19, Section B, Q12</b>. Learn these first because both papers ask them. <span class="tag">only A15</span> means only the assignment asks it. <span class="tag m">5 marks</span> answers fill about 1.5–2 pages. Always draw the diagram, write the key equation in a box, and finish with a one-line conclusion.</div>
+<div class="tip"><b>New easy edition.</b> Each answer starts with a green box: the idea in plain words, an easy picture, and one line to remember. Read only the green boxes for a quick revision, then learn the exam answer below each one. <b>B3</b> is the new lecture-notes book (Digital Communications, MRCET). Page numbers are PDF pages.</div>
 <nav class="toc"><b>Jump to:</b> <a href="#u1">Unit I Sampling &amp; pulse modulation</a><a href="#u2">Unit II PCM &amp; line coding</a><a href="#u3">Unit III Band-pass modulation</a><a href="#u4">Unit IV Detection &amp; error</a><a href="#u5">Unit V Information theory</a></nav>
 
 <!-- ======================= UNIT I ======================= -->
 <h2 id="u1">Unit I: Sampling and pulse modulation</h2>
 
 <section class="q star"><h3><span class="tag star">★ L19-B1</span>Q1. Derive the sampling theorem for a band-limited low-pass signal and explain reconstruction using the sinc interpolation formula.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;A moving signal does not need to be sent all the time. Dots taken often enough are sufficient, because a smooth curve can pass through those dots in only one way. “Often enough” means more than 2 dots for each cycle of the fastest wave.</p><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;$f_s\ge 2f_m$. Sampling in time makes <b>copies</b> in frequency. An LPF keeps one copy. Each sample becomes one sinc and all the sincs add up.</p><p class="pg">📘 New book (B3): PDF p. 10–15</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <p><b>Statement.</b> A band-limited signal with no frequency components above $f_m$ Hz is completely described by, and can be exactly recovered from, its samples taken at a uniform rate $f_s \ge 2f_m$ samples per second. The minimum rate $f_s = 2f_m$ is the <b>Nyquist rate</b>, and $T_s = 1/2f_m$ is the <b>Nyquist interval</b>.</p>
 <figure data-bd="x@0,0>x(t); m@1,0x; lp@2.3,0=Ideal LPF//cut-off fm, gain Ts; o@3.6,0>x(t) recovered; p@1,1>δTs(t) impulse train; x-m; m-lp:xs(t); lp-o; p|m" data-cap="Fig. 1 Ideal sampling (multiplier) and reconstruction (ideal LPF)"></figure>
 <h4>Step 1: Sampled signal in time</h4>
@@ -45,6 +48,8 @@
 <p class="ref">Book: B2 pp. 30–34 (§1.4–1.5.1, Eqs. 1.1–1.7). B1 pp. 93–94 (§2.8–1, Eq. 2.8–1, Fig. 2.8–1).</p></section>
 
 <section class="q star"><h3><span class="tag star">★ L19-B2</span>Q2. Explain ideal, natural and flat-top sampling with neat waveforms. Compare their practical characteristics.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;Three ways to take a dot. <b>Ideal:</b> a zero-width spike. <b>Natural:</b> open a gate for a moment, so the top follows the curve. <b>Flat-top:</b> measure once and hold the value, so the top is flat.</p><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;Ideal = spike, Natural = curved top, Flat = flat top. Only flat-top needs an equalizer.</p><p class="pg">📘 New book (B3): PDF p. 9–10</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <figure data-pm="msg,ideal,natural,flat" data-cap="Fig. 5 Message, and its ideal, natural and flat-top sampled versions"></figure>
 <p><b>1. Ideal (instantaneous) sampling.</b> $x(t)$ is multiplied by an impulse train, giving $x_s(t)=\sum x(nT_s)\delta(t-nT_s)$. Each sample has zero width and an area equal to the sample value. The spectrum is $X_s(f)=f_s\sum X(f-kf_s)$ with equal-height copies. Ideal sampling is the theoretical model only, because zero-width pulses cannot be generated.</p>
 <p><b>2. Natural sampling (chopping).</b> $x(t)$ is multiplied by a rectangular pulse train $c(t)$ of width $\tau$ and period $T_s$. During each pulse, the top <i>follows the signal</i>. Writing $c(t)$ as a Fourier series, $c(t)=\sum_k c_k e^{j2\pi k f_s t}$ with $c_k=\frac{\tau}{T_s}\mathrm{sinc}(k f_s\tau)$:</p>
@@ -63,6 +68,8 @@
 <p class="ref">Book: B2 pp. 31–40 (§1.5.1–1.5.3, Figs. 1.5, 1.7, 1.8, 1.9). The comparison table is on p. 40.</p></section>
 
 <section class="q star"><h3><span class="tag star">★ L19-B3</span>Q3. A message signal has a maximum frequency of 6 kHz. Determine the Nyquist rate and examine whether sampling at 8 kHz and 15 kHz causes aliasing.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;Double the highest frequency: 2 × 6 = 12 kHz. Anything below 12 kHz fails and anything above passes. So 8 kHz fails and 15 kHz passes.</p><figure data-easy="alias" data-cap="Too few samples make a fast wave look like a slow one"></figure><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;Below Nyquist → the copies overlap → aliasing, and no filter can undo it afterwards.</p><p class="pg">📘 New book (B3): PDF p. 9</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <p><b>Given:</b> $f_m=6$ kHz.</p>
 <p><b>Nyquist rate</b> (B2 Eq. 1.1): $f_N=2f_m=2\times 6=\boxed{12\ \text{kHz}}$. Nyquist interval $T_s=1/12\text{ kHz}=83.3\ \mu s$.</p>
 <p><b>(i) $f_s=8$ kHz.</b> Since $8\ \text{kHz}&lt;12\ \text{kHz}$, the condition $f_s\ge 2f_m$ fails, so <b>aliasing occurs</b>. The first shifted copy spans $f_s-f_m=2$ kHz to $f_s+f_m=14$ kHz. It overlaps the baseband (0–6 kHz) from 2 to 6 kHz. For example, a 6 kHz tone appears at $|f_s-f|=|8-6|=2$ kHz and a 5 kHz tone at 3 kHz. Any frequency above $f_s/2=4$ kHz folds back into the 0–4 kHz band.</p>
@@ -73,6 +80,8 @@
 <p class="ref">Book: B2 pp. 30–31 (Eqs. 1.1–1.2), pp. 33–34 (Fig. 1.6), p. 41 (Examples 1.1–1.4 use the same method).</p></section>
 
 <section class="q star"><h3><span class="tag star">★ L19-B4</span>Q4. Derive the time-domain and frequency-domain representations of a flat-top sampled signal. Explain aperture-effect compensation.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;Holding a sample flat is the same as giving every spike a small width τ. A width in time becomes a <b>sinc</b> in frequency, and the sinc droops, so the high frequencies come out weaker. That droop is the aperture effect.</p><figure data-easy="aperture" data-cap="Aperture effect and its cure"></figure><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;Width in time → sinc droop in frequency → cure with $1/H(f)$.</p><p class="pg">📘 New book (B3): PDF p. 10</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <h4>Time domain</h4>
 <p>Each flat-top pulse has height $x(nT_s)$ and width $\tau$. Let $h(t)$ be a unit rectangular pulse: $h(t)=1$ for $0\le t\le\tau$ and 0 otherwise. Then</p>
 \[s(t)=\sum_{n=-\infty}^{\infty}x(nT_s)\,h(t-nT_s).\]
@@ -93,6 +102,8 @@
 <p class="ref">Book: B2 p. 36 (aperture effect and equalizer) and pp. 37–38 (Eq. 1.13, Figs. 1.8–1.9).</p></section>
 
 <section class="q"><h3><span class="tag">only A15</span><span class="tag">related L19-B5</span>Q5. Draw the block diagram of a PAM/TDM system. Calculate the signaling rate and transmission bandwidth of a PAM/TDM system.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;Many people share one wire by taking turns, as in a round-robin. A rotating switch picks a sample from each person, and an identical switch at the other end hands the samples back.</p><figure data-easy="tdm" data-cap="TDM: two rotating switches running in step, and the frame they create"></figure><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;Pulses per second $=Nf_s$. Bandwidth $=\tfrac12 Nf_s$.</p><p class="pg">📘 New book (B3): PDF p. 32–33</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <figure data-bd="m1@0,0>m1(t); m2@0,1>m2(t); mn@0,2>mN(t); f1@1,0=LPF; f2@1,1=LPF; fn@1,2=LPF; c@2.2,1=Commutator//(rotating switch); ch@3.4,1=Channel; d@4.6,1=Decommutator; g1@5.8,0=LPF; g2@5.8,1=LPF; gn@5.8,2=LPF; k@2.2,2.2=Clock//(timing); k2@4.6,2.2=Sync//clock; m1-f1; m2-f2; mn-fn; f1-c; f2-c; fn-c; c-ch:PAM-TDM; ch-d; d-g1; d-g2; d-gn; k|c; k2|d" data-rh="64" data-cap="Fig. 9 PAM/TDM system (B2 Figs. 1.37–1.38)"></figure>
 <p><b>Working.</b> Each message passes through an anti-aliasing LPF that limits it to $W$ Hz. The commutator visits the $N$ inputs once per revolution and takes one sample from each. One revolution is a <b>frame</b> of duration $T_s=1/f_s$, containing $N$ PAM pulses interleaved in time. At the receiver, a decommutator synchronised with the transmitter clock routes each pulse to its own LPF. The LPF reconstructs each message.</p>
 <h4>Signaling rate</h4>
@@ -105,6 +116,8 @@
 <p class="ref">Book: B2 pp. 62–63 (TDM, Figs. 1.36–1.38) and pp. 106–108 (Nyquist minimum bandwidth).</p></section>
 
 <section class="q star"><h3><span class="tag star">★ L19-B6</span>Q6. Draw and explain the generation and detection circuits of PAM. Sketch the corresponding waveforms.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;PAM is sampling where the <b>height</b> of each pulse carries the message. To make it, switch the signal on and off. To recover it, hold the pulses and smooth them with an LPF.</p><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;Make: LPF → switch. Recover: hold → LPF → equalizer.</p><p class="pg">📘 New book (B3): PDF p. 7–8</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <h4>Generation</h4>
 <figure data-bd="m@0,0>m(t); l@1,0=LPF//(band-limit fm); s@2.2,0=Sampling switch//(transistor / S-H); o@3.4,0>PAM s(t); p@2.2,1=Pulse generator//fs ≥ 2fm; m-l; l-s; s-o; p|s" data-cap="Fig. 10 PAM generator (B2 Fig. 1.14a)"></figure>
 <p>The message is band-limited by an LPF. A pulse train at $f_s\ge 2f_m$ drives the sampling switch, a transistor or FET gate. When the gate pulse is high, the switch conducts and passes $m(t)$, or holds it on a capacitor for flat-top PAM. The output is a pulse train whose <b>amplitudes</b> follow the message: $s(t)=\sum_n [1+k_a m(nT_s)]\,p(t-nT_s)$.</p>
@@ -115,6 +128,8 @@
 <p class="ref">Book: B2 p. 43 (§1.7, Figs. 1.14a–b, 1.15).</p></section>
 
 <section class="q star"><h3><span class="tag star">★ L19-B7</span>Q7. Explain the generation and detection of PWM with suitable block diagrams and waveforms.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;The pulse height stays fixed and the <b>width</b> carries the message: a tall message gives a fat pulse. Compare the message with a ramp, and keep the output high while the message is above the ramp.</p><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;Comparator + sawtooth = PWM. An LPF (average) gets the message back.</p><p class="pg">📘 New book (B3): PDF p. 7</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <p><b>PWM</b> (also called PDM or PLM) keeps the pulse amplitude and position constant. It varies the <b>width</b> of each pulse in proportion to the instantaneous message sample.</p>
 <h4>Generation (comparator method)</h4>
 <figure data-bd="m@0,0>m(t); a@1,0+; c@2.2,0=Comparator; o@3.4,0>PWM; r@1,1=Sawtooth//generator; m-a; a-c; c-o; r|a" data-cap="Fig. 13 PWM generation by comparing m(t) with a sawtooth"></figure>
@@ -127,6 +142,8 @@
 <p class="ref">Book: B2 p. 42 (Fig. 1.13), pp. 345–347 (Appendix II, Expt. No. 3: 555 PWM circuit and waveforms).</p></section>
 
 <section class="q star"><h3><span class="tag star">★ L19-B8</span>Q8. Explain the generation and detection of PPM with suitable block diagrams and waveforms.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;Every pulse looks the same and only its <b>position</b> moves. Make PWM first, then fire one short pulse at the end of each PWM pulse.</p><figure data-easy="ppmsteps" data-cap="From PWM to PPM in three lines"></figure><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;PWM → differentiate → keep the falling-edge spikes → monostable → PPM.</p><p class="pg">📘 New book (B3): PDF p. 7</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <p><b>PPM</b> keeps the pulse amplitude and width constant. The <b>position</b>, or time of occurrence, of each pulse shifts from its nominal slot in proportion to the message sample.</p>
 <h4>Generation (from PWM)</h4>
 <figure data-bd="m@0,0>m(t); p@1.1,0=PWM//generator; d@2.2,0=Differentiator; c@3.3,0=Clipper//(keep −ve spikes); s@4.4,0=Monostable//(fixed width); o@5.4,0>PPM; m-p; p-d; d-c; c-s; s-o" data-cap="Fig. 16 PPM generator"></figure>
@@ -138,6 +155,8 @@
 <p class="ref">Book: B2 p. 42 (Fig. 1.13), pp. 345–347 (Expt. No. 3: PPM circuit on p. 346, waveforms on p. 347).</p></section>
 
 <section class="q star"><h3><span class="tag star">★ L19-B9</span>Q9. Compare PAM, PWM and PPM with respect to the varying pulse parameter, noise immunity, bandwidth and circuit complexity.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;Ask what the message changes: the height (PAM), the width (PWM) or the place (PPM). Noise mostly spoils <b>height</b>, so PAM suffers most and PPM least.</p><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;Noise immunity: PAM &lt; PWM &lt; PPM. Circuit difficulty runs in the same order.</p><p class="pg">📘 New book (B3): PDF p. 7</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <figure data-pm="msg,pam,pwm,ppm" data-cap="Fig. 19 The same message in PAM, PWM and PPM (B2 Fig. 1.13)"></figure>
 <table><tr><th>Parameter</th><th>PAM</th><th>PWM (PDM)</th><th>PPM</th></tr>
 <tr><td>Parameter varied</td><td>Amplitude</td><td>Width (duration)</td><td>Position (time)</td></tr>
@@ -152,6 +171,8 @@
 <p class="ref">Book: B2 p. 44 (Table 1.2) and p. 42 (Fig. 1.13).</p></section>
 
 <section class="q"><h3><span class="tag">only A15</span>Q10. Demonstrate the generation of a PPM signal from a PWM signal with the help of a suitable block diagram and waveforms.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;The end of each PWM pulse already knows the message value. Mark that end with a spike, and use the spike to fire a fixed pulse.</p><figure data-easy="ppmsteps" data-cap="PWM to PPM: copy this figure in the exam"></figure><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;Falling edge of PWM = start of PPM.</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <figure data-bd="m@0,0>m(t); a@1.1,0=555 #1//monostable (PWM); b@2.4,0=Differentiator//+ clipper; c@3.7,0=555 #2//monostable; o@4.8,0>PPM; k@1.1,1=Clock//(trigger pin 2); m-a:pin 5; a-b:PWM; b-c:−ve spikes; c-o; k|a" data-cap="Fig. 20 PWM-to-PPM converter (B2 Expt. No. 3 procedure)"></figure>
 <ol class="steps">
 <li><b>PWM stage.</b> A clock triggers the first 555 monostable at pin 2, and $m(t)$ is applied at pin 5. The output width at pin 3 is $\propto m(nT_s)$.</li>
@@ -166,6 +187,8 @@
 <h2 id="u2">Unit II: PCM, quantization and line coding</h2>
 
 <section class="q star"><h3><span class="tag star">★ L19-B11</span>Q1. Draw and explain the block diagrams of a PCM transmitter and receiver. Describe sampling, quantization, encoding and decoding.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;PCM turns a wave into 0s and 1s in three steps: <b>sample</b> (take dots), <b>quantize</b> (round each dot to the nearest level), <b>encode</b> (write the level number in binary).</p><figure data-easy="pcmcode" data-cap="PCM with 3 bits: round each sample, then send its binary number"></figure><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;S – Q – E: Sample, Quantize, Encode. The receiver does the reverse: regenerate, decode, LPF.</p><p class="pg">📘 New book (B3): PDF p. 8, 16–19</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <figure data-bd="m@0,0>m(t); l@1,0=LPF//(anti-alias); s@2,0=Sampler//(S/H); q@3,0=Quantizer//L levels; e@4,0=Encoder//n bits; o@5,0>PCM out; k@2,1=Timing//fs ≥ 2fm; m-l; l-s; s-q; q-e; e-o; k|s" data-cap="Fig. 22 PCM transmitter (B2 Fig. 1.16)"></figure>
 <figure data-bd="i@0,0>channel; r@1,0=Regenerative//repeater; r2@2,0=Regenerator//(Rx); d@3,0=Decoder; h@4,0=Reconstruction//LPF; o@5,0>m(t); i-r; r-r2; r2-d; d-h; h-o" data-cap="Fig. 23 Transmission path and PCM receiver"></figure>
 <ol class="steps">
@@ -179,6 +202,8 @@
 <p class="ref">Book: B2 p. 44 (Fig. 1.16) and pp. 45–50 (§1.8.1–1.8.5).</p></section>
 
 <section class="q star"><h3><span class="tag star">★ L19-B12</span>Q2. Derive the expression for quantization-noise power and signal-to-quantization-noise ratio for a uniform quantizer.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;Rounding makes a small error, at most half a step. Every error between −Δ/2 and +Δ/2 is equally likely, and averaging its square gives Δ²/12.</p><figure data-easy="unipdf" data-cap="The error pdf: a simple rectangle"></figure><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;Noise $=\Delta^2/12$. Each extra bit gives <b>+6 dB</b>.</p><p class="pg">📘 New book (B3): PDF p. 20–24</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <figure data-plot="quant" data-cap="Fig. 24 Uniform (mid-rise) quantizer characteristic with step Δ"></figure>
 <h4>Step 1: Step size</h4>
 <p>The input lies in $-x_{max}\le x\le x_{max}$ and is divided into $L$ equal intervals. With $n$ bits, $L=2^n$ (B2 Eq. 1.22):</p>
@@ -200,6 +225,8 @@
 <p class="ref">Book: B2 pp. 51–53 (§1.9, Eqs. 1.20–1.30).</p></section>
 
 <section class="q star"><h3><span class="tag star">★ L19-B13</span>Q3. A PCM system uses 8-bit encoding and samples a signal of bandwidth 4 kHz. Calculate the number of quantization levels, minimum sampling rate and bit rate.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;Three one-line sums. Levels $=2^n$. Sampling rate = 2 × bandwidth. Bit rate = bits × sampling rate.</p><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;$2^8=256$, $2\times4=8$ kHz, $8\times8=64$ kbps.</p><p class="pg">📘 New book (B3): PDF p. 17</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <p><b>Given:</b> $n=8$ and $f_m=4$ kHz.</p>
 <table><tr><th>Quantity</th><th>Formula</th><th>Result</th></tr>
 <tr><td>Quantization levels</td><td>$L=2^n=2^8$</td><td><b>256 levels</b></td></tr>
@@ -211,6 +238,8 @@
 <p class="ref">Book: B2 p. 45 (L = 2ⁿ), p. 31 (Nyquist rate) and p. 61 (§1.12, Eqs. 1.38–1.40, Example 1.23).</p></section>
 
 <section class="q"><h3><span class="tag">only A15</span>Q4. A TV signal with a bandwidth of 4.2 MHz is transmitted using a binary PCM system with 2048 quantization levels. Determine (i) the code length, (ii) the transmission bandwidth, (iii) the final bit rate and (iv) the output SQNR.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;Work backwards: 2048 levels means $2^{11}$, so 11 bits. After that it is the same three sums.</p><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;$v=\log_2 q$, $r=vf_s$, $B_T\ge vW$.</p><p class="pg">📘 New book (B3): PDF p. 17, 24</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <p><b>Given:</b> $f_m=4.2$ MHz and $L=2048$. This is solved by the same method as B2 Example 1.25.</p>
 <p><b>(i) Code length.</b> $L=2^n\Rightarrow 2^n=2048=2^{11}\Rightarrow \boxed{n=11\text{ bits}}$.</p>
 <p><b>(ii) Transmission bandwidth.</b> $B_T\ge \tfrac12 nf_s=nf_m=11\times4.2\text{ MHz}=\boxed{46.2\text{ MHz}}$ (B2 Eq. 1.40).</p>
@@ -220,6 +249,8 @@
 <p class="ref">Book: B2 p. 61 (Example 1.25, same steps with 5 MHz and 512 levels) and p. 62 (Example 1.26).</p></section>
 
 <section class="q"><h3><span class="tag">only A15</span>Q5. A PCM system uses a uniform quantizer followed by a v-bit encoder. Show that the rms signal-to-quantization-noise ratio is approximately (1.8 + 6v) dB.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;Start from SNR = signal power ÷ noise power, put in Δ²/12, then take 10 log. For a sine wave the constant comes to 1.8.</p><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;Full-scale sine: <b>1.8 + 6v</b> dB. The new book also derives 4.8 + 6v, but that is the upper limit for normalized power P ≤ 1, so don't mix the two.</p><p class="pg">📘 New book (B3): PDF p. 23–24</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <p>Let the quantizer have $L=2^v$ levels over $\pm x_{max}$ for a full-load sinusoidal input $x(t)=A\cos\omega t$ with $x_{max}=A$.</p>
 <ol class="steps">
 <li>Step size: $\Delta=\dfrac{2A}{L}=\dfrac{2A}{2^v}$.</li>
@@ -232,6 +263,8 @@
 <p class="ref">Book: B2 pp. 51–53 (§1.9, Eqs. 1.25–1.30).</p></section>
 
 <section class="q star"><h3><span class="tag star">★ L19-B16</span>Q6. Explain the working of delta modulation. Derive the condition for avoiding slope-overload distortion and discuss granular noise.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;DM sends just one answer per sample: “go up” (1) or “go down” (0). The receiver climbs the same staircase. If the hill is too steep the stairs lag behind (slope overload). If the ground is flat the stairs wobble (granular noise).</p><figure data-easy="dmbits" data-cap="Delta modulation is a staircase"></figure><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;No overload if $\Delta f_s\ge2\pi f_mA_m$. Step too small → overload. Step too big → granular.</p><p class="pg">📘 New book (B3): PDF p. 33–37, 39</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <p>Delta modulation (DM) is 1-bit DPCM. The signal is heavily over-sampled ($f_s\gg2f_m$). Each bit says only whether the signal is <b>above or below</b> the staircase approximation, which then moves up or down by one fixed step $\Delta$.</p>
 <figure data-bd="m@0,0>m(nTs); a@1,0+; q@2.2,0=1-bit quantizer//(comparator); o@3.4,0>b(n) = ±Δ; g@2.2,1=Accumulator//(delay + adder); m-a; a-q:e(n); q-o; q|g; g<a:m̂(n−1)" data-cap="Fig. 25 DM transmitter (B2 §2.2)"></figure>
 <figure data-bd="i@0,0>b(n); g@1.1,0=Accumulator; l@2.2,0=LPF; o@3.2,0>m(t); i-g; g-l:staircase; l-o" data-cap="Fig. 26 DM receiver"></figure>
@@ -249,6 +282,8 @@
 <p class="ref">Book: B2 pp. 84–89 (§2.2, Figs. 2.6–2.8) and p. 91 (slope condition).</p></section>
 
 <section class="q star"><h3><span class="tag star">★ L19-B17</span>Q7. Explain adaptive delta modulation and show how the step size is varied for rapidly changing and slowly changing signals.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;Use big steps on a steep hill and small steps on flat ground. Repeated equal bits mean the signal is running away, so enlarge the step. Alternating bits mean it is flat, so shrink the step.</p><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;Same bits → bigger step. Alternating bits → smaller step.</p><p class="pg">📘 New book (B3): PDF p. 37–39</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <p>Adaptive DM (ADM) changes the step size $\Delta(n)$ according to the recent bit pattern. It uses a large step when the signal changes fast, to avoid slope overload, and a small step when it is slow, to reduce granular noise.</p>
 <figure data-bd="m@0,0>m(t); a@1,0+; q@2.2,0=1-bit//quantizer; o@3.6,0>b(n); s@3.6,1=Step-size//logic; x@2.2,1x; g@1,1=Accumulator; m-a; a-q; q-o; o|s; s_x:Δ(n); q|x; x_g; g|a" data-cap="Fig. 28 ADM transmitter: step-size logic scales the quantizer output (B2 Fig. 2.11)"></figure>
 <p><b>Step-size rule</b> (Jayant / Song type). Compare the present bit with the previous one:</p>
@@ -261,6 +296,8 @@
 <p class="ref">Book: B2 p. 93 (§2.3, Figs. 2.11–2.12).</p></section>
 
 <section class="q star"><h3><span class="tag star">★ L19-B18</span>Q8. Classify line-coding techniques and draw waveforms for the bit sequence 10110110 using unipolar NRZ, polar NRZ and polar RZ.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;A line code is how 1s and 0s are drawn as voltage. <b>Unipolar:</b> + or 0. <b>Polar:</b> + or −. <b>NRZ</b> holds the level for the whole bit, and <b>RZ</b> returns to zero at mid-bit.</p><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;Unipolar = +/0, Polar = +/−, RZ = half a bit only.</p><p class="pg">📘 New book (B3): PDF p. 30–31</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <p><b>Classification.</b></p>
 <ul><li><b>Unipolar:</b> uses 0 and +A. Comes as NRZ (full-width) or RZ (half-width).</li>
 <li><b>Polar:</b> uses +A and −A. Comes as NRZ or RZ, and Manchester is also a polar code.</li>
@@ -274,6 +311,8 @@
 <p class="ref">Book: B2 pp. 58–59 (§1.11, polar RZ in §1.11.2, Fig. 1.34).</p></section>
 
 <section class="q star"><h3><span class="tag star">★ L19-B19</span>Q9. Draw and explain Manchester, differential Manchester and AMI encoding for the bit sequence 10110010. State one advantage of each.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;<b>Manchester</b> always jumps in the middle of a bit, which gives the receiver a clock. <b>AMI</b> makes the 1s alternate + and −, so the average is zero. <b>Differential</b> codes use change or no change instead of the direction.</p><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;Manchester = built-in clock. AMI = no DC and error spotting. Differential = survives swapped wires. The new book draws Manchester 1 as high→low, so state your convention.</p><p class="pg">📘 New book (B3): PDF p. 31</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <figure data-code="manch,dmanch,ami" data-bits="10110010" data-cap="Fig. 31 Data 10110010 in Manchester, differential Manchester and AMI"></figure>
 <ul><li><b>Manchester (split-phase).</b> 1 = +A for the first half and −A for the second half (high to low). 0 = −A then +A (low to high). There is always a transition at mid-bit. <i>Advantage:</i> it is self-clocking with no DC component.</li>
 <li><b>Differential Manchester.</b> There is always a transition at mid-bit, used for the clock. The data is carried by the <b>start</b> of the bit: 0 = a transition at the start, and 1 = no transition at the start. The figure assumes the first half-bit is high. <i>Advantage:</i> only transitions matter, so it is immune to polarity reversal of the wires.</li>
@@ -282,6 +321,8 @@
 <p class="ref">Book: B2 pp. 58–60 (bipolar NRZ §1.11.3, Manchester Figs. 1.32–1.33, differential encoding Example 1.22 on p. 60).</p></section>
 
 <section class="q"><h3><span class="tag">only A15</span><span class="tag">related L19-B16</span>Q10. Derive the expression for the signal-to-quantization-noise ratio of delta modulation.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;Find the biggest sine DM can follow (signal power), find the error power, and divide. The error lies between ±Δ, so its power is Δ²/3, and the LPF keeps only the fraction $W/f_s$.</p><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;$\dfrac SN=\dfrac{3f_s^3}{8\pi^2f_m^2W}$. Double the sampling rate → +9 dB.</p><p class="pg">📘 New book (B3): PDF p. 40–42</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <h4>Step 1: Error statistics</h4>
 <p>Without slope overload, the DM error $q_e=m-\hat m$ lies in $(-\Delta,\Delta)$. It is assumed uniform: $f_Q(q_e)=\dfrac{1}{2\Delta}$ for $|q_e|\le\Delta$. The mean is $\int q_e f_Q\,dq_e=0$ (B2 Eq. 2.10).</p>
 <h4>Step 2: Noise power</h4>
@@ -301,6 +342,8 @@
 <h2 id="u3">Unit III: Band-pass digital modulation</h2>
 
 <section class="q star"><h3><span class="tag star">★ L19-B21</span>Q1. Draw and explain the transmitter and coherent receiver of a BASK system. Sketch the transmitted waveform for a suitable binary sequence.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;A lamp switch: send the carrier for 1 and nothing for 0. To detect it, multiply by the same carrier, add up over one bit, and check whether the total is big.</p><figure data-easy="modtree" data-cap="Change the amplitude, frequency or phase of the carrier. Change amplitude and phase together and you get QAM."></figure><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;ASK = carrier ON/OFF. Tx: multiply. Rx: multiply → integrate → compare.</p><p class="pg">📘 New book (B3): PDF p. 43–46</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <p>In BASK, also called on-off keying (OOK, or BOOK in B2), the carrier amplitude is switched by the data:</p>
 \[s(t)=\begin{cases}\sqrt{\dfrac{2E_b}{T_b}}\cos2\pi f_ct, & \text{bit }1\\[4pt] 0, & \text{bit }0\end{cases}\qquad 0\le t\le T_b .\]
 <figure data-bd="b@0,0>binary data; e@1.1,0=Unipolar NRZ//encoder; x@2.3,0x; o@3.4,0>BASK s(t); c@2.3,1=Carrier oscillator//√(2/Tb) cos 2πfct; b-e; e-x:b(t); x-o; c|x" data-cap="Fig. 32 BASK transmitter (product modulator)"></figure>
@@ -310,6 +353,8 @@
 <p class="ref">Book: B2 pp. 160–165 (§4.2, generation §4.2.1 on p. 161, receiver §4.2.2 on p. 164).</p></section>
 
 <section class="q star"><h3><span class="tag star">★ L19-B22</span>Q2. Explain BPSK modulation and coherent detection with transmitter and receiver block diagrams. Draw its signal waveform for a given binary sequence.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;Send the carrier normally for 1 and upside down for 0. The receiver multiplies by the same carrier: a positive result means 1, a negative result means 0.</p><figure data-easy="bpskph" data-cap="BPSK uses two opposite arrows, the farthest apart possible"></figure><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;1 → 0°, 0 → 180°. $\sin^2=\tfrac12-\tfrac12\cos2\omega_ct$, and the LPF removes the second part.</p><p class="pg">📘 New book (B3): PDF p. 52–59</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <p>In BPSK, the carrier phase is 0 for bit 1 and π for bit 0:</p>
 \[s_1(t)=\sqrt{\tfrac{2E_b}{T_b}}\cos2\pi f_ct,\qquad s_2(t)=\sqrt{\tfrac{2E_b}{T_b}}\cos(2\pi f_ct+\pi)=-\sqrt{\tfrac{2E_b}{T_b}}\cos2\pi f_ct .\]
 <p>It has one basis function, $\phi_1(t)=\sqrt{2/T_b}\cos2\pi f_ct$, so $s_{1,2}=\pm\sqrt{E_b}\,\phi_1(t)$. The two signals are <b>antipodal</b>.</p>
@@ -320,6 +365,8 @@
 <p class="ref">Book: B2 pp. 167–173 (§4.3, modulator p. 168, detection §4.3.2 on p. 171).</p></section>
 
 <section class="q star"><h3><span class="tag star">★ L19-B23</span>Q3. Design a coherent BFSK transmitter and receiver. Explain how binary 0 and binary 1 are represented by different carrier frequencies.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;Two whistles: a high note for 1 and a low note for 0. The receiver listens for both and picks the louder one.</p><figure data-easy="fskspec" data-cap="BFSK in the frequency domain: mark and space on either side of the carrier"></figure><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;FSK = two frequencies. Receiver = two correlators, pick the bigger. $B=2(\Delta f+f_b)$.</p><p class="pg">📘 New book (B3): PDF p. 46–51, 67–68</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 \[s_i(t)=\begin{cases}\sqrt{\dfrac{2E_b}{T_b}}\cos2\pi f_1t, & \text{bit }1\\[4pt]\sqrt{\dfrac{2E_b}{T_b}}\cos2\pi f_2t, & \text{bit }0\end{cases}\qquad f_i=\frac{n_c+i}{T_b}.\]
 <p>The two tones are <b>orthogonal</b> over $T_b$ when $f_1-f_2$ is a multiple of $1/(2T_b)$ for coherent detection, or $1/T_b$ in B2's choice. The basis functions are $\phi_i(t)=\sqrt{2/T_b}\cos2\pi f_it$, and the signal points are $(\sqrt{E_b},0)$ and $(0,\sqrt{E_b})$, separated by $d=\sqrt{2E_b}$.</p>
 <figure data-bd="b@0,0>data; e@1.1,0=On-off//encoder; x1@2.3,0x; s@3.4,0.5+; o@4.4,0.5>BFSK; n@1.1,1=Inverter; x2@2.3,1x; c1@2.3,-0.8>√(2/Tb)cos2πf₁t; c2@2.3,1.8>√(2/Tb)cos2πf₂t; b-e; e-x1:b(t); b|n; n-x2:b̄(t); x1-s; x2-s; s-o; c1|x1; c2|x2" data-rh="80" data-cap="Fig. 38 BFSK transmitter: bit 1 gates f₁, bit 0 (inverted) gates f₂"></figure>
@@ -330,6 +377,8 @@
 <p class="ref">Book: B2 pp. 177–180 (§4.4) and B1 p. 222 (§4.4–1, orthogonal signalling with M = 2).</p></section>
 
 <section class="q star"><h3><span class="tag star">★ L19-B24</span>Q4. Compare coherent and non-coherent BFSK detection with respect to receiver structure and performance.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;<b>Coherent:</b> the receiver owns an exactly matching carrier, like a trained musician. It is accurate but costly. <b>Non-coherent:</b> it just measures loudness with a filter and an envelope detector. That is simple but a little worse.</p><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;Non-coherent = BPF + envelope detector, no carrier recovery, slightly more errors.</p><p class="pg">📘 New book (B3): PDF p. 51, 67–70</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <div class="grid2"><figure data-bd="r@0,0.5>x(t); x1@1,0x; x2@1,1x; i1@2,0=∫ dt; i2@2,1=∫ dt; c@3.1,0.5=Compare//x₁ − x₂; r-x1; r-x2; x1-i1; x2-i2; i1-c; i2-c" data-cw="110" data-cap="Coherent: correlators with phase-locked f₁ and f₂"></figure>
 <figure data-bd="r@0,0.5>x(t); b1@1,0=BPF f₁; b2@1,1=BPF f₂; e1@2.1,0=Envelope//detector; e2@2.1,1=Envelope//detector; c@3.2,0.5=Compare//l₁ vs l₂; r-b1; r-b2; b1-e1; b2-e2; e1-c; e2-c" data-cw="110" data-cap="Non-coherent: band-pass filters (or matched filters) and envelope detectors"></figure></div>
 <table><tr><th>Aspect</th><th>Coherent BFSK</th><th>Non-coherent BFSK</th></tr>
@@ -343,6 +392,8 @@
 <p class="ref">Book: B1 p. 222 (§4.4–1), p. 234 (§4.5–2, non-coherent FSK) and p. 235 (§4.5–3, its error probability).</p></section>
 
 <section class="q star"><h3><span class="tag star">★ L19-B25</span>Q5. Explain DPSK generation and detection with block diagrams. Illustrate differential encoding for the bit sequence 101101.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;Don't say what the phase is, say whether it <b>changed</b>. The receiver compares each bit with the one before it, so it needs no carrier of its own.</p><figure data-easy="dpskstep" data-cap="DPSK for 101101: just flip or keep"></figure><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;1 = flip, 0 = keep. The new book's circuit uses <b>XNOR</b>, which is the opposite rule (1 = keep). Write your rule first and either one is accepted.</p><p class="pg">📘 New book (B3): PDF p. 64–67</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <p>DPSK avoids carrier recovery. Data is carried by the <b>change</b> in phase between successive bits, and the previous bit's waveform serves as the phase reference.</p>
 <figure data-bd="b@0,0>b(k); x@1.1,0=XOR//(B2 convention); l@2.3,0=Level shifter//(polar); m@3.4,0x; o@4.4,0>DPSK; dl@1.1,1=Delay Tb; c@3.4,1=Carrier//√(2/Tb)cos2πfct; b-x; x-l:d(k); l-m; m-o; x|dl; dl_x:d(k−1); c|m" data-cap="Fig. 42 DPSK modulator: differential encoder and BPSK modulator (B2 Fig. 4.34)"></figure>
 <figure data-bd="r@0,0>x(t); m@1.1,0x; i@2.2,0=∫ dt (0 to Tb); d@3.3,0=Decision//(sign); o@4.3,0>b̂(k); dl@1.1,1=Delay Tb; r-m; m-i; i-d; d-o; r^dl; dl|m" data-cap="Fig. 43 DPSK detector: the received signal is multiplied by itself delayed by Tb (B2 Fig. 4.35)"></figure>
@@ -361,6 +412,8 @@
 <p class="ref">Book: B2 pp. 187–188 (§4.6, Figs. 4.34–4.36, Example 4.2).</p></section>
 
 <section class="q star"><h3><span class="tag star">★ L19-B26</span>Q6. Draw the QPSK transmitter and receiver. Explain serial-to-parallel conversion, carrier modulation and coherent detection.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;Two BPSKs run together, one on sine and one on cosine. They don't disturb each other, so two bits travel in the time of one symbol.</p><figure data-easy="qpskph" data-cap="QPSK truth table and its four arrows (new book convention)"></figure><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;Split → multiply by sin and cos → add. Same errors as BPSK with <b>half the bandwidth</b>.</p><p class="pg">📘 New book (B3): PDF p. 59–64</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <figure data-bd="b@0,0.5>data; e@1,0.5=NRZ level//encoder; s@2.1,0.5=Demux//(S/P); x1@3.2,0x; x2@3.2,1x; a@4.3,0.5+; o@5.2,0.5>QPSK; c1@3.2,-0.8>φ₁ = √(2/T)cos2πfct; c2@3.2,1.8>φ₂ = √(2/T)sin2πfct; b-e; e-s; s-x1:a₁(t) odd; s-x2:a₂(t) even; x1-a; x2-a; a-o; c1|x1; c2|x2" data-rh="80" data-cap="Fig. 45 QPSK transmitter (B2 Fig. 4.31)"></figure>
 <p><b>1. NRZ level encoding.</b> Bits become polar levels $\pm\sqrt{E/2}$.</p>
 <p><b>2. Serial-to-parallel conversion.</b> The demultiplexer sends odd bits to the in-phase (I) arm and even bits to the quadrature (Q) arm. Each arm runs at half the rate, with symbol duration $T=2T_b$.</p>
@@ -371,6 +424,8 @@
 <p class="ref">Book: B2 pp. 181–185 (§4.5, generation §4.5.1, detection §4.5.2).</p></section>
 
 <section class="q star"><h3><span class="tag star">★ L19-B27</span>Q7. Explain the signal-space representation of QPSK and show how two bits are represented by each transmitted symbol.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;Four points on a circle, 90° apart, and each point stands for 2 bits. The receiver simply asks which quarter the point landed in.</p><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;4 points = 2 bits. Distance from the centre = √E. Gray code: neighbours differ by 1 bit.</p><p class="pg">📘 New book (B3): PDF p. 60–62</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 \[s_i(t)=\sqrt{\tfrac{2E}{T}}\cos\!\left[2\pi f_ct-(2i-1)\tfrac{\pi}{4}\right]=\underbrace{\sqrt E\cos\!\big[(2i-1)\tfrac\pi4\big]}_{s_{i1}}\phi_1(t)+\underbrace{\sqrt E\sin\!\big[(2i-1)\tfrac\pi4\big]}_{s_{i2}}\phi_2(t)\]
 <p>with $\phi_1=\sqrt{2/T}\cos2\pi f_ct$ and $\phi_2=\sqrt{2/T}\sin2\pi f_ct$. The space is <b>two-dimensional</b> and has four points at $(\pm\sqrt{E/2},\pm\sqrt{E/2})$.</p>
 <div class="grid2"><figure data-con="qpsk" data-cap="Fig. 47 QPSK constellation (Gray coded) with decision boundaries on the axes (B2 Fig. 4.32)"></figure>
@@ -383,6 +438,8 @@
 <p class="ref">Book: B2 pp. 181–185 (§4.5, Fig. 4.32).</p></section>
 
 <section class="q star"><h3><span class="tag star">★ L19-B28</span>Q8. Explain M-ary PSK and M-ary FSK. Compare their bandwidth efficiency and receiver complexity.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;<b>M-PSK</b> puts M points on one circle: more points means more bits but tighter crowding. <b>M-FSK</b> gives each symbol its own frequency: no crowding, but it uses a lot of bandwidth.</p><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;M-PSK saves <b>bandwidth</b>. M-FSK saves <b>power</b>. Bits = $\log_2M$.</p><p class="pg">📘 New book (B3): PDF p. 65</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <p><b>M-ary PSK.</b> Each symbol carries $k=\log_2M$ bits and uses one of $M$ equally spaced phases:</p>
 \[s_i(t)=\sqrt{\tfrac{2E}{T}}\cos\!\left(2\pi f_ct+\tfrac{2\pi(i-1)}{M}\right),\ i=1..M .\]
 <p>It is 2-D, with points on a circle of radius $\sqrt E$. The minimum distance is $d=2\sqrt E\sin(\pi/M)$, which shrinks as $M$ grows.</p>
@@ -398,6 +455,8 @@
 <p class="ref">Book: B2 pp. 191–193 (§4.8, M-PSK), B1 p. 222 (§4.4–1) and B1 pp. 245–248 (§4.6, §4.6–1, bandwidth and dimensionality).</p></section>
 
 <section class="q star"><h3><span class="tag star">★ L19-B29</span>Q9. Explain the principle of QAM with a constellation diagram. Discuss how amplitude and phase jointly represent information.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;Change the size and the angle of the carrier together. Points then fill a whole grid and not just a circle, so they can stay farther apart.</p><figure data-easy="modtree" data-cap="Change the amplitude, frequency or phase of the carrier. Change amplitude and phase together and you get QAM."></figure><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;QAM = ASK + PSK. 16-QAM = 4 bits per symbol.</p><p class="pg">📘 New book (B3): PDF p. 43</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <p>QAM varies <b>both amplitude and phase</b>. Two independent amplitude-modulated carriers in quadrature are added together:</p>
 \[s_i(t)=a_i\sqrt{\tfrac{2}{T}}\cos2\pi f_ct+b_i\sqrt{\tfrac{2}{T}}\sin2\pi f_ct=A_i\sqrt{\tfrac2T}\cos(2\pi f_ct-\theta_i),\]
 \[A_i=\sqrt{a_i^2+b_i^2},\qquad\theta_i=\tan^{-1}(b_i/a_i).\]
@@ -407,6 +466,8 @@
 <p class="ref">Book: B2 p. 194 (§4.9, Figs. 4.43–4.44) and B1 p. 122 (§3.2–3).</p></section>
 
 <section class="q"><h3><span class="tag">only A15</span><span class="tag">related L19-B29</span>Q10. A system uses 16-QASK. Draw the transmitter and receiver block diagrams, and construct the 16-QASK signal-space diagram by determining the constellation points.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;Take 4 bits. Two bits choose the left-right position (4 levels) and two bits choose the up-down position (4 levels), giving a 4 × 4 grid.</p><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;Levels −3, −1, +1, +3 on both axes → 16 points.</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <figure data-bd="b@0,0.5>data; s@1,0.5=S/P//4 bits; l1@2.1,0=2-to-4 level//converter; l2@2.1,1=2-to-4 level//converter; x1@3.2,0x; x2@3.2,1x; a@4.2,0.5+; o@5,0.5>16-QASK; c1@3.2,-0.8>√(2/T)cos2πfct; c2@3.2,1.8>√(2/T)sin2πfct; b-s; s-l1:bits 1,2; s-l2:bits 3,4; l1-x1:a(i); l2-x2:b(i); x1-a; x2-a; a-o; c1|x1; c2|x2" data-rh="80" data-cap="Fig. 50 16-QASK transmitter"></figure>
 <p><b>Transmitter.</b> The serial-to-parallel converter takes 4 bits per symbol, with $T=4T_b$. Two bits go to each arm, where a 2-to-4 level converter outputs one of $\{-3,-1,+1,+3\}\sqrt{E_0}$ with Gray mapping 00→−3, 01→−1, 11→+1, 10→+3. The I level modulates $\cos$ and the Q level modulates $\sin$, and the two are added.</p>
 <figure data-bd="r@0,0.5>x(t); x1@1,0x; x2@1,1x; i1@2,0=∫ dt (0 to T); i2@2,1=∫ dt (0 to T); d1@3.1,0=4-level decision//(0, ±2√E₀); d2@3.1,1=4-level decision//(0, ±2√E₀); p@4.3,0.5=4-to-2 level//+ P/S; o@5.2,0.5>bits; r-x1; r-x2; x1-i1; x2-i2; i1-d1; i2-d2; d1-p; d2-p; p-o" data-rh="80" data-cap="Fig. 51 16-QASK coherent receiver"></figure>
@@ -425,6 +486,8 @@
 <h2 id="u4">Unit IV: Detection and error performance</h2>
 
 <section class="q star"><h3><span class="tag star">★ L19-B31</span>Q1. Derive the impulse response of a matched filter for a known signal and explain why it maximizes output SNR at the sampling instant.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;Noise is random but the signal's shape is known, so build a filter that has the <b>same shape, flipped in time</b>. At t = T everything lines up and the output peaks.</p><figure data-easy="mfflip" data-cap="How to draw a matched filter: flip it, then slide it by T"></figure><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;$h(t)=kg(T-t)$ and $SNR_{max}=2E/N_0$. Only the <b>energy</b> matters, not the shape.</p><p class="pg">📘 New book (B3): PDF p. 75–81</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <figure data-bd="x@0,0>x(t) = g(t) + w(t); h@1.4,0=Filter h(t)//H(f); s@2.6,0=Sample at//t = T; o@3.7,0>y(T) = g₀(T) + n(T); x-h; h-s:y(t); s-o" data-cw="140" data-cap="Fig. 53 Matched-filter receiver (B2 Fig. 2.16)"></figure>
 <p><b>Problem.</b> The input is a known pulse $g(t)$, $0\le t\le T$, plus white noise $w(t)$ of PSD $N_0/2$. Find the $h(t)$ that maximises the peak-pulse SNR at $t=T$:</p>
 \[\eta=\frac{|g_0(T)|^2}{E[n^2(t)]}.\]
@@ -450,6 +513,8 @@
 <p class="ref">Book: B2 pp. 98–103 (§2.7–2.7.1, Fig. 2.16 on p. 99).</p></section>
 
 <section class="q star"><h3><span class="tag star">★ L19-B32</span>Q2. Explain the correlator receiver with a block diagram. Show its equivalence to a matched-filter receiver for an appropriate signal.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;Multiply what you received by what you expected, then add it all up. If they match, the total is large. At t = T this gives exactly the matched-filter answer.</p><figure data-easy="iad" data-cap="Why integrating works: the signal builds up and the noise cancels"></figure><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;Correlator = multiply + integrate + sample at T = matched filter.</p><p class="pg">📘 New book (B3): PDF p. 71–74, 81–83</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <figure data-bd="x@0,0>x(t); m1@1,0x; i1@2.1,0=∫ dt (0 to T); o1@3.1,0>x₁; m2@1,1x; i2@2.1,1=∫ dt (0 to T); o2@3.1,1>x₂; d@4.2,0.5=Decision//(ML / min distance); x-m1; x-m2; m1-i1; m2-i2; i1-o1; i2-o2; o1-d; o2-d; f1@1,-0.75>φ₁(t); f2@1,1.75>φ₂(t); f1|m1; f2|m2" data-rh="80" data-cap="Fig. 54 Correlation receiver (bank of N correlators)"></figure>
 <p><b>Correlator.</b> The received $x(t)=s_i(t)+w(t)$ is multiplied by each basis function $\phi_j(t)$ and integrated over the symbol interval:</p>
 \[x_j=\int_0^Tx(t)\,\phi_j(t)\,dt=s_{ij}+w_j,\qquad j=1,\dots,N.\]
@@ -464,6 +529,8 @@
 <p class="ref">Book: B2 pp. 145–149 (§3.4.2 correlator, §3.4.3 matched-filter receiver, §3.5 equivalence).</p></section>
 
 <section class="q star"><h3><span class="tag star">★ L19-B33</span>Q3. Describe the Gram–Schmidt orthogonalization procedure and illustrate how a set of signal waveforms is represented using orthonormal basis functions.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;Like finding north and east for a map. The first signal sets direction φ₁. From the second signal, remove the part along φ₁. What is left gives the new direction φ₂.</p><figure data-easy="gs" data-cap="Gram–Schmidt in two pictures"></figure><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;Normalize → subtract the shadow → normalize again.</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <p><b>Aim.</b> Given $M$ finite-energy signals $s_1(t),\dots,s_M(t)$, construct $N\le M$ orthonormal functions $\phi_1(t),\dots,\phi_N(t)$, where $\int\phi_i\phi_j\,dt=\delta_{ij}$, such that every signal is a linear combination of them: $s_i(t)=\sum_j s_{ij}\phi_j(t)$.</p>
 <h4>Procedure</h4>
 <ol class="steps"><li><b>First basis function.</b> $\phi_1(t)=\dfrac{s_1(t)}{\sqrt{E_1}}$, where $E_1=\int s_1^2dt$.</li>
@@ -484,6 +551,8 @@
 <p class="ref">Book: B2 pp. 134–139 (§3.1.4, Examples 3.3–3.4) and B1 pp. 52–53 (§2.2–4, Example 2.2–3).</p></section>
 
 <section class="q star"><h3><span class="tag star">★ L19-B34</span>Q4. Explain signal-space diagrams and decision regions for binary and quadrature modulation schemes.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;Turn each signal into a dot on a map. The receiver picks the <b>nearest dot</b>, so the border is drawn halfway between two dots.</p><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;Nearest dot wins. Farther apart = fewer errors: BPSK $2\sqrt{E_b}$, BFSK $\sqrt{2E_b}$.</p><p class="pg">📘 New book (B3): PDF p. 54–55, 61–62</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <p>A <b>signal-space diagram</b> plots each signal $s_i(t)=\sum_js_{ij}\phi_j(t)$ as a point $\mathbf s_i=(s_{i1},\dots,s_{iN})$. Its distance from the origin is $\sqrt{E_i}$, and the error performance is fixed by the distances between points. For equally likely signals in AWGN, the optimum (ML) receiver picks the <b>nearest point</b> to the received vector $\mathbf x$. A <b>decision region</b> $Z_i$ is the set of all $\mathbf x$ closer to $\mathbf s_i$ than to any other point. Its boundaries are the perpendicular bisectors of the lines joining neighbouring points.</p>
 <div class="grid2"><figure data-con="bpsk" data-cap="BPSK: 1-D antipodal points ±√Eb, d = 2√Eb, boundary at x₁ = 0"></figure>
 <figure data-con="bfsk" data-cap="BFSK: 2-D orthogonal points, d = √(2Eb), boundary is the line x₁ = x₂"></figure>
@@ -498,6 +567,8 @@
 <p class="ref">Book: B2 pp. 128–134 (§3.1), p. 184 (Fig. 4.32) and p. 194 (Fig. 4.44).</p></section>
 
 <section class="q star"><h3><span class="tag star">★ L19-B35</span>Q5. Derive the probability-of-error expression for coherent BPSK transmission over an AWGN channel.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;The two dots are at −√E and +√E, and noise pushes them around like a bell curve. An error happens only when noise pushes a dot across the middle. Pe is the area of that tail.</p><figure data-easy="bpskph" data-cap="Two opposite points, with the border at zero in the middle"></figure><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;$P_e=\tfrac12\,\mathrm{erfc}\sqrt{E_b/N_0}$.</p><p class="pg">📘 New book (B3): PDF p. 92–94</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <h4>Step 1: Decision statistic</h4>
 <p>With $\phi_1=\sqrt{2/T_b}\cos2\pi f_ct$, the correlator output is $x_1=\int_0^{T_b}x(t)\phi_1(t)dt=s_{i1}+w_1$, where $s_{11}=+\sqrt{E_b}$ for bit 1 and $s_{21}=-\sqrt{E_b}$ for bit 0. The noise $w_1$ is Gaussian with zero mean and variance $\sigma^2=N_0/2$. The threshold is 0.</p>
 <figure data-plot="gauss" data-cap="Fig. 56 Conditional pdfs of x₁. The shaded tail is the probability of error."></figure>
@@ -515,6 +586,8 @@
 <p class="ref">Book: B2 p. 171 (§4.3.2, detector) and pp. 175–176 (§4.3.4, probability of error).</p></section>
 
 <section class="q star"><h3><span class="tag star">★ L19-B36</span>Q6. Explain the probability of error for QPSK and compare it with BPSK for the same bit energy.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;QPSK is two separate BPSKs, so each bit has the same error chance as BPSK. It simply carries twice the data in the same bandwidth.</p><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;BER is the same as BPSK. Symbol error ≈ erfc, which is double, because either of 2 bits can fail.</p><p class="pg">📘 New book (B3): PDF p. 89–92</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <p>The QPSK receiver is two independent BPSK detectors in quadrature. Each arm sees $x_j=\pm\sqrt{E/2}+w_j$, where $E=2E_b$ is the symbol energy and $w_j\sim\mathcal N(0,N_0/2)$.</p>
 <p><b>Per-arm (bit) error.</b> Use the BPSK result with energy $E/2$:</p>
 \[P'=\frac12\mathrm{erfc}\!\left(\sqrt{\frac{E}{2N_0}}\right)=\frac12\mathrm{erfc}\!\left(\sqrt{\frac{E_b}{N_0}}\right).\]
@@ -531,6 +604,8 @@
 <p class="ref">Book: B2 pp. 185–186 (§4.5.3, Eq. 4.78), pp. 175–176 and B1 p. 219 (Example 4.3–1).</p></section>
 
 <section class="q star"><h3><span class="tag star">★ L19-B37</span>Q7. Derive or explain the symbol/bit error probability of coherent BFSK and identify the role of orthogonality.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;The two dots sit at 90° to each other, so they are closer than BPSK's opposite dots. Closer dots mean more errors.</p><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;½ erfc √(E<sub>b</sub>/<b>2</b>N₀): the extra <b>2</b> means 3 dB worse than BPSK.</p><p class="pg">📘 New book (B3): PDF p. 67–70, 87–89</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <p>The signals are $s_1=\sqrt{E_b}\phi_1$ and $s_2=\sqrt{E_b}\phi_2$, with $\int\phi_1\phi_2\,dt=0$ (orthogonal). The receiver forms $x_1$ and $x_2$ and decides on $l=x_1-x_2$ with threshold 0.</p>
 <ol class="steps"><li><b>When 1 is sent:</b> $x_1=\sqrt{E_b}+w_1$ and $x_2=w_2$. Because the tones are <b>orthogonal</b>, $s_1$ contributes nothing to $x_2$.</li>
 <li>$l=\sqrt{E_b}+(w_1-w_2)$. The noises $w_1$ and $w_2$ are independent, each with variance $N_0/2$, so $L$ is Gaussian with mean $\sqrt{E_b}$ and variance $N_0/2+N_0/2=N_0$.</li>
@@ -546,6 +621,8 @@ Put $z=\dfrac{\sqrt{E_b}-l}{\sqrt{2N_0}}$. The lower limit becomes $z=\sqrt{E_b/
 <p class="ref">Book: B1 p. 222 (§4.4–1, M = 2) and B2 pp. 177–180.</p></section>
 
 <section class="q"><h3><span class="tag">only A15</span><span class="tag">related L19-B25</span>Q8. How is differential encoding done? Write the advantages and drawbacks of each.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;Send the <b>change</b>, not the value. If the channel flips everything upside down, changes are still changes.</p><figure data-easy="dpskstep" data-cap="Differential encoding step by step"></figure><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;Plus: no carrier recovery. Minus: one wrong bit usually spoils two, and it needs 1–3 dB more power.</p><p class="pg">📘 New book (B3): PDF p. 64–66</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <figure data-bd="b@0,0>b(k); x@1.1,0=XOR; o@2.2,0>d(k); d@1.1,1=Delay Tb; b-x; x-o; o|d; d_x:d(k−1)" data-cap="Fig. 57 Differential encoder: d(k) = b(k) ⊕ d(k−1)"></figure>
 <p><b>Encoding.</b> Start with an arbitrary reference bit $d_0$ (say 1). Each new encoded bit is $d_k=b_k\oplus d_{k-1}$. A data 1 produces a change and a data 0 produces no change. <b>Decoding</b> is $\hat b_k=d_k\oplus d_{k-1}$, so only <i>changes</i> carry information.</p>
 <p><b>Example.</b> Data 1 0 0 1 1 with $d_0=1$ gives $d$ = 1 | 0 0 0 1 0. Decoding the pairs (1,0)(0,0)(0,0)(0,1)(1,0) returns 1 0 0 1 1. Inverting every $d_k$ gives the same decoded data.</p>
@@ -555,6 +632,8 @@ Put $z=\dfrac{\sqrt{E_b}-l}{\sqrt{2N_0}}$. The lower limit becomes $z=\sqrt{E_b/
 <p class="ref">Book: B2 pp. 187–188 (§4.6, Example 4.2) and B1 pp. 240–244 (§4.5–5, differential PSK).</p></section>
 
 <section class="q star"><h3><span class="tag star">★ L19-B39</span>Q9. Compare BPSK, QPSK, QAM and coherent BFSK in terms of error probability, bandwidth efficiency and implementation complexity.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;Judge each by how far apart its dots are (errors) and how many bits each dot carries (bandwidth).</p><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;Best errors: BPSK/QPSK. Best bandwidth: QAM. Simplest detector: FSK (non-coherent).</p><p class="pg">📘 New book (B3): PDF p. 68–70, 84–94</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <table><tr><th>Parameter</th><th>BPSK</th><th>QPSK</th><th>16-QAM</th><th>Coherent BFSK</th></tr>
 <tr><td>Bits/symbol</td><td>1</td><td>2</td><td>4</td><td>1</td></tr>
 <tr><td>Bit error probability</td><td>$\tfrac12\mathrm{erfc}\sqrt{E_b/N_0}$</td><td>$\tfrac12\mathrm{erfc}\sqrt{E_b/N_0}$</td><td>$\approx\tfrac38\mathrm{erfc}\sqrt{\tfrac{2E_b}{5N_0}}$</td><td>$\tfrac12\mathrm{erfc}\sqrt{E_b/2N_0}$</td></tr>
@@ -569,6 +648,8 @@ Put $z=\dfrac{\sqrt{E_b}-l}{\sqrt{2N_0}}$. The lower limit becomes $z=\sqrt{E_b/
 <p class="ref">Book: B1 pp. 245–248 (§4.6), p. 209 (§4.3–2 PSK), p. 215 (§4.3–3 QAM) and p. 222 (§4.4–1 FSK).</p></section>
 
 <section class="q star"><h3><span class="tag star">★ L19-B40</span>Q10. A receiver uses a matched filter in an AWGN channel. Explain the effects of reducing signal energy and increasing noise spectral density on detection reliability.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;A matched filter's result depends on one thing only: the ratio $E/N_0$. A weaker signal or stronger noise lowers it, and errors shoot up.</p><figure data-easy="iad" data-cap="Less energy = a shorter ramp. More noise = a shakier ramp."></figure><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;Lose 3 dB in either and the result is identical. The fall in quality is exponential.</p><p class="pg">📘 New book (B3): PDF p. 73–75, 81</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <p>The matched filter's best possible output SNR (from Q1) and the resulting BPSK error probability are</p>
 \[\left(\frac{S}{N}\right)_{max}=\frac{2E}{N_0},\qquad P_e=\frac12\mathrm{erfc}\sqrt{\frac{E_b}{N_0}} .\]
 <ul><li><b>Reducing the signal energy E</b>, through lower power, shorter bits or more path loss, reduces the peak output $g_0(T)=kE$ while the noise stays the same. The SNR falls in proportion to E, the signal points move closer together, and the Gaussian tails across the threshold grow.</li>
@@ -584,6 +665,8 @@ Put $z=\dfrac{\sqrt{E_b}-l}{\sqrt{2N_0}}$. The lower limit becomes $z=\sqrt{E_b/
 <h2 id="u5">Unit V: Information theory and coding</h2>
 
 <section class="q star"><h3><span class="tag star">★ L19-B41</span>Q1. Explain uncertainty, self-information and entropy. Show that the entropy of a binary source is maximum when its two symbols are equally probable.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;Information is surprise. “The sun rose” tells you nothing, while a rare event tells you a lot. <b>Entropy</b> is the average surprise. A fair coin is the hardest to guess, so it has the highest entropy.</p><figure data-easy="surprise" data-cap="The rarer the event, the taller the bar"></figure><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;$I=\log_2(1/p)$, $H=\sum p\log_2(1/p)$. Fair coin → 1 bit.</p><p class="pg">📘 New book (B3): PDF p. 97–100</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <p><b>Uncertainty.</b> Before a symbol arrives, we are uncertain which of the source's symbols will appear. A rare event removes more uncertainty, so it carries more information. A certain event ($p=1$) carries none.</p>
 <p><b>Self-information</b> of a symbol $x_k$ with probability $p_k$:</p>
 \[I(x_k)=\log_2\frac{1}{p_k}\ \text{bits}.\]
@@ -604,6 +687,8 @@ Put $z=\dfrac{\sqrt{E_b}-l}{\sqrt{2N_0}}$. The lower limit becomes $z=\sqrt{E_b/
 <p class="ref">Book: B2 pp. 207–211 (§5.2–5.3.2, Examples 5.2–5.5) and B1 p. 351 (§6.2).</p></section>
 
 <section class="q star"><h3><span class="tag star">★ L19-B42</span>Q2. For a discrete source with probabilities 0.5, 0.25, 0.125, 0.0625 and 0.0625, calculate the source entropy and information rate for 20 symbols per second.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;Multiply each probability by its own bits (1, 2, 3, 4, 4) and add. Then multiply by the symbols per second.</p><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;$H=1.875$ bits, $R=rH=37.5$ bits/s.</p><p class="pg">📘 New book (B3): PDF p. 99–100</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <table><tr><th>$p_k$</th><th>$\log_2(1/p_k)$</th><th>$p_k\log_2(1/p_k)$</th></tr>
 <tr><td>0.5</td><td>1</td><td>0.5</td></tr><tr><td>0.25</td><td>2</td><td>0.5</td></tr><tr><td>0.125</td><td>3</td><td>0.375</td></tr><tr><td>0.0625</td><td>4</td><td>0.25</td></tr><tr><td>0.0625</td><td>4</td><td>0.25</td></tr>
 <tr><th>Sum</th><th></th><th>1.875</th></tr></table>
@@ -613,6 +698,8 @@ Put $z=\dfrac{\sqrt{E_b}-l}{\sqrt{2N_0}}$. The lower limit becomes $z=\sqrt{E_b/
 <p class="ref">Book: B2 pp. 209–211 (Examples 5.2–5.5) and p. 219 (§5.6.2, information rate).</p></section>
 
 <section class="q star"><h3><span class="tag star">★ L19-B43</span>Q3. Explain joint entropy, conditional entropy and mutual information. Establish the relationship among these quantities.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;Draw two overlapping circles, one for X and one for Y. The overlap is what they share (mutual information). The parts outside are what is still unknown.</p><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;Overlap = both circles − the total: $I=H(X)+H(Y)-H(X,Y)$.</p><p class="pg">📘 New book (B3): PDF p. 102–103</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <p><b>Joint entropy</b> is the average uncertainty of the input–output pair:</p>
 \[H(X,Y)=\sum_j\sum_kp(x_j,y_k)\log_2\frac{1}{p(x_j,y_k)} .\]
 <p><b>Conditional entropy</b> $H(X|Y)$, called the <i>equivocation</i>, is the uncertainty about the input that remains after the output is seen. $H(Y|X)$ is the uncertainty about the output given the input, which is caused by channel noise:</p>
@@ -628,6 +715,8 @@ Put $z=\dfrac{\sqrt{E_b}-l}{\sqrt{2N_0}}$. The lower limit becomes $z=\sqrt{E_b/
 <p class="ref">Book: B2 pp. 216–219 (§5.5–5.6, Fig. 5.6 on p. 219).</p></section>
 
 <section class="q"><h3><span class="tag">only A15</span><span class="tag">related L19-B43</span>Q4. Derive the expression for mutual information and show how mutual information reduces uncertainty.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;How much did hearing Y help you guess X? It equals the doubt before minus the doubt after.</p><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;$I=H(X)-H(X|Y)$: before − after. It is never negative.</p><p class="pg">📘 New book (B3): PDF p. 103</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <p><b>Before reception</b>, the uncertainty about the input is $H(X)$. <b>After observing</b> $Y=y_k$, it becomes $H(X|y_k)=\sum_jp(x_j|y_k)\log_2\frac1{p(x_j|y_k)}$. Averaging over all outputs:</p>
 \[H(X|Y)=\sum_kp(y_k)H(X|y_k)=\sum_j\sum_kp(x_j,y_k)\log_2\frac{1}{p(x_j|y_k)} .\]
 <p><b>Mutual information is defined as the reduction in uncertainty:</b></p>
@@ -644,6 +733,8 @@ Put $z=\dfrac{\sqrt{E_b}-l}{\sqrt{2N_0}}$. The lower limit becomes $z=\sqrt{E_b/
 <p class="ref">Book: B2 pp. 216–219 (§5.5 conditional entropy, §5.6–5.6.1 mutual information).</p></section>
 
 <section class="q star"><h3><span class="tag star">★ L19-B44</span>Q5. State and explain Shannon's theorem and the Shannon–Hartley theorem. Discuss the bandwidth–SNR trade-off.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;A channel is like a water pipe. The flow depends on how wide it is (bandwidth) and how clean the water is (SNR). You can trade one for the other, but there is always a maximum.</p><figure data-easy="pipe" data-cap="Channel capacity as a pipe"></figure><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;$C=B\log_2(1+S/N)$. With infinite B it stops at $1.44\,S/N_0$.</p><p class="pg">📘 New book (B3): PDF p. 111–113</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <p><b>Shannon's channel coding theorem.</b> Consider a discrete memoryless channel of capacity $C$ and a source of information rate $R$. If $R\le C$, there exists a coding scheme for which the probability of error can be made <b>arbitrarily small</b>. If $R&gt;C$, no code can make the error arbitrarily small. $C$ is therefore the maximum rate of <i>reliable</i> transmission: $C=\max_{p(x)}I(X;Y)$.</p>
 <p><b>Shannon–Hartley theorem</b> (information capacity theorem). For a channel of bandwidth $B$ Hz with additive white Gaussian noise and average received signal power $S$, where the noise power is $N=N_0B$:</p>
 \[\boxed{C=B\log_2\!\left(1+\frac{S}{N}\right)=B\log_2\!\left(1+\frac{S}{N_0B}\right)\ \text{bits/s}}\]
@@ -658,6 +749,8 @@ This gives the <b>Shannon limit</b>, $E_b/N_0\ge\ln2=-1.6$ dB.</li></ul>
 <p class="ref">Book: B1 pp. 379–381 (§6.5–2, noisy channel coding theorem) and B2 pp. 221–223 (§5.7–5.9).</p></section>
 
 <section class="q star"><h3><span class="tag star">★ L19-B45</span>Q6. A channel has bandwidth 3 kHz and SNR of 15 (linear). Calculate its Shannon capacity and interpret the result.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;Put the numbers in: 3000 × log₂(16), and log₂16 is 4.</p><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;$C=12$ kbps. The new book shows 4 kHz with SNR 7 also gives 12 kbps: more bandwidth, less SNR, same capacity.</p><p class="pg">📘 New book (B3): PDF p. 112</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <p><b>Given:</b> $B=3000$ Hz and $S/N=15$. In decibels, $10\log_{10}15=11.76$ dB.</p>
 \[C=B\log_2(1+S/N)=3000\log_2(16)=3000\times4=\boxed{12\ \text{kbps}}\]
 <p><b>Interpretation.</b></p>
@@ -667,6 +760,8 @@ This gives the <b>Shannon limit</b>, $E_b/N_0\ge\ln2=-1.6$ dB.</li></ul>
 <p class="ref">Book: B2 pp. 222–223 (§5.9, Example 5.10).</p></section>
 
 <section class="q star"><h3><span class="tag star">★ L19-B46</span>Q7. Explain source coding and the extension of a zero-memory source. Illustrate source extension with a suitable example.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;Give short codes to common symbols and long codes to rare ones, as Morse code does. Grouping symbols in pairs or threes (extension) gets closer to the ideal.</p><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;$\bar L\ge H$, and $H(X^n)=nH(X)$.</p><p class="pg">📘 New book (B3): PDF p. 104–105</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <p><b>Source coding</b> represents source symbols with binary codewords so that the <b>average length</b> $\bar L=\sum p_kl_k$ is as small as possible while staying uniquely decodable. Prefix codes satisfy the Kraft inequality $\sum2^{-l_k}\le1$. By the source coding theorem, $\bar L\ge H(X)$, and the efficiency is $\eta=H/\bar L$. Its purpose is to remove redundancy, which reduces the bit rate and bandwidth needed.</p>
 <p><b>Extension of a zero-memory source.</b> A zero-memory (DMS) source emits independent symbols. Its <b>n-th extension</b> $X^n$ treats each block of $n$ symbols as one super-symbol. It has $K^n$ symbols, each with probability equal to the product of its parts. Because the symbols are independent:</p>
 \[\boxed{H(X^n)=n\,H(X)}\]
@@ -680,6 +775,8 @@ This gives the <b>Shannon limit</b>, $E_b/N_0\ge\ln2=-1.6$ dB.</li></ul>
 <p class="ref">Book: B1 pp. 350–354 (§6.1–6.3) and p. 364 (Table 6.3–3, a code for pairs of letters). B2 p. 212 (extension).</p></section>
 
 <section class="q star"><h3><span class="tag star">★ L19-B47</span>Q8. Construct a binary Shannon–Fano code for a source with probabilities 0.4, 0.2, 0.2, 0.1 and 0.1. Calculate the average code length and efficiency.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;Cut the list into two nearly equal halves. The first half gets 0 and the second half gets 1. Keep cutting each half until every symbol is alone.</p><figure data-easy="sftree" data-cap="Shannon–Fano tree: read downwards from the top"></figure><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;Shannon–Fano = cut from the <b>top</b> down.</p><p class="pg">📘 New book (B3): PDF p. 106–108</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <p><b>Method.</b> List the symbols in decreasing probability. Split the list into two groups whose total probabilities are as equal as possible. Give one group 0 and the other 1, then repeat inside each group until every group holds one symbol.</p>
 <table><tr><th>Symbol</th><th>p</th><th>Step 1 (0.6 | 0.4)</th><th>Step 2</th><th>Step 3</th><th>Code</th><th>Length</th></tr>
 <tr><td>x₁</td><td>0.4</td><td>0</td><td>0</td><td></td><td><b>00</b></td><td>2</td></tr>
@@ -695,6 +792,8 @@ This gives the <b>Shannon limit</b>, $E_b/N_0\ge\ln2=-1.6$ dB.</li></ul>
 <p class="ref">Book: B1 p. 354 (§6.3, prefix codes and average length) and B2 pp. 210–211 (entropy and efficiency). Shannon–Fano partitioning itself is not worked in either book. This is the standard method from Shannon (1948).</p></section>
 
 <section class="q"><h3><span class="tag">only A15</span><span class="tag">related L19-B47</span>Q9. Construct a binary Huffman code for a source with probabilities 0.4, 0.2, 0.2, 0.1 and 0.1. Calculate the average code length and efficiency.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;Keep joining the two <b>smallest</b> numbers until only 1.0 is left, marking each pair 0 and 1. Then read the marks backwards.</p><figure data-easy="huff" data-cap="Huffman tree: join the two smallest, then read from right to left"></figure><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;Huffman = join from the <b>bottom</b> up. It is always the best.</p><p class="pg">📘 New book (B3): PDF p. 109–111</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <p><b>Method</b> (B1 §6.3–2). Repeatedly combine the two least probable symbols, re-sorting each time and placing a combined symbol as high as possible. Then trace back, assigning 0 and 1 at each merge.</p>
 <table><tr><th>Stage 0</th><th>Stage 1</th><th>Stage 2</th><th>Stage 3</th></tr>
 <tr><td>x₁ 0.4</td><td>x₁ 0.4</td><td><b>(x₂x₃) 0.4</b></td><td><b>(x₁x₄x₅) 0.6</b> → 0</td></tr>
@@ -713,6 +812,8 @@ This gives the <b>Shannon limit</b>, $E_b/N_0\ge\ln2=-1.6$ dB.</li></ul>
 <p class="ref">Book: B1 pp. 361–365 (§6.3–2, Huffman algorithm, Example 6.3–2 on p. 363).</p></section>
 
 <section class="q"><h3><span class="tag">only A15</span><span class="tag">related L19-B43</span>Q10. A transmitter has an alphabet of four letters [x₁ x₂ x₃ x₄] and the receiver has an alphabet of three letters [y₁ y₂ y₃]. Given the joint probability matrix, calculate all the entropies.</h3>
+<div class="easy"><p><b class="k">💡 EASY IDEA</b> &nbsp;Add the rows to get P(x), add the columns to get P(y), and use every box for H(X,Y). Everything else is subtraction.</p><p class="rem"><b class="k">🧠 REMEMBER</b> &nbsp;Find H(X), H(Y) and H(X,Y), then $H(X|Y)=H(X,Y)-H(Y)$.</p><p class="pg">📘 New book (B3): PDF p. 102–103</p></div>
+<p class="exam">✍️ Write this in the exam</p>
 <div class="warn"><b>Data issue.</b> The assignment shows only three rows, which sum to 0.80, although it says <i>four</i> letters. The standard version of this problem has a fourth row, <b>[0 0.05 0.15]</b>. With that row the matrix sums to exactly 1, so it is used below. Write this assumption in your answer.</div>
 \[P(X,Y)=\begin{bmatrix}0.30&0.05&0\\0&0.25&0\\0&0.15&0.05\\0&0.05&0.15\end{bmatrix}\]
 <p><b>Marginals.</b> Sum the rows for $p(x)$ and the columns for $p(y)$:</p>
